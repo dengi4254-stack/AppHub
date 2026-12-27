@@ -22,9 +22,9 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v0
         with:
           node-version: 22
           cache: npm
@@ -119,7 +119,7 @@ jobs:
           $sig = Get-AuthenticodeSignature -LiteralPath 'release\AppHub-Setup-x64.exe'
           Write-Host "Setup Authenticode status: $($sig.Status)"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: app-hub-windows-x64
           path: release/
@@ -135,7 +135,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: app-hub-windows-x64
           path: release

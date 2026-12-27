@@ -86,6 +86,14 @@
   const releasesLink = $derived(item ? getReleasesLink(item) : null);
   const hasReviewFlags = $derived((item?.review_flags.length ?? 0) > 0);
   const hasAuditFlags = $derived((item?.audit_flags.length ?? 0) > 0);
+  const previewUrl = $derived.by(() => {
+    for (const raw of [item?.repository, item?.releases]) {
+      if (!raw) continue;
+      const match = raw.trim().match(/^https?:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+?)(?:\.git)?(?:[/?#]|$)/);
+      if (match) return `https://opengraph.githubassets.com/1/${match[1]}/${match[2]}`;
+    }
+    return null;
+  });
 
   function goBack(): void {
     if (history.length > 1) history.back();
@@ -212,6 +220,19 @@
         {/if}
       </div>
     </section>
+
+    {#if previewUrl}
+      <section class="card-preview-wrap" aria-label="Превью на GitHub">
+        <img
+          class="card-preview"
+          src={previewUrl}
+          alt={`Превью репозитория ${item.name} на GitHub`}
+          loading="lazy"
+          referrerpolicy="no-referrer"
+        />
+        <span class="tiny">Превью репозитория GitHub (не скриншот интерфейса приложения)</span>
+      </section>
+    {/if}
 
     {#if queueHeaderError}
       <div class="notice rose" role="alert">
@@ -797,6 +818,26 @@
     flex-direction: column;
     gap: 10px;
     margin-bottom: 10px;
+  }
+
+  .card-preview-wrap {
+    margin: 0 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--panel);
+  }
+
+  .card-preview {
+    display: block;
+    width: 100%;
+    max-height: 340px;
+    object-fit: cover;
+  }
+
+  .card-preview-wrap .tiny {
+    display: block;
+    padding: 6px 12px;
   }
 
   .card-head {

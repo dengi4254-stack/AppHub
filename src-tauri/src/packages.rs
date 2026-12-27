@@ -664,6 +664,15 @@ mod tests {
     }
 
     #[test]
+    fn real_packages_manifest_is_valid() {
+        let manifest = parse_manifest(include_str!("../../catalog/packages.json"))
+            .expect("поставляемый catalog/packages.json должен проходить валидацию");
+        assert!(manifest.packages.len() >= 56, "{}", manifest.packages.len());
+        assert!(manifest.packages.iter().any(|p| p.app_id == "seelen-ui"));
+        assert!(manifest.packages.iter().all(|p| p.kind != PackageKind::PortableZip || p.executable.is_some()));
+    }
+
+    #[test]
     fn parses_valid_direct_and_github_packages() {
         let manifest = parse_manifest(&manifest_with(vec![direct_spec(), github_spec()])).unwrap();
         assert_eq!(manifest.packages.len(), 2);

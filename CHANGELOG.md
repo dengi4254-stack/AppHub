@@ -2,6 +2,13 @@
 
 Все заметные изменения проекта App Hub. Формат — по мотивам Keep a Changelog; версии соответствуют этапам/черновикам схемы.
 
+## [0.9.2-draft] — 2026-12-27 — Тестовый расширенный индекс (56 пакетов) и превью в карточках
+
+- `catalog/packages.json`: добавлено 54 установщика EXE/MSI из официальных GitHub Releases (SHA-256 из `digest` GitHub, ветка `github_release`, `x64`): Seelen UI 2.9.0, GlazeWM 3.10.1, RustWTM 0.46.7, RustDesk 1.5.5, Sniffnet 1.6.0 (MSI), Alacritty 0.17.0 (MSI), Nushell 0.118.0 (MSI), Starship 1.28.1 (MSI), Atuin, Zellij, Lapce, Neovide, Zed-связанные и др. Всего 56 записей (2 Portable ZIP + 54 EXE/MSI). Ручная установка 54 новых пакетов не проверялась; примечания в индексе это фиксируют. Portable-only CLI-приложения (46 кандидатов) и записи без GitHub-релизов не включены.
+- `CardPage.svelte`: для приложений с GitHub-репозиторием показывается превью репозитория `https://opengraph.githubassets.com/1/<owner>/<repo>` с подписью «не скриншот интерфейса»; CSP `img-src` дополнен `https://opengraph.githubassets.com`.
+- `packages.rs`: тест `real_packages_manifest_is_valid` валидирует реальный `catalog/packages.json` (56 записей); Rust-тестов 140.
+- Версия поднята до `0.1.2` (`package.json`, `package-lock.json`, `tauri.conf.json`, `Cargo.toml`, `Cargo.lock`); `release-notes.md` обновлён.
+
 ## [0.9.1-draft] — 2026-12-27 — Публикация релизов v0.1.0/v0.1.1, проверка CI и живого обновления
 
 ### Добавлено/исправлено

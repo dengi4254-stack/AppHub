@@ -1,0 +1,162 @@
+name: build-windows
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-x64:
+    # windows-latest: Windows Server x64 с MSVC Build Tools, Rust stable и Node.js LTS.
+    # На push/PR workflow только собирает артефакты; draft-релиз создаёт отдельная job
+    # publish-draft-release (только для тегов v* и с правом contents: write).
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Frontend check and tests
+        run: |
+          npm.cmd run check
+          npm.cmd test
+
+      - name: Rust tests (MSVC)
+        working-directory: src-tauri
+        run: cargo test --lib
+
+      - name: Build App Hub (release, NSIS bundle)
+        run: npm.cmd run tauri -- build --bundles nsis
+
+      - name: Package portable ZIP and checksums
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $target = Join-Path $env:GITHUB_WORKSPACE 'src-tauri\target\release'
+          $releaseDir = Join-Path $env:GITHUB_WORKSPACE 'release'
+          if (Test-Path $releaseDir) { Remove-Item -Recurse -Force $releaseDir }
+          New-Item -ItemType Directory -Force -Path $releaseDir | Out-Null
+
+          $setup = Get-ChildItem -LiteralPath (Join-Path $target 'bundle\nsis') -Filter '*setup.exe' |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          if (-not $setup) { throw 'NSIS setup.exe not found' }
+          Copy-Item -LiteralPath $setup.FullName -Destination (Join-Path $releaseDir 'AppHub-Setup-x64.exe') -Force
+
+          $portableRoot = Join-Path $env:GITHUB_WORKSPACE 'src-tauri\target\portable\AppHub-Portable-x64'
+          if (Test-Path $portableRoot) { Remove-Item -Recurse -Force $portableRoot }
+          New-Item -ItemType Directory -Force -Path (Join-Path $portableRoot 'catalog') | Out-Null
+          Copy-Item -LiteralPath (Join-Path $target 'app-hub.exe') -Destination (Join-Path $portableRoot 'AppHub.exe')
+          Copy-Item -LiteralPath (Join-Path $target 'WebView2Loader.dll') -Destination (Join-Path $portableRoot 'WebView2Loader.dll')
+          Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'catalog\apps.json') -Destination (Join-Path $portableRoot 'catalog\apps.json')
+          Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'catalog\packages.json') -Destination (Join-Path $portableRoot 'catalog\packages.json')
+          Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'packaging\PORTABLE_README.txt') -Destination (Join-Path $portableRoot 'README.txt')
+          $zip = Join-Path $releaseDir 'AppHub-Portable-x64.zip'
+          Compress-Archive -Path $portableRoot -DestinationPath $zip -CompressionLevel Optimal
+
+          Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'release-notes.md') -Destination (Join-Path $releaseDir 'release-notes.md') -Force
+          $lines = foreach ($name in @('AppHub-Setup-x64.exe', 'AppHub-Portable-x64.zip')) {
+            $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $releaseDir $name)).Hash.ToLowerInvariant()
+            "$hash  $name"
+          }
+          [System.IO.File]::WriteAllText((Join-Path $releaseDir 'checksums.txt'), (($lines -join "`n") + "`n"), (New-Object System.Text.UTF8Encoding($false)))
+          Get-ChildItem -LiteralPath $releaseDir | Select-Object Name, Length | Format-Table -AutoSize
+
+      - name: Generate and sign update manifest (tag push v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = '${{ github.ref_name }}'
+          $version = $tag.TrimStart('v')
+          if ($version -notmatch '^\d+\.\d+\.\d+([\-+][0-9A-Za-z\.\-]+)?$') {
+            throw "Тег релиза должен иметь вид vX.Y.Z, получено: $tag"
+          }
+          if ([string]::IsNullOrWhiteSpace($env:TAURI_SIGNING_PRIVATE_KEY)) {
+            throw 'Не задан секрет TAURI_SIGNING_PRIVATE_KEY (приватный ключ minisign).'
+          }
+          $notes = Get-Content (Join-Path $env:GITHUB_WORKSPACE 'release\release-notes.md') -Raw -Encoding UTF8
+          if ($notes.Length -gt 1500) { $notes = $notes.Substring(0, 1500) + '…' }
+          $manifest = [ordered]@{
+            schema = 1
+            version = $version
+            pub_date = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ')
+            notes = $notes
+          }
+          $json = $manifest | ConvertTo-Json -Compress -Depth 4
+          $manifestPath = Join-Path $env:GITHUB_WORKSPACE 'release\latest.json'
+          [System.IO.File]::WriteAllText($manifestPath, $json, (New-Object System.Text.UTF8Encoding($false)))
+          Set-Location $env:GITHUB_WORKSPACE
+          & npm.cmd run tauri -- signer sign --app-version $version $manifestPath
+          if ($LASTEXITCODE -ne 0) { throw 'Не удалось подписать latest.json.' }
+          if (-not (Test-Path (Join-Path $env:GITHUB_WORKSPACE 'release\latest.json.sig'))) {
+            throw 'Не создан release\latest.json.sig.'
+          }
+          Get-ChildItem (Join-Path $env:GITHUB_WORKSPACE 'release\latest.json*') | Select-Object Name, Length
+
+      - name: Verify Authenticode status (informational; unsigned without secrets)
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $sig = Get-AuthenticodeSignature -LiteralPath 'release\AppHub-Setup-x64.exe'
+          Write-Host "Setup Authenticode status: $($sig.Status)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-hub-windows-x64
+          path: release/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish-draft-release:
+    # Только для тегов v*: создаёт ЧЕРНОВИК GitHub Release с подписанным latest.json.
+    # Публикация (снятие draft) — вручную владельцем после проверки checksums/подписи.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows-x64
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-hub-windows-x64
+          path: release
+
+      - name: Create draft GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          for f in AppHub-Setup-x64.exe AppHub-Portable-x64.zip checksums.txt latest.json latest.json.sig release-notes.md; do
+            test -f "release/$f" || { echo "Нет файла release/$f"; exit 1; }
+          done
+          gh release create "$TAG" \
+            release/AppHub-Setup-x64.exe \
+            release/AppHub-Portable-x64.zip \
+            release/checksums.txt \
+            release/latest.json \
+            release/latest.json.sig \
+            release/release-notes.md \
+            --title "App Hub $TAG" \
+            --notes-file release/release-notes.md \
+            --draft

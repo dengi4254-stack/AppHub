@@ -130,7 +130,7 @@ fn validate_manifest(bytes: &[u8]) -> Result<AppUpdateManifest, String> {
         || manifest
             .notes
             .chars()
-            .any(|c| c.is_control() && c != '\n' && c != '\t')
+            .any(|c| c.is_control() && c != '\n' && c != '\r' && c != '\t')
     {
         return Err("Примечания к релизу в манифесте обновления некорректны.".to_string());
     }
@@ -553,6 +553,21 @@ mod tests {
         let message = report.message.unwrap();
         assert!(message.contains("подпись"), "{message}");
         assert!(message.contains("HTTP 404"), "{message}");
+    }
+
+    #[test]
+    fn validate_manifest_accepts_crlf_notes_and_rejects_other_controls() {
+        let manifest = validate_manifest(
+            br#"{"schema":1,"version":"0.2.0","pub_date":"2026-12-27T18:00:00Z","notes":"a\r\nb\tc"}"#,
+        )
+        .expect("CRLF и табуляция в заметках допустимы");
+        assert_eq!(manifest.notes, "a\r\nb\tc");
+
+        let error = validate_manifest(
+            br#"{"schema":1,"version":"0.2.0","pub_date":"2026-12-27T18:00:00Z","notes":"a\u0007b"}"#,
+        )
+        .expect_err("управляющий символ BEL должен отклоняться");
+        assert!(error.contains("Примечания"), "{error}");
     }
 
     #[test]

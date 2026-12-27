@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Hub — Концепт C «Компактный навигатор»</title>
+<style>
+  :root{
+    --paper:#f3f1eb; --panel:#fffdf8; --panel2:#faf8f2; --line:#e3ded3; --line2:#eeeae1;
+    --ink:#1e2330; --ink2:#3d4452; --muted:#767d8a; --dim:#a1a6b0;
+    --accent:#cf4f2a; --accent-ink:#a83a19; --accent-bg:#fceee7;
+    --green:#2c7a57; --green-bg:#e9f4ee; --amber:#94640f; --amber-bg:#fbf2df;
+    --rose:#ad3847; --rose-bg:#fbebee; --blue:#2a5f9d; --blue-bg:#eaf1fa; --violet:#6b4bb8; --violet-bg:#f1ecfb;
+    --rail:#1c212b; --rail2:#252b37; --radius:12px;
+    --mono:Consolas,"Cascadia Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI Variable Text","Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);font-size:13.5px;line-height:1.45;
+    background:var(--paper);-webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;color:inherit;cursor:pointer}
+  a{color:inherit;text-decoration:none}
+  .ic{width:18px;height:18px;flex:0 0 18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ic-sm{width:15px;height:15px;flex-basis:15px}
+  .app{display:grid;grid-template-columns:68px minmax(0,1fr);min-height:100vh}
+
+  /* rail */
+  .rail{background:var(--rail);color:#aeb5c2;display:flex;flex-direction:column;align-items:center;padding:12px 7px;gap:5px;position:sticky;top:0;height:100vh;z-index:30}
+  .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#e2683e,#b23e1e);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:.04em;margin-bottom:10px;flex:0 0 38px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+  .rbtn{width:54px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 6px;border:0;border-radius:10px;background:transparent;color:#98a1b1;font-size:9.5px;font-weight:560;line-height:1.1;position:relative}
+  .rbtn .ic{width:19px;height:19px;flex-basis:19px}
+  .rbtn:hover{background:var(--rail2);color:#e6e9ef}
+  .rbtn.on{background:rgba(207,79,42,.2);color:#ffb093;box-shadow:inset 2px 0 0 var(--accent)}
+  .rbtn .bdg{position:absolute;top:4px;right:6px;min-width:14px;height:14px;border-radius:99px;background:var(--accent);color:#fff;font-size:8.5px;font-weight:700;display:grid;place-items:center;padding:0 3px;line-height:1}
+  .rail-sp{flex:1}
+  .rail-foot{font-size:9px;color:#6f7888;font-family:var(--mono);text-align:center;line-height:1.35}
+
+  /* top */
+  .main{min-width:0;display:flex;flex-direction:column}
+  .top{height:56px;display:flex;align-items:center;gap:14px;padding:0 20px;background:rgba(255,253,248,.92);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+  .crumbs{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);min-width:190px;white-space:nowrap}
+  .crumbs b{color:var(--ink);font-weight:640}
+  .crumbs i{font-style:normal;color:#c4bfb5}
+  .qsearch{flex:1;max-width:520px;display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--dim)}
+  .qsearch:focus-within{border-color:#e0a592;box-shadow:0 0 0 3px rgba(207,79,42,.1)}
+  .qsearch input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:12.8px}
+  .qsearch input::placeholder{color:var(--dim)}
+  .qsearch kbd{font:10px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;background:var(--panel2);white-space:nowrap}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:9px}
+  .os-chip{font-family:var(--mono);font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:3px 7px;background:var(--panel2);white-space:nowrap}
+  .mock{font-size:10.5px;font-weight:650;color:var(--accent-ink);background:var(--accent-bg);border:1px solid #f2c5b3;border-radius:999px;padding:3px 8px;white-space:nowrap}
+  .sq{width:33px;height:33px;border:1px solid var(--line);border-radius:9px;background:var(--panel);display:grid;place-items:center;color:var(--muted);position:relative}
+  .sq:hover{color:var(--ink)}
+  .sq .d{position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--accent);border:1.5px solid var(--panel)}
+  .stage{padding:18px 22px 40px;max-width:1420px;width:100%;margin:0 auto}
+  .screen{display:none}
+  .screen.on{display:block;animation:fade .16s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+  h1{font-size:22px;letter-spacing:-.025em;line-height:1.15;margin:0;font-weight:690}
+  h2{font-size:13.5px;margin:0;font-weight:660}
+  .sub{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+  .mono{font-family:var(--mono)}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:630;border-radius:999px;padding:2px 8px;white-space:nowrap;border:1px solid transparent}
+  .pill.green{color:var(--green);background:var(--green-bg);border-color:#bfdfce}
+  .pill.amber{color:var(--amber);background:var(--amber-bg);border-color:#ecd9b2}
+  .pill.rose{color:var(--rose);background:var(--rose-bg);border-color:#efc6cd}
+  .pill.gray{color:var(--muted);background:#f0ede7;border-color:var(--line)}
+  .pill.blue{color:var(--blue);background:var(--blue-bg);border-color:#c5d9ef}
+  .pill.violet{color:var(--violet);background:var(--violet-bg);border-color:#d9cdf3}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .tile{width:34px;height:34px;flex:0 0 34px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:750;font-size:13px}
+  .tile.lg{width:46px;height:46px;flex-basis:46px;border-radius:12px;font-size:17px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;padding:7px 12px;font-size:12.3px;font-weight:630;border:1px solid var(--line);background:var(--panel);color:var(--ink2)}
+  .btn:hover{border-color:#cfc8bb;background:#fff}
+  .btn.primary{background:var(--accent);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(207,79,42,.24)}
+  .btn.primary:hover{background:#b84220}
+  .btn.sm{padding:4px 9px;font-size:11.5px;border-radius:7px}
+  .btn[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 14px rgba(40,32,20,.035)}
+  .ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;border-bottom:1px solid var(--line2)}
+  .ph small{font-size:11px;color:var(--dim);font-family:var(--mono)}
+  .pb{padding:12px 13px}
+  .tag{font-size:11px;color:var(--ink2);background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap}
+  .notice{display:flex;gap:8px;font-size:12px;line-height:1.45;border-radius:9px;padding:9px 11px;background:var(--panel2);border:1px solid var(--line);color:var(--ink2)}
+  .notice .ic{margin-top:1px;flex:0 0 15px}
+  .notice.amber{background:var(--amber-bg);border-color:#ecd9b2;color:#6f4c10}
+  .notice.blue{background:var(--blue-bg);border-color:#c5d9ef;color:#1f4778}
+  .tiny{font-size:11px;color:var(--muted);line-height:1.42;margin:6px 0 0}
+
+  /* overview */
+  .ov{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(280px,.78fr);gap:14px;align-items:start}
+  .ov-main{display:flex;flex-direction:column;gap:13px;min-width:0}
+  .ov-side{display:flex;flex-direction:column;gap:13px;position:sticky;top:70px}
+  .head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+  .kpi b{display:block;font-family:var(--mono);font-size:21px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
+  .kpi span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .kpi.short:before{content:"";display:inline-block;width:14px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:6px}
+  .row-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 13px;border:0;border-bottom:1px solid var(--line2);background:transparent}
+  .row-item:last-child{border-bottom:0}
+  .row-item:hover{background:#fbf9f4}
+  .row-item .tx{flex:1;min-width:0}
+  .row-item b{display:block;font-size:13px;font-weight:650}
+  .row-item small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .row-item .arr{color:var(--dim)}
+  .row-item:hover .arr{color:var(--accent)}
+  .ov-attn{display:flex;align-items:center;gap:9px;padding:8px 13px;border-bottom:1px solid var(--line2);font-size:12.2px;width:100%;background:transparent;border-left:0;border-right:0;border-top:0;text-align:left}
+  .ov-attn:last-child{border-bottom:0}
+  .ov-attn:hover{background:#fbf9f4}
+  .ov-attn .why{flex:1;min-width:0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ov-attn b{font-weight:640;min-width:74px}
+  .kv{display:grid;grid-template-columns:132px 1fr;gap:6px 10px;font-size:12.2px}
+  .kv dt{color:var(--muted)}
+  .kv dd{margin:0;color:var(--ink2)}
+  .cover{height:8px;border-radius:99px;overflow:hidden;background:#ece8df;display:flex;gap:2px;margin:8px 0 10px}
+  .cover i{display:block;height:100%}
+  .side-line{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0;color:var(--ink2)}
+  .side-line .n{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .empty-sm{padding:15px 13px 16px;text-align:center}
+  .empty-sm .ring{width:38px;height:38px;border-radius:50%;border:1.5px dashed #cfc8bb;display:grid;place-items:center;margin:0 auto 8px;color:var(--dim)}
+  .empty-sm b{display:block;font-size:12.5px;font-weight:640}
+  .empty-sm span{display:block;font-size:11.3px;color:var(--muted);margin-top:2px}
+
+  /* workbench */
+  .workbench{display:grid;grid-template-columns:minmax(320px,410px) minmax(0,1fr);gap:13px;align-items:start}
+  .list-panel{position:sticky;top:68px;max-height:calc(100vh - 86px);display:flex;flex-direction:column;overflow:hidden}
+  .list-head{padding:10px 11px 9px;border-bottom:1px solid var(--line2)}
+  .list-search{display:flex;align-items:center;gap:7px;height:32px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--dim)}
+  .list-search:focus-within{border-color:#e0a592;background:#fff}
+  .list-search input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:12.3px;color:var(--ink)}
+  .list-filters{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .lf{border:1px solid var(--line);background:transparent;border-radius:6px;padding:2px 7px;font-size:11px;color:var(--muted);font-weight:560}
+  .lf:hover{border-color:#cfc8bb;color:var(--ink)}
+  .lf.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .list-count{padding:7px 13px 5px;font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.02em;border-bottom:1px solid var(--line2)}
+  .list-scroll{overflow:auto;flex:1}
+  .lrow{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 12px;border:0;border-bottom:1px solid var(--line2);background:transparent;border-left:3px solid transparent}
+  .lrow:last-child{border-bottom:0}
+  .lrow:hover{background:#fbf9f4}
+  .lrow.sel{background:var(--accent-bg);border-left-color:var(--accent)}
+  .lrow .tx{flex:1;min-width:0}
+  .lrow b{display:flex;align-items:center;gap:6px;font-size:12.8px;font-weight:650}
+  .lrow small{display:block;font-size:11.3px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .lrow .st{width:7px;height:7px;border-radius:50%;flex:0 0 7px}
+  .st.checked{background:var(--green)} .st.catalog{background:var(--dim)} .st.eco{background:var(--violet)} .st.name{background:#d39120}
+  .insp{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 14px rgba(40,32,20,.035);overflow:hidden}
+  .insp-head{display:flex;align-items:center;gap:11px;padding:13px 15px 11px;border-bottom:1px solid var(--line2)}
+  .insp-head .tx{flex:1;min-width:0}
+  .insp-head h2{font-size:18px;font-weight:690;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.2}
+  .insp-head .sub{margin-top:3px;font-size:12px}
+  .insp-body{padding:13px 15px 16px;display:flex;flex-direction:column;gap:13px}
+  .shot{height:150px;border-radius:10px;border:1px dashed #cfc8bb;background:
+      linear-gradient(135deg,#f0ede5,#faf8f2),
+      repeating-linear-gradient(45deg,transparent 0 16px,rgba(120,110,90,.06) 16px 17px);
+    display:grid;place-items:center;text-align:center;padding:12px}
+  .shot .ic{width:28px;height:28px;stroke-width:1.4;color:#a9a292;margin-bottom:5px}
+  .shot b{display:block;font-size:12.3px;color:#5f625f;font-weight:640}
+  .shot span{display:block;font-size:11px;color:#989384;margin-top:2px;max-width:330px}
+  .acts{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .acts .grow{flex:1;min-width:120px;font-size:11.2px;color:var(--dim);text-align:right}
+  .cols2{display:grid;grid-template-columns:1fr 1.1fr;gap:13px;align-items:start}
+  .block h4{margin:0 0 7px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:660}
+  .block p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.5}
+  .quote{border-left:2px solid var(--accent);background:var(--panel2);border-radius:0 8px 8px 0;padding:8px 10px;font-size:12.2px;color:var(--ink2);line-height:1.5}
+  .quote + .quote{margin-top:7px}
+  .quote b{display:block;font-family:var(--mono);font-size:9.8px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:2px;font-weight:600}
+  .flagrow{display:flex;align-items:flex-start;gap:7px;font-size:12.2px;color:var(--ink2);padding:3px 0}
+  .flagrow .ic{color:#c07a16;margin-top:1px}
+  .src-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+
+  /* queue / installed */
+  .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.72fr);gap:13px;align-items:start}
+  .qrow{display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid var(--line2)}
+  .qrow:last-child{border-bottom:0}
+  .qix{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:18px;flex:0 0 18px}
+  .qmain{flex:1;min-width:0}
+  .qmain b{font-size:12.8px;font-weight:650;display:block}
+  .qmain small{font-size:11.2px;color:var(--muted)}
+  .qprog{height:5px;border-radius:99px;background:#ece8df;overflow:hidden;margin-top:5px;max-width:220px}
+  .qprog i{display:block;height:100%;width:68%;background:linear-gradient(90deg,#cf4f2a,#ee8a5f)}
+  .qstate{font-size:11.5px;font-weight:630;white-space:nowrap}
+  table.tbl{width:100%;border-collapse:collapse;font-size:12.3px}
+  .tbl th{text-align:left;padding:9px 13px;font-family:var(--mono);font-size:9.8px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:500;background:var(--panel2);border-bottom:1px solid var(--line)}
+  .tbl td{padding:10px 13px;border-bottom:1px solid var(--line2);color:var(--ink2)}
+  .tbl tr:last-child td{border-bottom:0}
+  .empty{padding:34px 18px;text-align:center}
+  .empty .round{width:48px;height:48px;border-radius:14px;background:var(--accent-bg);color:var(--accent);display:grid;place-items:center;margin:0 auto 10px}
+  .empty h3{margin:0 0 4px;font-size:14.5px}
+  .empty p{margin:0 auto 12px;color:var(--muted);font-size:12.3px;max-width:400px}
+
+  @media (max-width:1080px){
+    .ov{grid-template-columns:1fr}
+    .ov-side{position:static}
+    .workbench{grid-template-columns:1fr}
+    .list-panel{position:static;max-height:360px}
+    .two{grid-template-columns:1fr}
+    .os-chip{display:none}
+  }
+  @media (max-width:880px){
+    .app{grid-template-columns:58px minmax(0,1fr)}
+    .rail{padding:10px 4px}
+    .rbtn{width:48px}
+    .stage{padding:14px 14px 30px}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .cols2{grid-template-columns:1fr}
+    .crumbs{display:none}
+    .qsearch kbd{display:none}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.8 12 3.5l9 7.3V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m21 8-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-3.6M4 4.5V8h3.5"/><path d="M4 13a8 8 0 0 0 14.6 3.6M20 19.5V16h-3.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2z"/><path d="M12 9.5v4.5M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V10a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+</defs></svg>
+
+<div class="app">
+  <aside class="rail">
+    <div class="mark">AH</div>
+    <button class="rbtn" data-go="overview"><svg class="ic"><use href="#i-home"/></svg>Обзор</button>
+    <button class="rbtn" data-go="catalog"><svg class="ic"><use href="#i-grid"/></svg>Каталог</button>
+    <button class="rbtn" data-go="stub" data-title="Категории"><svg class="ic"><use href="#i-layers"/></svg>Категор.</button>
+    <button class="rbtn" data-go="installed"><svg class="ic"><use href="#i-box"/></svg>Установл.</button>
+    <button class="rbtn" data-go="stub" data-title="Обновления"><svg class="ic"><use href="#i-refresh"/></svg>Обновл.<span class="bdg">3</span></button>
+    <button class="rbtn" data-go="queue"><svg class="ic"><use href="#i-list"/></svg>Очередь</button>
+    <button class="rbtn" data-go="stub" data-title="История"><svg class="ic"><use href="#i-clock"/></svg>История</button>
+    <div class="rail-sp"></div>
+    <button class="rbtn" data-go="stub" data-title="Настройки"><svg class="ic"><use href="#i-settings"/></svg>Настр.</button>
+    <div class="rail-foot">v0.1.0<br>draft</div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <div class="crumbs" id="crumbs">App Hub <i>/</i> <b>Сводка</b></div>
+      <label class="qsearch"><svg class="ic ic-sm"><use href="#i-search"/></svg><input id="top-search" type="search" placeholder="Поиск: имя, стек, лицензия…" aria-label="Поиск по каталогу"><kbd>Ctrl K</kbd></label>
+      <div class="top-right">
+        <span class="os-chip">Win10 22H2+ · Win11 x64</span>
+        <span class="mock">макет · демо</span>
+        <button class="sq" title="Уведомления (демо)" aria-label="Уведомления"><svg class="ic ic-sm"><use href="#i-bell"/></svg><span class="d"></span></button>
+      </div>
+    </header>
+
+    <div class="stage">
+      <!-- OVERVIEW -->
+      <section class="screen" data-screen="overview">
+        <div class="ov">
+          <div class="ov-main">
+            <div class="head-row">
+              <div><h1>Сводка</h1><p class="sub">Каталог Edition 2 от 27.12.2026 · черновик Этапа 0, ничего не установлено.</p></div>
+              <button class="btn sm" data-go="catalog">Открыть каталог <svg class="ic ic-sm"><use href="#i-arrow"/></svg></button>
+            </div>
+            <div class="kpis">
+              <div class="kpi short"><b>513</b><span>записей в каталоге</span></div>
+              <div class="kpi"><b>219</b><span>приложений (+8 tools, 286 имён)</span></div>
+              <div class="kpi"><b>17</b><span>проверено редакцией 2</span></div>
+              <div class="kpi"><b>0</b><span>установлено через App Hub</span></div>
+            </div>
+
+            <div class="panel">
+              <div class="ph"><h2>С чего начать</h2><small>есть строка редакции 2</small></div>
+              <div id="ov-picks"></div>
+            </div>
+
+            <div class="panel">
+              <div class="ph"><h2>Требуют ручной проверки</h2><small>review_flags — эвристики, не risk</small></div>
+              <div id="ov-attn"></div>
+            </div>
+
+            <div class="panel">
+              <div class="ph"><h2>Данные, которые нельзя считать проверенными</h2><small>ограничения Этапа 0</small></div>
+              <div class="pb" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px">
+                <div class="notice"><svg class="ic ic-sm"><use href="#i-info"/></svg><div><b>286 имён</b> без описания, стека, лицензии и URL.</div></div>
+                <div class="notice"><svg class="ic ic-sm"><use href="#i-info"/></svg><div><b>73 записи</b> без прямой ссылки на upstream: поиск, generic GitHub, агрегатор.</div></div>
+                <div class="notice"><svg class="ic ic-sm"><use href="#i-info"/></svg><div><b>Риск и совместимость</b> не проверялись: в датасете <code>unknown</code> и <code>null</code>.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="ov-side">
+            <div class="panel">
+              <div class="ph"><h2>Состояние каталога</h2><small>513 записей</small></div>
+              <div class="pb">
+                <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">Покрытие ссылками · 513 записей</div>
+                <div class="cover">
+                  <i style="width:28.85%;background:#2c7a57" title="repository 148"></i>
+                  <i style="width:56.73%;background:#b9b2a3" title="missing_url 291"></i>
+                  <i style="width:12.87%;background:#d39120" title="search_url 66"></i>
+                  <i style="width:1.17%;background:#ad3847" title="generic GitHub 6"></i>
+                  <i style="width:.3%;background:#6b4bb8" title="aggregator 1"></i>
+                  <i style="width:.3%;background:#2a5f9d" title="homepage 1"></i>
+                </div>
+                <div class="side-line"><span>Репозиторий</span><span class="n">148</span></div>
+                <div class="side-line"><span>Нет ссылки</span><span class="n">291</span></div>
+                <div class="side-line"><span>Только поиск GitHub</span><span class="n">66</span></div>
+                <div class="side-line"><span>Generic GitHub / агрегатор / сайт</span><span class="n">8</span></div>
+                <p class="tiny">У llmfit два разных URL в каталоге — выбран вариант из 4.1, нужна ручная сверка.</p>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="ph"><h2>Журнал операций</h2><small>0 записей</small></div>
+              <div class="empty-sm">
+                <div class="ring"><svg class="ic"><use href="#i-clock"/></svg></div>
+                <b>Действий ещё не было</b>
+                <span>История появится после первого добавления в очередь.</span>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="ph"><h2>Цель MVP</h2></div>
+              <div class="pb">
+                <dl class="kv"><dt>Windows 10</dt><dd>минимум 22H2</dd><dt>Windows 11</dt><dd>поддерживается</dd><dt>Архитектура</dt><dd>x64 (приоритет)</dd><dt>Оболочка</dt><dd>обычное приложение, не замена Explorer</dd></dl>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- CATALOG / WORKBENCH -->
+      <section class="screen" data-screen="catalog">
+        <div class="workbench">
+          <div class="panel list-panel">
+            <div class="list-head">
+              <div class="list-search"><svg class="ic ic-sm"><use href="#i-search"/></svg><input id="list-search" type="search" placeholder="Фильтр по 14 примерам…" aria-label="Фильтр списка"></div>
+              <div class="list-filters" id="filters"></div>
+            </div>
+            <div class="list-count" id="list-count"></div>
+            <div class="list-scroll" id="list"></div>
+          </div>
+          <div id="inspector"></div>
+        </div>
+      </section>
+
+      <!-- QUEUE -->
+      <section class="screen" data-screen="queue">
+        <div class="head-row" style="margin-bottom:12px"><div><h1>Очередь</h1><p class="sub">Планируемые загрузки и установки</p></div><span class="pill amber">демо будущего экрана</span></div>
+        <div class="notice amber" style="margin-bottom:12px"><svg class="ic ic-sm"><use href="#i-info"/></svg><div>В Этапе 0 ничего не скачивается и не устанавливается. Ниже — вымышленные состояния для показа интерфейса.</div></div>
+        <div class="two">
+          <div class="panel">
+            <div class="ph"><h2>3 шага</h2><small>скачивание → проверка → установка</small></div>
+            <div class="qrow"><span class="qix">01</span><div class="tile" style="background:linear-gradient(135deg,#1d4ed8,#38bdf8)">R</div><div class="qmain"><b>RustWTM</b><small>Portable ZIP · x64</small></div><span class="qstate" style="color:var(--green)">Проверка SHA-256 · готово</span></div>
+            <div class="qrow"><span class="qix">02</span><div class="tile" style="background:linear-gradient(135deg,#0f766e,#2dd4bf)">T</div><div class="qmain"><b>Teka</b><small>Portable · x64</small><div class="qprog"><i></i></div></div><span class="qstate" style="color:var(--accent-ink)">Загрузка · 68%</span></div>
+            <div class="qrow"><span class="qix">03</span><div class="tile" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)">C</div><div class="qmain"><b>CC Switch</b><small>MSI · x64</small></div><span class="qstate" style="color:var(--amber)">Ожидает подтверждения</span></div>
+          </div>
+          <div class="panel">
+            <div class="ph"><h2>План действий</h2><small>демо</small></div>
+            <div class="pb">
+              <dl class="kv"><dt>Загрузки</dt><dd>3</dd><dt>Установки</dt><dd>2</dd><dt>Запросы UAC</dt><dd>1</dd><dt>Системные замены</dt><dd>0</dd></dl>
+              <div style="display:flex;flex-direction:column;gap:7px;margin-top:12px">
+                <button class="btn primary" disabled title="Демо-макет"><svg class="ic ic-sm"><use href="#i-download"/></svg> Начать после подтверждения</button>
+                <button class="btn" disabled>Очистить очередь</button>
+              </div>
+              <p class="tiny">Журнал: скачивание с github.com/… · SHA-256 совпадает · подпись отсутствует. Реальные проверки не подключены.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INSTALLED -->
+      <section class="screen" data-screen="installed">
+        <div class="head-row" style="margin-bottom:12px"><div><h1>Установлено</h1><p class="sub">Приложения, установленные и зарегистрированные App Hub</p></div><span class="pill amber">демо-таблица</span></div>
+        <div class="panel" style="margin-bottom:13px"><div class="empty">
+          <div class="round"><svg class="ic"><use href="#i-box"/></svg></div>
+          <h3>Пока ничего не установлено</h3>
+          <p>Это реальное состояние проекта. Установка и регистрация программ появятся на Этапе 2.</p>
+          <button class="btn primary" data-go="catalog">Перейти в каталог</button>
+        </div></div>
+        <div class="panel">
+          <div class="ph"><h2>Пример заполненного состояния</h2><small>демо · версии условные</small></div>
+          <table class="tbl"><thead><tr><th>Программа</th><th>Установлена</th><th>Доступна</th><th>Состояние</th><th>Действие</th></tr></thead><tbody>
+            <tr><td><b>RustWTM</b></td><td>0.xx.x</td><td>0.yy.y</td><td><span class="pill blue">Обновление</span></td><td><button class="btn sm" disabled>Запуск</button></td></tr>
+            <tr><td><b>Teka</b></td><td>1.xx</td><td>—</td><td><span class="pill green">Актуально</span></td><td><button class="btn sm" disabled>Запуск</button></td></tr>
+            <tr><td><b>CC Switch</b></td><td>4.xx</td><td>4.yy</td><td><span class="pill blue">Обновление</span></td><td><button class="btn sm" disabled>Запуск</button></td></tr>
+          </tbody></table>
+        </div>
+      </section>
+
+      <!-- STUB -->
+      <section class="screen" data-screen="stub">
+        <div class="head-row" style="margin-bottom:12px"><div><h1 id="stub-title">Раздел</h1><p class="sub">Экран зарезервирован в навигации и появится в следующих макетах.</p></div></div>
+        <div class="panel"><div class="empty">
+          <div class="round"><svg class="ic"><use href="#i-layers"/></svg></div>
+          <h3 id="stub-title2">Раздел</h3>
+          <p>В наборе примеров показаны Сводка, Каталог, Очередь и Установлено. Остальные разделы — каркас навигации.</p>
+          <button class="btn" data-go="overview">На Сводку</button>
+        </div></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+const APPS={
+  rustwtm:{name:"RustWTM",summary:"Диспетчер задач, история нагрузки, процессы, порты, блокировки файлов, лимиты CPU/RAM, SMART, CLI/MCP",stack:"Rust",license:"MIT",maturity:"A/B",status:"checked",cats:"monitoring · desktop_shell",review:["admin","paid"],repo:"github.com/RustWTM/RustWTM",url:"https://github.com/RustWTM/RustWTM",g:"linear-gradient(135deg,#1d4ed8,#38bdf8)",e2:{date:"27.12.2026",windows:"Win10 1809+ / Win11 x64",stackLicense:"Rust / MIT",findings:"Диспетчер задач, дерево процессов, история до 7 дней, блокировки файлов, владелец порта, SMART/NVMe, лимиты CPU/RAM, CLI и MCP. ZIP запускает GUI без установки службы; MSI устанавливает фоновую службу и требует UAC. Возможен SmartScreen. В источниках на 27.12.2026 есть рассогласование: сайт показывал v0.46.5, индекс Releases — v0.46.4; сверять официальный Releases.",rec:"Начать с portable ZIP; службу ставить только если нужны её функции."}},
+  teka:{name:"Teka",summary:"Двухпанельный файловый менеджер: вкладки, дерево, FTP/SFTP/WebDAV, облака, скрипты",stack:"Rust + egui",license:"MIT",maturity:"B",status:"checked",cats:"files",review:["paid"],repo:"github.com/BaeronGreg/teka",url:"https://github.com/BaeronGreg/teka",g:"linear-gradient(135deg,#0f766e,#2dd4bf)",e2:{date:"27.12.2026",windows:"Win10 1903+ / Win11 x64",stackLicense:"Rust + egui / MIT",findings:"Двухпанельный файловый менеджер, вкладки, дерево папок, поиск, синхронизация, архивы как папки, FTP/SFTP/WebDAV, облака, скрипты и просмотр фото. Portable или installer. Релизные файлы на момент проверки не подписаны.",rec:"Хороший бесплатный кандидат для тестирования в portable-режиме."}},
+  "seelen-ui":{name:"Seelen UI",summary:"Рабочая среда: taskbar, dock, launcher, tiling WM, виртуальные рабочие столы, виджеты, темы",stack:"Rust + Tauri/Web frontend",license:"AGPL-3.0",maturity:"A/B",status:"checked",cats:"desktop_shell",review:["shell","paid"],repo:"github.com/eythaann/Seelen-UI",url:"https://github.com/eythaann/Seelen-UI",g:"linear-gradient(135deg,#6d28d9,#c084fc)",e2:{date:"27.12.2026",windows:"Win10/11",stackLicense:"Rust + Tauri + Svelte/TS / AGPL-3.0",findings:"Полноценная замена элементов рабочей среды: панель, dock, launcher, оконный менеджер, уведомления, виртуальные рабочие столы, виджеты. На Win10 нужен WebView runtime; установщики заявлены подписанными.",rec:"Функционально богато, но менять рабочую среду лучше после точки восстановления."}},
+  "cc-switch":{name:"CC Switch",summary:"Единый менеджер конфигураций Claude Code, Codex, OpenCode и других coding assistants",stack:"Rust + Tauri/React",license:"MIT",maturity:"A/B",status:"checked",cats:"ai_tools",review:["paid"],repo:"github.com/farion1231/cc-switch",url:"https://github.com/farion1231/cc-switch",g:"linear-gradient(135deg,#0e7490,#22d3ee)",e2:{date:"27.12.2026",windows:"Win10+; x64/ARM64 в релизах",stackLicense:"Rust + Tauri 2 / MIT",findings:"Управляет провайдерами и конфигурациями OpenCode, Codex, Claude Code/Desktop, Gemini CLI и других; MCP, Skills, Prompts, логи/лимиты. Приложение бесплатное, но API провайдеров и модели могут быть платными.",rec:"Полезен для управления AI-инструментами; сначала тестировать на копии конфигов."}},
+  smooth:{name:"Smooth",summary:"Альтернативная панель, Start, home panel, переключатель окон и элементы рабочего стола",stack:"Rust",license:"GPL-3.0",maturity:"B/C",status:"checked",cats:"desktop_shell",review:["shell","admin","paid"],repo:"github.com/fursonek/smooth",url:"https://github.com/fursonek/smooth",g:"linear-gradient(135deg,#7c3aed,#a78bfa)",e2:{date:"27.12.2026",windows:"Только Win11 x64",stackLicense:"Rust / GPL-3.0",findings:"Ранняя версия 0.6; заменяет taskbar/Start/Alt+Tab/quick settings. Без фоновой службы и админ-прав; unsigned. Есть `smooth --try` и `smooth --restore`. README сообщает тестирование только на build 26300.",rec:"Эксперимент; пробовать только `--try`, не считать совместимым с Win10."}},
+  winrust:{name:"WinRust",summary:"Альтернативная оболочка: панель задач, меню, файловый менеджер, поиск, диспетчер задач, очистка/анализ диска",stack:"Rust",license:"Apache-2.0 OR MIT",maturity:"B/D для shell replacement",status:"checked",cats:"desktop_shell",review:["shell","admin","paid"],repo:"github.com/HuhDept/WinRust",url:"https://github.com/HuhDept/WinRust",g:"linear-gradient(135deg,#334155,#64748b)",e2:{date:"27.12.2026",windows:"Win10/11 x64 заявлены",stackLicense:"Rust / MIT OR Apache-2.0",findings:"Набор оболочки Windows: taskbar, Start, Explorer, поиск, Task Manager и утилиты. Изменяет системную оболочку, может отключать Windows Search/Explorer; установщик требует администратора и не подписан. Есть безопаснее выглядящий временный режим `plugin-launcher try [minutes]`; сначала использовать его. Сторонний сайт winrust.com не является официальным источником загрузки по README.",rec:"Высокий риск. Только временный режим/VM и точка восстановления; не заменять Explorer сходу."}},
+  filesmate:{name:"FilesMate",summary:"Файловый менеджер с вкладками и панелями, предпросмотром, LAN-передачей, SFTP, MCP и Git",stack:"Rust + GPUI",license:"Apache-2.0",maturity:"B",status:"checked",cats:"files",review:["paid"],repo:"github.com/DieDust/FilesMate",url:"https://github.com/DieDust/FilesMate",g:"linear-gradient(135deg,#b45309,#fbbf24)",e2:{date:"27.12.2026"}},
+  aichat:{name:"aichat",summary:"Универсальный LLM CLI: shell assistant, chat, RAG, tools, agents",stack:"Rust",license:"MIT OR Apache-2.0",maturity:"A/B",status:"checked",cats:"ai_tools",review:["paid"],repo:"github.com/sigoden/aichat",url:"https://github.com/sigoden/aichat",g:"linear-gradient(135deg,#0f766e,#34d399)",e2:{date:"27.12.2026"}},
+  windhawk:{name:"Windhawk",summary:"Моды для панели, Start и Explorer",stack:"Rust core + моды",license:"unknown",maturity:"unknown",status:"catalog",cats:"desktop_shell · security",review:["shell","paid"],repo:null,url:"https://windhawk.net/",home:"windhawk.net",g:"linear-gradient(135deg,#0f172a,#3b82f6)"},
+  dust:{name:"dust",summary:"Анализ занимаемого места на диске в терминале",stack:"Rust",license:"Apache-2.0 OR MIT",maturity:"A",status:"catalog",cats:"monitoring",review:["paid"],repo:"github.com/bootandy/dust",url:"https://github.com/bootandy/dust",g:"linear-gradient(135deg,#0f766e,#5eead4)"},
+  zoxide:{name:"zoxide",summary:"Умная навигация по каталогам из терминала",stack:"Rust",license:"MIT",maturity:"A",status:"catalog",cats:"terminals",review:["paid"],repo:"github.com/ajeetdsouza/zoxide",url:"https://github.com/ajeetdsouza/zoxide",g:"linear-gradient(135deg,#1d4ed8,#818cf8)"},
+  wisp:{name:"Wisp",summary:"dock/taskbar launcher; перед использованием найти upstream через каталог и проверить release.",stack:"",license:"unknown",maturity:"unknown",status:"catalog",cats:"desktop_shell",review:["shell"],repo:null,url:null,linkNote:"Только ссылка на агрегатор (shrink-glitch/Awesome-Rust-Apps-for-Windows); upstream не найден",g:"linear-gradient(135deg,#475569,#94a3b8)"},
+  "lm-studio":{name:"LM Studio",summary:"локальный inference desktop UI; лицензия/условия конкретной версии проверяются отдельно.",stack:"",license:"unknown",maturity:"unknown",status:"eco",cats:"ai_tools",review:[],repo:null,url:null,g:"linear-gradient(135deg,#475569,#94a3b8)"},
+  biome:{name:"Biome",summary:"",stack:"",license:"unknown",maturity:"unknown",status:"name",cats:"development",review:[],repo:null,url:null,g:"linear-gradient(135deg,#64748b,#cbd5e1)"}
+};
+const ORDER=["rustwtm","seelen-ui","teka","cc-switch","smooth","winrust","filesmate","aichat","windhawk","dust","zoxide","wisp","lm-studio","biome"];
+const STATUS={checked:["green","Проверено редакцией 2"],catalog:["gray","Только каталог"],eco:["violet","Инструмент экосистемы"],name:["amber","Только имя"]};
+const REVIEW={shell:"Возможно изменение оболочки/рабочего стола",admin:"Возможны права администратора или служба",paid:"Возможны платные внешние сервисы"};
+const FILTERS=[["all","Все"],["checked","Ред. 2"],["catalog","Каталог"],["eco","Экосистема"],["name","Имена"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const initial=a=>esc(a.name.replace(/[^A-Za-zА-Яа-я0-9]/g,"").slice(0,1).toUpperCase());
+const tile=(a,cls="")=>`<div class="tile ${cls}" style="background:${a.g}">${initial(a)}</div>`;
+let state={filter:"all",q:"",selected:"rustwtm"};
+const linkStatus=a=>a.repo?"repository":a.home?"homepage":a.linkNote?"catalog_aggregator_url":"missing_url";
+
+function renderOverview(){
+  const ids=["rustwtm","teka","cc-switch","filesmate"];
+  $("#ov-picks").innerHTML=ids.map(id=>{const a=APPS[id];const [pc,pl]=STATUS[a.status];return `<button class="row-item" data-open="${id}">${tile(a)}<div class="tx"><b>${esc(a.name)}</b><small>${esc(a.summary)}</small><div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px"><span class="tag">${esc(a.stack)}</span><span class="tag">${esc(a.license)}</span><span class="tag">${esc(a.cats)}</span></div></div><span class="pill ${pc}">${pl}</span><span class="arr"><svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></button>`;}).join("");
+  const at=["seelen-ui","winrust","smooth"];
+  $("#ov-attn").innerHTML=at.map(id=>{const a=APPS[id];const tag=a.review.includes("shell")?"оболочка":"служба";return `<button class="ov-attn" data-open="${id}">${tile(a)}<b>${esc(a.name)}</b><span class="why">${a.review.map(r=>REVIEW[r]).join(" · ")}</span><span class="pill ${id==="winrust"?"rose":"amber"}">${tag}</span></button>`;}).join("");
+}
+function matches(id){
+  const a=APPS[id];
+  if(state.filter!=="all"&&a.status!==state.filter) return false;
+  if(state.q){const hay=(a.name+" "+a.summary+" "+a.stack+" "+a.license+" "+a.cats).toLowerCase();return state.q.toLowerCase().split(/\s+/).every(w=>hay.includes(w));}
+  return true;
+}
+function renderList(){
+  $("#filters").innerHTML=FILTERS.map(([k,l])=>{const n=k==="all"?ORDER.length:ORDER.filter(id=>APPS[id].status===k).length;return `<button class="lf ${state.filter===k?"on":""}" data-filter="${k}">${l} <span style="opacity:.6">${n}</span></button>`;}).join("");
+  const ids=ORDER.filter(matches);
+  $("#list-count").textContent=`> ${ids.length} из ${ORDER.length} примеров · в датасете 513 записей`;
+  $("#list").innerHTML=ids.length?ids.map(id=>{const a=APPS[id];return `<button class="lrow ${state.selected===id?"sel":""}" data-open="${id}">${tile(a)}<div class="tx"><b>${esc(a.name)}</b><small>${a.summary?esc(a.summary):"только имя, без описания"}</small></div><span class="st ${a.status}" title="${STATUS[a.status][1]}"></span></button>`;}).join(""):`<div class="empty-sm"><b>Ничего не найдено</b><span>Измените запрос или фильтр.</span></div>`;
+  const sel=$(".lrow.sel"); if(sel) sel.scrollIntoView({block:"nearest"});
+}
+function renderInspector(id){
+  state.selected=id;
+  const a=APPS[id]||APPS.rustwtm;const [pc,pl]=STATUS[a.status];const e2=a.e2;
+  const src=a.repo?`<a class="btn sm" href="${a.url}" target="_blank" rel="noopener"><svg class="ic ic-sm"><use href="#i-ext"/></svg> Репозиторий</a>`:a.home?`<a class="btn sm" href="${a.url}" target="_blank" rel="noopener"><svg class="ic ic-sm"><use href="#i-ext"/></svg> Сайт</a>`:"";
+  const e2block=a.status==="checked"?`${e2&&e2.findings?`<dl class="kv" style="margin-bottom:7px"><dt>Windows (заявлено)</dt><dd>${esc(e2.windows)}</dd><dt>Стек / лицензия</dt><dd>${esc(e2.stackLicense)}</dd></dl><div class="quote"><b>Findings</b>${esc(e2.findings)}</div><div class="quote"><b>Рекомендация редакции</b>${esc(e2.rec)}</div>`:`<div class="notice blue"><svg class="ic ic-sm"><use href="#i-info"/></svg><div>Строка редакции 2 есть. Полный текст — в <code>catalog/apps.json → edition2_verification</code>.</div></div>`}`:`<p class="tiny" style="margin:0">Редакция 2 не проверяла эту запись: данных о совместимости и риске нет.</p>`;
+  const flags=a.review.length?a.review.map(r=>`<div class="flagrow"><svg class="ic ic-sm"><use href="#i-alert"/></svg><span>${REVIEW[r]}</span></div>`).join(""):`<p class="tiny" style="margin:0">Флагов нет или они не применялись.</p>`;
+  const srcBlock=a.repo?`<span class="tag"><code>repository</code></span><a class="tag" href="${a.url}" target="_blank" rel="noopener" style="text-decoration:underline">${esc(a.repo)}</a>`
+    :a.home?`<span class="tag"><code>homepage</code></span><span class="tag">${esc(a.home)}</span>`
+    :a.linkNote?`<span class="tag"><code>catalog_aggregator_url</code></span><span class="tiny" style="margin:0">${esc(a.linkNote)}</span>`
+    :`<span class="tag"><code>missing_url</code></span><span class="tiny" style="margin:0">Ссылки на источник нет — требуется найти официальный upstream.</span>`;
+  $("#inspector").innerHTML=`<article class="insp">
+    <div class="insp-head">${tile(a,"lg")}<div class="tx"><h2>${esc(a.name)} <span class="pill ${pc}">${pl}</span></h2><p class="sub">${esc(a.summary||"Запись только с именем — описание в каталоге отсутствует.")}</p></div></div>
+    <div class="insp-body">
+      <div class="shot"><div><svg class="ic"><use href="#i-monitor"/></svg><b>Скриншот не загружен</b><span>Официальные изображения появятся после проверки источников. Заглушка не изображает программу.</span></div></div>
+      <div class="acts">
+        <button class="btn primary" disabled title="Демо-макет: установка появится на Этапе 2"><svg class="ic ic-sm"><use href="#i-download"/></svg> В очередь</button>
+        ${src}${a.status==="name"?`<span class="tag">нужна проверка источника</span>`:""}
+        <span class="grow">кнопки действий отключены в макете</span>
+      </div>
+      <div class="cols2">
+        <div class="block"><h4>Из каталога</h4><dl class="kv">
+          <dt>Тип записи</dt><dd>${a.status==="name"?"candidate_name":a.status==="eco"?"ecosystem_tool":"application"}</dd>
+          <dt>Категории</dt><dd>${esc(a.cats)}</dd>
+          <dt>Стек</dt><dd>${a.stack?esc(a.stack):"не указан"}</dd>
+          <dt>Лицензия</dt><dd>${a.license==="unknown"?"не проверена":"упомянута: "+esc(a.license)}</dd>
+          <dt>Оценка каталога</dt><dd>${a.maturity==="unknown"?"нет":esc(a.maturity)}</dd>
+          <dt>Дата редакции</dt><dd>27.12.2026</dd>
+        </dl>
+        <div class="src-links">${srcBlock}</div></div>
+        <div class="block"><h4>Проверка редакции 2</h4>${e2block}</div>
+      </div>
+      <div class="block"><h4>Требует ручной проверки</h4>${flags}<p class="tiny">review_flags — эвристики по тексту каталога, не итоговая оценка риска. Совместимость App Hub: не проверялась.</p></div>
+    </div>
+  </article>`;
+  renderList();
+}
+function setCrumbs(text){ $("#crumbs").innerHTML=`App Hub <i>/</i> <b>${esc(text)}</b>`; }
+function go(screen,arg){
+  const screens=[...document.querySelectorAll(".screen")];
+  const t=screens.find(s=>s.dataset.screen===screen)||screens.find(s=>s.dataset.screen==="overview");
+  screens.forEach(s=>s.classList.toggle("on",s===t));
+  const titles={overview:"Сводка",catalog:(arg?APPS[arg]?APPS[arg].name:"Каталог":"Каталог"),queue:"Очередь",installed:"Установлено"};
+  setCrumbs(screen==="stub"?(arg||"Раздел"):titles[screen]||"Сводка");
+  if(screen==="stub"){$("#stub-title").textContent=arg||"Раздел";$("#stub-title2").textContent=arg||"Раздел";}
+  document.querySelectorAll(".rbtn").forEach(b=>{
+    const g=b.dataset.go;let on=false;
+    if(screen==="catalog") on=g==="catalog";
+    else if(screen==="stub") on=g==="stub"&&b.dataset.title===(arg||"");
+    else on=g===screen;
+    b.classList.toggle("on",on);
+  });
+  window.scrollTo({top:0,behavior:"instant"});
+}
+function openApp(id){
+  renderInspector(id);
+  const h=`card-${id}`;
+  if(location.hash!==`#${h}`) location.hash=h;
+  go("catalog",id);
+}
+function routeFromHash(){
+  const h=decodeURIComponent(location.hash.replace(/^#/,""));
+  if(h.startsWith("card-")){const id=h.slice(5);const real=APPS[id]?id:"rustwtm";renderInspector(real);go("catalog",real);}
+  else if(h.startsWith("stub-")){go("stub",h.slice(5)||"Раздел");}
+  else if(["overview","catalog","queue","installed"].includes(h)){if(h==="catalog"){renderInspector(state.selected);go("catalog",state.selected);}else go(h);}
+  else {renderInspector(state.selected);go("overview");}
+}
+document.addEventListener("click",e=>{
+  const open=e.target.closest("[data-open]");
+  if(open){openApp(open.dataset.open);return;}
+  const f=e.target.closest("[data-filter]");
+  if(f){state.filter=f.dataset.filter;renderList();return;}
+  const nav=e.target.closest("[data-go]");
+  if(nav){
+    const s=nav.dataset.go;
+    if(s==="stub"){const t=nav.dataset.title||"Раздел";if(location.hash!==`#stub-${encodeURIComponent(t)}`)location.hash=`stub-${t}`;go("stub",t);}
+    else if(s==="catalog"){if(location.hash!=="#catalog")location.hash="catalog";renderInspector(state.selected);go("catalog",state.selected);}
+    else{if(location.hash!==`#${s}`)location.hash=s;go(s);}
+  }
+});
+function applySearch(q){
+  state.q=q;state.filter="all";
+  if(location.hash!=="#catalog")location.hash="catalog";
+  renderInspector(state.selected);renderList();go("catalog",state.selected);
+}
+$("#top-search").addEventListener("input",e=>applySearch(e.target.value));
+$("#list-search").addEventListener("input",e=>{state.q=e.target.value;renderList();});
+window.addEventListener("hashchange",routeFromHash);
+renderOverview();renderInspector("rustwtm");routeFromHash();
+</script>
+</body>
+</html>

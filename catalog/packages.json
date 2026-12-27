@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1.0-draft",
+  "generated_at": "2026-12-27T16:40:00Z",
+  "source_date": "2026-12-27",
+  "notes": "Проверенный минимум: только официальные GitHub Releases с опубликованным SHA-256 (digest GitHub / SHA256SUMS.txt), сверенным с фактически скачанным ассетом. keel не включён: официальный репозиторий из карточки каталога (github.com/Runitupshawty/keel) недоступен (404). Реальные установщики в процессе проверки не запускались, кроме ручной установки zoxide по отдельному согласию.",
+  "packages": [
+    {
+      "id": "zoxide-win-x64-0-11-0",
+      "app_id": "zoxide",
+      "title": "zoxide 0.11.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.11.0",
+      "source": {
+        "type": "github_release",
+        "repo": "ajeetdsouza/zoxide",
+        "tag": "v0.11.0",
+        "asset_name": "zoxide-0.11.0-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 578744,
+      "sha256": "cfc6e70f4daa794502023f90eb810756e678e90c7c98d8b95e55c26daa25c6e8",
+      "executable": "zoxide.exe",
+      "release_notes": "zoxide 0.11.0: добавлены GitHub artifact attestations; база хранится в db.txt; исправления совместимости (см. официальный релиз).",
+      "license": "MIT",
+      "notes": "Официальный GitHub Release ajeetdsouza/zoxide v0.11.0, ассет x86_64-pc-windows-msvc.zip. digest GitHub sha256:cfc6e70f… совпал с SHA-256 скачанного файла; внутри zoxide.exe (Authenticode: не подписан) и документация. Проверено 2026-12-27."
+    },
+    {
+      "id": "filesmate-polish454-portable-x64",
+      "app_id": "filesmate",
+      "title": "FilesMate Polish454 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.1.0-test-beta.20261227.polish454",
+      "source": {
+        "type": "github_release",
+        "repo": "DieDust/FilesMate",
+        "tag": "v0.1.0-test-beta.20261227.polish454",
+        "asset_name": "FilesMate-Polish454-Portable-x64.zip"
+      },
+      "size_bytes": 44101177,
+      "sha256": "69d06514286e963228815c13c69a297aa0aca75b01faece79dd3b97b40caa5f8",
+      "executable": "filesmate-rust.exe",
+      "release_notes": "FilesMate Polish454: подсказки при перемещении занятых файлов в корзину (см. официальный релиз). Тег содержит test-beta — это тестовый/полировочный выпуск.",
+      "license": "Apache-2.0",
+      "notes": "Официальный GitHub Release DieDust/FilesMate с тегом v0.1.0-test-beta.20261227.polish454 (GitHub помечает prerelease=false, но тег содержит test-beta). digest GitHub sha256:69d06514… совпал с SHA-256 скачанного файла и SHA256SUMS.txt релиза; внутри filesmate-rust.exe, вспомогательные exe и лицензии. Реальная установка/запуск FilesMate не выполнялись (только проверка ассета). Проверено 2026-12-27."
+    }
+  ]
+}

@@ -1,0 +1,2976 @@
+{
+    "generated_at":  "2026-12-27T07:21:14Z",
+    "source_date":  "2026-12-27",
+    "inputs":  {
+                   "md":  {
+                              "file":  "Rust_Windows_10_11_Catalog_Edition_2/Rust_Windows_10_11_Research_Catalog_Edition_2.md",
+                              "lines":  672,
+                              "sha256":  "e98facd1d2bc55ad19274cb4f5b8f1e2f6d4fe3e0b73bee6a3d170c979b2cf70"
+                          },
+                   "xlsx":  {
+                                "file":  "Rust_Windows_10_11_Catalog_Edition_2/Rust_Windows_10_11_Catalog.xlsx",
+                                "sheet":  "Каталог",
+                                "data_rows":  310,
+                                "header":  [
+                                               "Проект",
+                                               "Назначение",
+                                               "Язык / стек",
+                                               "Совместимость",
+                                               "Бесплатность / ограничения",
+                                               "Оценка",
+                                               "Источник"
+                                           ],
+                                "sha256":  "485e1206b999daabe02467c31a73620acee74a3312f033e5128d858bf5a4e703"
+                            }
+               },
+    "md_tables":  [
+                      {
+                          "section":  "1.1",
+                          "h1":  "1. Windows 10",
+                          "h2":  "1.1 Подтверждённые или заявленные проекты для Windows 10",
+                          "type":  "general6",
+                          "md_line":  53,
+                          "header":  [
+                                         "Проект",
+                                         "Назначение",
+                                         "Язык/стек",
+                                         "Совместимость",
+                                         "Бесплатность / ограничения",
+                                         "Оценка"
+                                     ],
+                          "row_count":  52
+                      },
+                      {
+                          "section":  "2.1",
+                          "h1":  "2. Windows 11",
+                          "h2":  "2.1 Проекты с явной ориентацией на Windows 11",
+                          "type":  "general6",
+                          "md_line":  126,
+                          "header":  [
+                                         "Проект",
+                                         "Назначение",
+                                         "Язык/стек",
+                                         "Совместимость",
+                                         "Бесплатность / ограничения",
+                                         "Оценка"
+                                     ],
+                          "row_count":  6
+                      },
+                      {
+                          "section":  "3.1",
+                          "h1":  "3. Общий каталог Windows 10 + Windows 11 и cross-platform",
+                          "h2":  "3.1 Рабочий стол, оболочка, запуск приложений и управление окнами",
+                          "type":  "general4",
+                          "md_line":  156,
+                          "header":  [
+                                         "Проект",
+                                         "Что делает",
+                                         "Стек",
+                                         "Комментарий"
+                                     ],
+                          "row_count":  13
+                      },
+                      {
+                          "section":  "3.2",
+                          "h1":  "3. Общий каталог Windows 10 + Windows 11 и cross-platform",
+                          "h2":  "3.2 Файловые менеджеры и работа с файлами",
+                          "type":  "general4",
+                          "md_line":  174,
+                          "header":  [
+                                         "Проект",
+                                         "Возможности",
+                                         "Стек",
+                                         "Windows"
+                                     ],
+                          "row_count":  18
+                      },
+                      {
+                          "section":  "3.3",
+                          "h1":  "3. Общий каталог Windows 10 + Windows 11 и cross-platform",
+                          "h2":  "3.3 Мониторинг, диагностика, процессы, диски",
+                          "type":  "general4",
+                          "md_line":  197,
+                          "header":  [
+                                         "Проект",
+                                         "Назначение",
+                                         "Стек",
+                                         "Особенности/риски"
+                                     ],
+                          "row_count":  17
+                      },
+                      {
+                          "section":  "3.4",
+                          "h1":  "3. Общий каталог Windows 10 + Windows 11 и cross-platform",
+                          "h2":  "3.4 Сеть, SSH, прокси, API, удалённый доступ",
+                          "type":  "general4",
+                          "md_line":  219,
+                          "header":  [
+                                         "Проект",
+                                         "Назначение",
+                                         "Стек",
+                                         "Бесплатность/условия"
+                                     ],
+                          "row_count":  19
+                      },
+                      {
+                          "section":  "3.5",
+                          "h1":  "3. Общий каталог Windows 10 + Windows 11 и cross-platform",
+                          "h2":  "3.5 Безопасность, шифрование, приватность",
+                          "type":  "general4",
+                          "md_line":  243,
+                          "header":  [
+                                         "Проект",
+                                         "Назначение",
+                                         "Стек",
+                                         "Примечание"
+                                     ],
+                          "row_count":  10
+                      },
+                      {
+                          "section":  "3.6",
+                          "h1":  "3. Общий каталог Windows 10 + Windows 11 и cross-platform",
+                          "h2":  "3.6 Резервное копирование, синхронизация, облачные хранилища",
+                          "type":  "general4",
+                          "md_line":  258,
+                          "header":  [
+                                         "Проект",
+                                         "Назначение",
+                                         "Стек",
+                                         "Важные условия"
+                                     ],
+                          "row_count":  7
+                      },
+                      {
+                          "section":  "3.7",
+                          "h1":  "3. Общий каталог Windows 10 + Windows 11 и cross-platform",
+                          "h2":  "3.7 Разработка, код, Git, терминалы, автоматизация",
+                          "type":  "general4",
+                          "md_line":  270,
+                          "header":  [
+                                         "Проект",
+                                         "Назначение",
+                                         "Стек",
+                                         "Условия"
+                                     ],
+                          "row_count":  32
+                      },
+                      {
+                          "section":  "3.8",
+                          "h1":  "3. Общий каталог Windows 10 + Windows 11 и cross-platform",
+                          "h2":  "3.8 Базы данных, таблицы и данные",
+                          "type":  "general4",
+                          "md_line":  307,
+                          "header":  [
+                                         "Проект",
+                                         "Назначение",
+                                         "Стек",
+                                         "Примечание"
+                                     ],
+                          "row_count":  12
+                      },
+                      {
+                          "section":  "3.9",
+                          "h1":  "3. Общий каталог Windows 10 + Windows 11 и cross-platform",
+                          "h2":  "3.9 Документы, заметки, офис, чтение и знания",
+                          "type":  "general4",
+                          "md_line":  324,
+                          "header":  [
+                                         "Проект",
+                                         "Назначение",
+                                         "Стек",
+                                         "Примечание"
+                                     ],
+                          "row_count":  14
+                      },
+                      {
+                          "section":  "3.10",
+                          "h1":  "3. Общий каталог Windows 10 + Windows 11 и cross-platform",
+                          "h2":  "3.10 Графика, фото, скриншоты, видео и аудио",
+                          "type":  "general4",
+                          "md_line":  343,
+                          "header":  [
+                                         "Проект",
+                                         "Назначение",
+                                         "Стек",
+                                         "Ограничения"
+                                     ],
+                          "row_count":  20
+                      },
+                      {
+                          "section":  "3.11",
+                          "h1":  "3. Общий каталог Windows 10 + Windows 11 и cross-platform",
+                          "h2":  "3.11 Коммуникации, облака, удалённая работа",
+                          "type":  "general4",
+                          "md_line":  368,
+                          "header":  [
+                                         "Проект",
+                                         "Назначение",
+                                         "Стек",
+                                         "Внешние зависимости"
+                                     ],
+                          "row_count":  9
+                      },
+                      {
+                          "section":  "3.12",
+                          "h1":  "3. Общий каталог Windows 10 + Windows 11 и cross-platform",
+                          "h2":  "3.12 Финансы, продуктивность, задачи и прочее",
+                          "type":  "general4",
+                          "md_line":  382,
+                          "header":  [
+                                         "Проект",
+                                         "Назначение",
+                                         "Стек",
+                                         "Условия"
+                                     ],
+                          "row_count":  12
+                      },
+                      {
+                          "section":  "4.1",
+                          "h1":  "4. Локальный ИИ, OpenCode, Ollama и AI-агенты",
+                          "h2":  "4.1 Наиболее интересные для OpenCode и coding-agent workflows",
+                          "type":  "general6",
+                          "md_line":  405,
+                          "header":  [
+                                         "Проект",
+                                         "Назначение",
+                                         "Стек",
+                                         "Windows",
+                                         "Бесплатность и оговорки",
+                                         "Оценка"
+                                     ],
+                          "row_count":  43
+                      },
+                      {
+                          "section":  "6",
+                          "h1":  "6. Исключения и проекты с оговорками",
+                          "h2":  "",
+                          "type":  "exceptions",
+                          "md_line":  533,
+                          "header":  [
+                                         "Проект/класс",
+                                         "Почему нельзя безоговорочно считать бесплатным полнофункциональным"
+                                     ],
+                          "row_count":  9
+                      },
+                      {
+                          "section":  "edition2",
+                          "h1":  "Редакция 2 — дополнительная проверка ключевых проектов (27.12.2026)",
+                          "h2":  "Проверенные кандидаты и важные уточнения",
+                          "type":  "edition2",
+                          "md_line":  623,
+                          "header":  [
+                                         "Проект",
+                                         "Windows",
+                                         "Стек / лицензия",
+                                         "Что подтверждено и ограничения",
+                                         "Рекомендация"
+                                     ],
+                          "row_count":  17
+                      }
+                  ],
+    "md_table_data_rows":  301,
+    "md_table_rows_by_section":  {
+                                     "1.1":  52,
+                                     "2.1":  6,
+                                     "3.1":  13,
+                                     "3.2":  18,
+                                     "3.3":  17,
+                                     "3.4":  19,
+                                     "3.5":  10,
+                                     "3.6":  7,
+                                     "3.7":  32,
+                                     "3.8":  12,
+                                     "3.9":  14,
+                                     "3.10":  20,
+                                     "3.11":  9,
+                                     "3.12":  12,
+                                     "4.1":  43,
+                                     "edition2":  17
+                                 },
+    "xlsx_rows":  310,
+    "xlsx_unmatched_rows":  [
+
+                            ],
+    "md_rows_without_xlsx":  [
+
+                             ],
+    "md_vs_xlsx_differences":  [
+
+                               ],
+    "cell_count_mismatches":  [
+
+                              ],
+    "malformed_md_links":  [
+                               {
+                                   "line":  185,
+                                   "section":  "3.2",
+                                   "name":  "Elio",
+                                   "url":  "https://github.com/search?q=Elio+Rust+file+manager\u0026type=repositories"
+                               },
+                               {
+                                   "line":  192,
+                                   "section":  "3.2",
+                                   "name":  "MetaClean",
+                                   "url":  "https://github.com/search?q=Rust+Windows+project\u0026type=repositories"
+                               },
+                               {
+                                   "line":  203,
+                                   "section":  "3.3",
+                                   "name":  "TMOP",
+                                   "url":  "https://github.com/search?q=Rust+Windows+project\u0026type=repositories"
+                               },
+                               {
+                                   "line":  207,
+                                   "section":  "3.3",
+                                   "name":  "SquirrelDisk",
+                                   "url":  "https://github.com/search?q=Rust+Windows+project\u0026type=repositories"
+                               },
+                               {
+                                   "line":  208,
+                                   "section":  "3.3",
+                                   "name":  "SpaceKnife",
+                                   "url":  "https://github.com/search?q=Rust+Windows+project\u0026type=repositories"
+                               },
+                               {
+                                   "line":  209,
+                                   "section":  "3.3",
+                                   "name":  "MangoDisk",
+                                   "url":  "https://github.com/search?q=Rust+Windows+project\u0026type=repositories"
+                               },
+                               {
+                                   "line":  212,
+                                   "section":  "3.3",
+                                   "name":  "portview",
+                                   "url":  "https://github.com/search?q=Rust+Windows+project\u0026type=repositories"
+                               },
+                               {
+                                   "line":  214,
+                                   "section":  "3.3",
+                                   "name":  "netwatch",
+                                   "url":  "https://github.com/search?q=Rust+Windows+project\u0026type=repositories"
+                               },
+                               {
+                                   "line":  227,
+                                   "section":  "3.4",
+                                   "name":  "Zond",
+                                   "url":  "https://github.com/search?q=Rust+Windows+project\u0026type=repositories"
+                               },
+                               {
+                                   "line":  246,
+                                   "section":  "3.5",
+                                   "name":  "ssh-vault",
+                                   "url":  "https://github.com/search?q=Rust+Windows+project\u0026type=repositories"
+                               },
+                               {
+                                   "line":  248,
+                                   "section":  "3.5",
+                                   "name":  "Raspirus",
+                                   "url":  "https://github.com/search?q=Rust+Windows+project\u0026type=repositories"
+                               },
+                               {
+                                   "line":  278,
+                                   "section":  "3.7",
+                                   "name":  "Wu",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  279,
+                                   "section":  "3.7",
+                                   "name":  "BigText",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  313,
+                                   "section":  "3.8",
+                                   "name":  "Tabularis",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  314,
+                                   "section":  "3.8",
+                                   "name":  "Tusk",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  315,
+                                   "section":  "3.8",
+                                   "name":  "Zedis",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  316,
+                                   "section":  "3.8",
+                                   "name":  "sabiql",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  317,
+                                   "section":  "3.8",
+                                   "name":  "SQLKit",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  318,
+                                   "section":  "3.8",
+                                   "name":  "Thoth",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  319,
+                                   "section":  "3.8",
+                                   "name":  "DuckLocal",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  328,
+                                   "section":  "3.9",
+                                   "name":  "Folyn",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  329,
+                                   "section":  "3.9",
+                                   "name":  "PinkDown",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  330,
+                                   "section":  "3.9",
+                                   "name":  "Markview",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  331,
+                                   "section":  "3.9",
+                                   "name":  "VisiGrid",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  333,
+                                   "section":  "3.9",
+                                   "name":  "Noteriv",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  334,
+                                   "section":  "3.9",
+                                   "name":  "Koru",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  335,
+                                   "section":  "3.9",
+                                   "name":  "LightRead",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  336,
+                                   "section":  "3.9",
+                                   "name":  "Comic Commander",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  337,
+                                   "section":  "3.9",
+                                   "name":  "Papr",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  350,
+                                   "section":  "3.10",
+                                   "name":  "Snow Shot",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  351,
+                                   "section":  "3.10",
+                                   "name":  "Kiri",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  352,
+                                   "section":  "3.10",
+                                   "name":  "LocalSR",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  353,
+                                   "section":  "3.10",
+                                   "name":  "VoiceStudio",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  354,
+                                   "section":  "3.10",
+                                   "name":  "OpenScreen",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  355,
+                                   "section":  "3.10",
+                                   "name":  "Frame",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  356,
+                                   "section":  "3.10",
+                                   "name":  "OpenSubs",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  357,
+                                   "section":  "3.10",
+                                   "name":  "Mimi",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  358,
+                                   "section":  "3.10",
+                                   "name":  "Glimpse",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  359,
+                                   "section":  "3.10",
+                                   "name":  "Sayglyph",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  360,
+                                   "section":  "3.10",
+                                   "name":  "Patina",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  361,
+                                   "section":  "3.10",
+                                   "name":  "Festival",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  362,
+                                   "section":  "3.10",
+                                   "name":  "Synkopa",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  363,
+                                   "section":  "3.10",
+                                   "name":  "openDJ",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  372,
+                                   "section":  "3.11",
+                                   "name":  "Quill",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  373,
+                                   "section":  "3.11",
+                                   "name":  "OpenWren",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  374,
+                                   "section":  "3.11",
+                                   "name":  "Aster Mail",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  375,
+                                   "section":  "3.11",
+                                   "name":  "DriveCraft",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  376,
+                                   "section":  "3.11",
+                                   "name":  "BucketBridge",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  377,
+                                   "section":  "3.11",
+                                   "name":  "Skykeep",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  385,
+                                   "section":  "3.12",
+                                   "name":  "Finoinc",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  390,
+                                   "section":  "3.12",
+                                   "name":  "Furtherance",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  391,
+                                   "section":  "3.12",
+                                   "name":  "todofy",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  392,
+                                   "section":  "3.12",
+                                   "name":  "kanzo",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  393,
+                                   "section":  "3.12",
+                                   "name":  "Papr",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  395,
+                                   "section":  "3.12",
+                                   "name":  "OpenTypeless",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  433,
+                                   "section":  "4.1",
+                                   "name":  "abtop",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  434,
+                                   "section":  "4.1",
+                                   "name":  "CodeBurn",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  435,
+                                   "section":  "4.1",
+                                   "name":  "rtk",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  436,
+                                   "section":  "4.1",
+                                   "name":  "uteke",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  437,
+                                   "section":  "4.1",
+                                   "name":  "webclaw",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  439,
+                                   "section":  "4.1",
+                                   "name":  "Codewhale",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  440,
+                                   "section":  "4.1",
+                                   "name":  "Forge",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  441,
+                                   "section":  "4.1",
+                                   "name":  "OpenHuman",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  442,
+                                   "section":  "4.1",
+                                   "name":  "Bebok",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  443,
+                                   "section":  "4.1",
+                                   "name":  "IDE TEA",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  444,
+                                   "section":  "4.1",
+                                   "name":  "Kagan",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  445,
+                                   "section":  "4.1",
+                                   "name":  "TUICommander",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  446,
+                                   "section":  "4.1",
+                                   "name":  "Krill",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  447,
+                                   "section":  "4.1",
+                                   "name":  "Agent Usage",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               },
+                               {
+                                   "line":  448,
+                                   "section":  "4.1",
+                                   "name":  "TernaryCode",
+                                   "url":  "https://github.com/search?q=Rust+Windows+app\u0026type=repositories"
+                               }
+                           ],
+    "exceptions_rows":  [
+                            {
+                                "line":  535,
+                                "cls":  "Mullvad VPN",
+                                "why":  "Клиент бесплатный/open-source, но сам VPN-сервис платный"
+                            },
+                            {
+                                "line":  536,
+                                "cls":  "Любые AI GUI с OpenAI/Anthropic/OpenRouter/Gemini endpoints",
+                                "why":  "Приложение может быть бесплатным, но inference оплачивается отдельно; BYOK не означает бесплатные токены"
+                            },
+                            {
+                                "line":  537,
+                                "cls":  "Ollama GUI / Jan / Moly / LocalMOD",
+                                "why":  "Локальный inference бесплатен в смысле отсутствия API-тарификации, но модели могут иметь собственные лицензии, требования к GPU и условия распространения"
+                            },
+                            {
+                                "line":  538,
+                                "cls":  "RustDesk",
+                                "why":  "Клиент бесплатен; публичная инфраструктура, relay и коммерческие предложения могут иметь отдельные условия. Self-host требует сервера и администрирования"
+                            },
+                            {
+                                "line":  539,
+                                "cls":  "Cloud sync clients",
+                                "why":  "Программа бесплатна, но iCloud/S3/облачный диск и трафик оплачиваются по тарифам поставщика"
+                            },
+                            {
+                                "line":  540,
+                                "cls":  "Proxy clients",
+                                "why":  "GUI бесплатен; подписка на proxy/VPN/узлы не входит в программу"
+                            },
+                            {
+                                "line":  541,
+                                "cls":  "Open-source IDE с AI",
+                                "why":  "Редактор бесплатный, но AI provider, API key и hosted model могут стоить денег"
+                            },
+                            {
+                                "line":  542,
+                                "cls":  "WinRust / shell replacements",
+                                "why":  "Бесплатность не равна низкому риску: изменения панели, Explorer, поиска, реестра и служб могут влиять на вход в систему и восстановление"
+                            },
+                            {
+                                "line":  543,
+                                "cls":  "Security scanners",
+                                "why":  "Наличие open-source сканера не делает его полноценной заменой Defender/EDR; не отключать штатную защиту"
+                            }
+                        ],
+    "bullets_1_2_count":  7,
+    "groups_2_2_count":  8,
+    "unmatched_2_2_names":  [
+                                {
+                                    "name":  "Biome",
+                                    "group":  "Разработка",
+                                    "line":  143,
+                                    "action":  "created_candidate_record"
+                                }
+                            ],
+    "ecosystem_4_2_count":  8,
+    "section5":  {
+                     "total_names":  453,
+                     "unique_keys":  452,
+                     "new_apps_from_section5":  285,
+                     "multi_group_names":  [
+                                               {
+                                                   "name":  "dust",
+                                                   "key":  "dust",
+                                                   "groups":  [
+                                                                  "Коммуникации / cloud / database / finance / games",
+                                                                  "Мониторинг / диски / процессы"
+                                                              ]
+                                               }
+                                           ]
+                 },
+    "totals":  {
+                   "unique_records":  513,
+                   "record_types":  {
+                                        "application":  219,
+                                        "ecosystem_tool":  8,
+                                        "candidate_name":  286
+                                    },
+                   "verification_status":  {
+                                               "catalog_checked_edition_2":  17,
+                                               "catalog_only":  205,
+                                               "ecosystem_reference":  5,
+                                               "name_only":  286
+                                           },
+                   "link_status":  {
+                                       "repository":  148,
+                                       "homepage":  1,
+                                       "search_url":  66,
+                                       "generic_github_url":  6,
+                                       "catalog_aggregator_url":  1,
+                                       "missing_url":  291
+                                   },
+                   "audit_flags":  {
+                                       "mentioned_win10_list":  51,
+                                       "duplicate_occurrences":  185,
+                                       "also_in_section_5_names":  167,
+                                       "appears_in_multiple_section5_groups":  1,
+                                       "mentioned_win11_list":  5,
+                                       "search_url_not_upstream":  66,
+                                       "malformed_md_link":  69,
+                                       "generic_github_url":  6,
+                                       "multiple_distinct_urls":  1,
+                                       "stack_missing":  295,
+                                       "catalog_aggregator_url_not_upstream":  1,
+                                       "missing_url":  291,
+                                       "summary_missing":  286,
+                                       "name_only":  286,
+                                       "name_only_from_section_5":  285,
+                                       "name_only_from_2_2":  1
+                                   },
+                   "review_flags_heuristic":  {
+                                                  "review_possible_shell_or_desktop_change":  17,
+                                                  "review_possible_admin_or_service":  9,
+                                                  "review_possible_external_paid":  133
+                                              }
+               },
+    "xlsx_col0_formats":  {
+                              "name_dash_url":  231,
+                              "markdown_link_fragment":  70,
+                              "plain_name":  9
+                          },
+    "within_section_duplicates":  [
+                                      {
+                                          "id":  "seelen-ui",
+                                          "name":  "Seelen UI",
+                                          "section":  "3.1",
+                                          "count":  2,
+                                          "lines":  [
+                                                        158,
+                                                        164
+                                                    ]
+                                      },
+                                      {
+                                          "id":  "rustdesk",
+                                          "name":  "RustDesk",
+                                          "section":  "1.1",
+                                          "count":  2,
+                                          "lines":  [
+                                                        66,
+                                                        89
+                                                    ]
+                                      },
+                                      {
+                                          "id":  "typst",
+                                          "name":  "Typst",
+                                          "section":  "3.9",
+                                          "count":  2,
+                                          "lines":  [
+                                                        326,
+                                                        339
+                                                    ]
+                                      },
+                                      {
+                                          "id":  "qsv",
+                                          "name":  "qsv",
+                                          "section":  "3.8",
+                                          "count":  2,
+                                          "lines":  [
+                                                        311,
+                                                        320
+                                                    ]
+                                      },
+                                      {
+                                          "id":  "smooth",
+                                          "name":  "Smooth",
+                                          "section":  "2.1",
+                                          "count":  2,
+                                          "lines":  [
+                                                        128,
+                                                        133
+                                                    ]
+                                      },
+                                      {
+                                          "id":  "ternarycode",
+                                          "name":  "TernaryCode",
+                                          "section":  "4.1",
+                                          "count":  2,
+                                          "lines":  [
+                                                        410,
+                                                        448
+                                                    ]
+                                      },
+                                      {
+                                          "id":  "skills-manager",
+                                          "name":  "Skills Manager",
+                                          "section":  "4.1",
+                                          "count":  2,
+                                          "lines":  [
+                                                        412,
+                                                        449
+                                                    ]
+                                      }
+                                  ],
+    "repeated_table_or_bullet_occurrences":  {
+                                                 "apps_with_repeated_table_or_bullet_occurrences":  63,
+                                                 "by_occurrence_count":  [
+                                                                             {
+                                                                                 "occurrences":  2,
+                                                                                 "apps":  47
+                                                                             },
+                                                                             {
+                                                                                 "occurrences":  3,
+                                                                                 "apps":  10
+                                                                             },
+                                                                             {
+                                                                                 "occurrences":  4,
+                                                                                 "apps":  5
+                                                                             },
+                                                                             {
+                                                                                 "occurrences":  5,
+                                                                                 "apps":  1
+                                                                             }
+                                                                         ],
+                                                 "top":  [
+                                                             {
+                                                                 "id":  "smooth",
+                                                                 "name":  "Smooth",
+                                                                 "md_table_or_bullet_occurrences":  5,
+                                                                 "sections":  [
+                                                                                  "2.1",
+                                                                                  "2.1",
+                                                                                  "3.1",
+                                                                                  "edition2",
+                                                                                  "1.2"
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "id":  "edenexplorer",
+                                                                 "name":  "EdenExplorer",
+                                                                 "md_table_or_bullet_occurrences":  4,
+                                                                 "sections":  [
+                                                                                  "2.1",
+                                                                                  "3.2",
+                                                                                  "edition2",
+                                                                                  "1.2"
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "id":  "filesmate",
+                                                                 "name":  "FilesMate",
+                                                                 "md_table_or_bullet_occurrences":  4,
+                                                                 "sections":  [
+                                                                                  "2.1",
+                                                                                  "3.2",
+                                                                                  "edition2",
+                                                                                  "1.2"
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "id":  "rustdesk",
+                                                                 "name":  "RustDesk",
+                                                                 "md_table_or_bullet_occurrences":  4,
+                                                                 "sections":  [
+                                                                                  "1.1",
+                                                                                  "1.1",
+                                                                                  "3.4",
+                                                                                  "3.11"
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "id":  "seelen-ui",
+                                                                 "name":  "Seelen UI",
+                                                                 "md_table_or_bullet_occurrences":  4,
+                                                                 "sections":  [
+                                                                                  "1.1",
+                                                                                  "3.1",
+                                                                                  "3.1",
+                                                                                  "edition2"
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "id":  "teka",
+                                                                 "name":  "Teka",
+                                                                 "md_table_or_bullet_occurrences":  4,
+                                                                 "sections":  [
+                                                                                  "2.1",
+                                                                                  "3.2",
+                                                                                  "edition2",
+                                                                                  "1.2"
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "id":  "espanso",
+                                                                 "name":  "Espanso",
+                                                                 "md_table_or_bullet_occurrences":  3,
+                                                                 "sections":  [
+                                                                                  "1.1",
+                                                                                  "3.9",
+                                                                                  "3.12"
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "id":  "fd",
+                                                                 "name":  "fd",
+                                                                 "md_table_or_bullet_occurrences":  3,
+                                                                 "sections":  [
+                                                                                  "1.1",
+                                                                                  "3.2",
+                                                                                  "3.7"
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "id":  "glazewm",
+                                                                 "name":  "GlazeWM",
+                                                                 "md_table_or_bullet_occurrences":  3,
+                                                                 "sections":  [
+                                                                                  "1.1",
+                                                                                  "3.1",
+                                                                                  "edition2"
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "id":  "keel",
+                                                                 "name":  "Keel",
+                                                                 "md_table_or_bullet_occurrences":  3,
+                                                                 "sections":  [
+                                                                                  "1.1",
+                                                                                  "3.2",
+                                                                                  "edition2"
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "id":  "qsv",
+                                                                 "name":  "qsv",
+                                                                 "md_table_or_bullet_occurrences":  3,
+                                                                 "sections":  [
+                                                                                  "1.1",
+                                                                                  "3.8",
+                                                                                  "3.8"
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "id":  "rexplorer",
+                                                                 "name":  "Rexplorer",
+                                                                 "md_table_or_bullet_occurrences":  3,
+                                                                 "sections":  [
+                                                                                  "1.1",
+                                                                                  "3.2",
+                                                                                  "edition2"
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "id":  "rustwtm",
+                                                                 "name":  "RustWTM",
+                                                                 "md_table_or_bullet_occurrences":  3,
+                                                                 "sections":  [
+                                                                                  "1.1",
+                                                                                  "3.3",
+                                                                                  "edition2"
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "id":  "typst",
+                                                                 "name":  "Typst",
+                                                                 "md_table_or_bullet_occurrences":  3,
+                                                                 "sections":  [
+                                                                                  "1.1",
+                                                                                  "3.9",
+                                                                                  "3.9"
+                                                                              ]
+                                                             },
+                                                             {
+                                                                 "id":  "winrust",
+                                                                 "name":  "WinRust",
+                                                                 "md_table_or_bullet_occurrences":  3,
+                                                                 "sections":  [
+                                                                                  "1.1",
+                                                                                  "3.1",
+                                                                                  "edition2"
+                                                                              ]
+                                                             }
+                                                         ]
+                                             },
+    "duplicates":  [
+                       {
+                           "id":  "bore",
+                           "name":  "bore",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.4",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "mimi",
+                           "name":  "Mimi",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "oxideterm",
+                           "name":  "OxideTerm",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.4",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "rathole",
+                           "name":  "rathole",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.4",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "glimpse",
+                           "name":  "Glimpse",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "zond",
+                           "name":  "Zond",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.4",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "miniserve",
+                           "name":  "miniserve",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.4",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "opensubs",
+                           "name":  "OpenSubs",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "voicestudio",
+                           "name":  "VoiceStudio",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "zed",
+                           "name":  "Zed",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "lapce",
+                           "name":  "Lapce",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "openscreen",
+                           "name":  "OpenScreen",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "frame",
+                           "name":  "Frame",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "openlogi",
+                           "name":  "OpenLogi",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.4",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "hoard",
+                           "name":  "Hoard",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.6",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "gping",
+                           "name":  "gping",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.4",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "metaclean",
+                           "name":  "MetaClean",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "ripgrep-all",
+                           "name":  "ripgrep-all",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "tmop",
+                           "name":  "TMOP",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.3",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "nomino",
+                           "name":  "nomino",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "bat",
+                           "name":  "bat",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "eza",
+                           "name":  "eza",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "ouch",
+                           "name":  "ouch",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "squirreldisk",
+                           "name":  "SquirrelDisk",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.3",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "netwatch",
+                           "name":  "netwatch",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.3",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "scaphandre",
+                           "name":  "Scaphandre",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.3",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "trippy",
+                           "name":  "Trippy",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.4",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "bandwhich",
+                           "name":  "bandwhich",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.3",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "spaceknife",
+                           "name":  "SpaceKnife",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.3",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "mangodisk",
+                           "name":  "MangoDisk",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.3",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "portview",
+                           "name":  "portview",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.3",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "helix",
+                           "name":  "Helix",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "thoth",
+                           "name":  "Thoth",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.8",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "ducklocal",
+                           "name":  "DuckLocal",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.8",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "folyn",
+                           "name":  "Folyn",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.9",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "sqlkit",
+                           "name":  "SQLKit",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.8",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "tusk",
+                           "name":  "Tusk",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.8",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "zedis",
+                           "name":  "Zedis",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.8",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "sabiql",
+                           "name":  "sabiql",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.8",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "pinkdown",
+                           "name":  "PinkDown",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.9",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "kiri",
+                           "name":  "Kiri",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "vtracer",
+                           "name":  "VTracer",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "oxipng",
+                           "name":  "oxipng",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "koru",
+                           "name":  "Koru",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.9",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "markview",
+                           "name":  "Markview",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.9",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "visigrid",
+                           "name":  "VisiGrid",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.9",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "noteriv",
+                           "name":  "Noteriv",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.9",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "tabularis",
+                           "name":  "Tabularis",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.8",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "bigtext",
+                           "name":  "BigText",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "ast-grep",
+                           "name":  "ast-grep",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "gitui",
+                           "name":  "gitui",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "wu",
+                           "name":  "Wu",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "fresh",
+                           "name":  "Fresh",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "ox",
+                           "name":  "Ox",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "ki-editor",
+                           "name":  "Ki Editor",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "jujutsu",
+                           "name":  "Jujutsu",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "sfsu",
+                           "name":  "sfsu",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "rscoop",
+                           "name":  "Rscoop",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "neovide",
+                           "name":  "Neovide",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "pueue",
+                           "name":  "Pueue",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "difftastic",
+                           "name":  "difftastic",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "gitoxide",
+                           "name":  "gitoxide",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "localsr",
+                           "name":  "LocalSR",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "snow-shot",
+                           "name":  "Snow Shot",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "llmserve",
+                           "name":  "llmserve",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "jan",
+                           "name":  "Jan",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "goose",
+                           "name":  "goose",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "screenpipe",
+                           "name":  "Screenpipe",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "cliproxy-rs",
+                           "name":  "cliproxy-rs",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "wenlan",
+                           "name":  "Wenlan",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "deepwiki-rs-litho",
+                           "name":  "deepwiki-rs / Litho",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "nushell",
+                           "name":  "Nushell",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "atuin",
+                           "name":  "Atuin",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "starship",
+                           "name":  "Starship",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "zeron",
+                           "name":  "Zeron",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "zellij",
+                           "name":  "Zellij",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "openagentd",
+                           "name":  "OpenAgentd",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "alacritty",
+                           "name":  "Alacritty",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "rio",
+                           "name":  "Rio",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "ide-tea",
+                           "name":  "IDE TEA",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "openhuman",
+                           "name":  "OpenHuman",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "forge",
+                           "name":  "Forge",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "tuicommander",
+                           "name":  "TUICommander",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "broot",
+                           "name":  "broot",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "agent-usage",
+                           "name":  "Agent Usage",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "krill",
+                           "name":  "Krill",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "codewhale",
+                           "name":  "Codewhale",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "codeburn",
+                           "name":  "CodeBurn",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "abtop",
+                           "name":  "abtop",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "czkawka-krokiet",
+                           "name":  "Czkawka / Krokiet",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "rtk",
+                           "name":  "rtk",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "zeroclaw",
+                           "name":  "ZeroClaw",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "webclaw",
+                           "name":  "webclaw",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "uteke",
+                           "name":  "uteke",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "waku",
+                           "name":  "Waku",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "dbx",
+                           "name":  "DBX",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "1.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "synkopa",
+                           "name":  "Synkopa",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "ecopaste",
+                           "name":  "EcoPaste",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "openwren",
+                           "name":  "OpenWren",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.11",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "quill",
+                           "name":  "Quill",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.11",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "opendj",
+                           "name":  "openDJ",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "asyar",
+                           "name":  "Asyar",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "patina",
+                           "name":  "Patina",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "sayglyph",
+                           "name":  "Sayglyph",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "elio",
+                           "name":  "Elio",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "look",
+                           "name":  "Look",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "magpie",
+                           "name":  "Magpie",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "festival",
+                           "name":  "Festival",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "fend",
+                           "name":  "fend",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.12",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "bartib",
+                           "name":  "bartib",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.12",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "pomotroid",
+                           "name":  "Pomotroid",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.12",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "kalker",
+                           "name":  "kalker",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.12",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "furtherance",
+                           "name":  "Furtherance",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.12",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "opentypeless",
+                           "name":  "OpenTypeless",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "2.2",
+                                            "3.12",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "trek",
+                           "name":  "Trek",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "todofy",
+                           "name":  "todofy",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.12",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "kanzo",
+                           "name":  "kanzo",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.12",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "skykeep",
+                           "name":  "Skykeep",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.11",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "wealthfolio",
+                           "name":  "Wealthfolio",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.12",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "finoinc",
+                           "name":  "Finoinc",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.12",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "aster-mail",
+                           "name":  "Aster Mail",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "3.11",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "wisp",
+                           "name":  "Wisp",
+                           "md_occurrences":  1,
+                           "sections":  [
+                                            "1.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "smooth",
+                           "name":  "Smooth",
+                           "md_occurrences":  5,
+                           "sections":  [
+                                            "1.2",
+                                            "2.1",
+                                            "3.1",
+                                            "edition2"
+                                        ]
+                       },
+                       {
+                           "id":  "rustdesk",
+                           "name":  "RustDesk",
+                           "md_occurrences":  4,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.4",
+                                            "3.11",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "teka",
+                           "name":  "Teka",
+                           "md_occurrences":  4,
+                           "sections":  [
+                                            "1.2",
+                                            "2.1",
+                                            "2.2",
+                                            "3.2",
+                                            "edition2"
+                                        ]
+                       },
+                       {
+                           "id":  "seelen-ui",
+                           "name":  "Seelen UI",
+                           "md_occurrences":  4,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.1",
+                                            "5",
+                                            "edition2"
+                                        ]
+                       },
+                       {
+                           "id":  "filesmate",
+                           "name":  "FilesMate",
+                           "md_occurrences":  4,
+                           "sections":  [
+                                            "1.2",
+                                            "2.1",
+                                            "2.2",
+                                            "3.2",
+                                            "edition2"
+                                        ]
+                       },
+                       {
+                           "id":  "edenexplorer",
+                           "name":  "EdenExplorer",
+                           "md_occurrences":  4,
+                           "sections":  [
+                                            "1.2",
+                                            "2.1",
+                                            "2.2",
+                                            "3.2",
+                                            "5",
+                                            "edition2"
+                                        ]
+                       },
+                       {
+                           "id":  "rexplorer",
+                           "name":  "Rexplorer",
+                           "md_occurrences":  3,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.2",
+                                            "edition2"
+                                        ]
+                       },
+                       {
+                           "id":  "glazewm",
+                           "name":  "GlazeWM",
+                           "md_occurrences":  3,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.1",
+                                            "5",
+                                            "edition2"
+                                        ]
+                       },
+                       {
+                           "id":  "keel",
+                           "name":  "Keel",
+                           "md_occurrences":  3,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.2",
+                                            "edition2"
+                                        ]
+                       },
+                       {
+                           "id":  "typst",
+                           "name":  "Typst",
+                           "md_occurrences":  3,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.9",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "fd",
+                           "name":  "fd",
+                           "md_occurrences":  3,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.2",
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "espanso",
+                           "name":  "Espanso",
+                           "md_occurrences":  3,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.9",
+                                            "3.12"
+                                        ]
+                       },
+                       {
+                           "id":  "qsv",
+                           "name":  "qsv",
+                           "md_occurrences":  3,
+                           "sections":  [
+                                            "1.1",
+                                            "3.8",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "worktrunk",
+                           "name":  "Worktrunk",
+                           "md_occurrences":  3,
+                           "sections":  [
+                                            "3.7",
+                                            "4.1",
+                                            "5",
+                                            "edition2"
+                                        ]
+                       },
+                       {
+                           "id":  "rustwtm",
+                           "name":  "RustWTM",
+                           "md_occurrences":  3,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.3",
+                                            "edition2"
+                                        ]
+                       },
+                       {
+                           "id":  "winrust",
+                           "name":  "WinRust",
+                           "md_occurrences":  3,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.1",
+                                            "edition2"
+                                        ]
+                       },
+                       {
+                           "id":  "fclones",
+                           "name":  "fclones",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.3",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "aichat",
+                           "name":  "aichat",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "4.1",
+                                            "5",
+                                            "edition2"
+                                        ]
+                       },
+                       {
+                           "id":  "dua",
+                           "name":  "dua",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "3.3",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "dust",
+                           "name":  "dust",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "3.3",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "wezterm",
+                           "name":  "WezTerm",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "skills-manager",
+                           "name":  "Skills Manager",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "4.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "llmfit",
+                           "name":  "llmfit",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "4.1",
+                                            "5",
+                                            "edition2"
+                                        ]
+                       },
+                       {
+                           "id":  "ripgrep",
+                           "name":  "ripgrep",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.7",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "procs",
+                           "name":  "procs",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "3.3",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "moly",
+                           "name":  "Moly",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "4.1"
+                                        ]
+                       },
+                       {
+                           "id":  "mullvad-vpn",
+                           "name":  "Mullvad VPN",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.4",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "argus",
+                           "name":  "Argus",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.3",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "core",
+                           "name":  "Core",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "pixelperch",
+                           "name":  "PixelPerch",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.1",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "sniffnet",
+                           "name":  "Sniffnet",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.4",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "yazi",
+                           "name":  "Yazi",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "bottom",
+                           "name":  "bottom",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "3.3",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "clash-verge-rev",
+                           "name":  "Clash Verge Rev",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.4"
+                                        ]
+                       },
+                       {
+                           "id":  "easytier",
+                           "name":  "EasyTier",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.4",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "bucketbridge",
+                           "name":  "BucketBridge",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "3.6",
+                                            "3.11",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "ternarycode",
+                           "name":  "TernaryCode",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "4.1"
+                                        ]
+                       },
+                       {
+                           "id":  "windhawk",
+                           "name":  "Windhawk",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "3.1",
+                                            "3.5"
+                                        ]
+                       },
+                       {
+                           "id":  "arke",
+                           "name":  "Arke",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.2",
+                                            "2.2",
+                                            "3.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "rustyfiles",
+                           "name":  "RustyFiles",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.2",
+                                            "2.2",
+                                            "3.2",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "atac",
+                           "name":  "ATAC",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "3.4"
+                                        ]
+                       },
+                       {
+                           "id":  "tabiew",
+                           "name":  "Tabiew",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "3.8",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "duckdb",
+                           "name":  "DuckDB",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "3.8"
+                                        ]
+                       },
+                       {
+                           "id":  "spacedrive",
+                           "name":  "Spacedrive",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "2.2",
+                                            "3.2",
+                                            "3.6",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "flying-carpet",
+                           "name":  "Flying Carpet",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "2.2",
+                                            "3.4",
+                                            "3.6",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "drivecraft",
+                           "name":  "DriveCraft",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "3.6",
+                                            "3.11",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "papr",
+                           "name":  "Papr",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "3.9",
+                                            "3.12"
+                                        ]
+                       },
+                       {
+                           "id":  "rustscan",
+                           "name":  "RustScan",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "2.2",
+                                            "3.4",
+                                            "3.5"
+                                        ]
+                       },
+                       {
+                           "id":  "termlet",
+                           "name":  "Termlet",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "2.2",
+                                            "3.4",
+                                            "3.7"
+                                        ]
+                       },
+                       {
+                           "id":  "lan-mouse",
+                           "name":  "Lan Mouse",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "2.2",
+                                            "3.4",
+                                            "3.11",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "rustic",
+                           "name":  "rustic",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.6",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "flashtester",
+                           "name":  "FlashTester",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "3.3",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "rnote",
+                           "name":  "Rnote",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.9",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "kanata",
+                           "name":  "kanata",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.5",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "ludusavi",
+                           "name":  "Ludusavi",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "3.6",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "cc-switch",
+                           "name":  "CC Switch",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "4.1",
+                                            "5",
+                                            "edition2"
+                                        ]
+                       },
+                       {
+                           "id":  "lockbook",
+                           "name":  "Lockbook",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.9",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "ruffle",
+                           "name":  "Ruffle",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "halloy",
+                           "name":  "Halloy",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "3.11",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "yaak",
+                           "name":  "Yaak",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "3.4"
+                                        ]
+                       },
+                       {
+                           "id":  "rapidraw",
+                           "name":  "RapidRAW",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "gyroflow",
+                           "name":  "Gyroflow",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.10",
+                                            "5"
+                                        ]
+                       },
+                       {
+                           "id":  "opencut",
+                           "name":  "OpenCut",
+                           "md_occurrences":  2,
+                           "sections":  [
+                                            "1.1",
+                                            "2.2",
+                                            "3.10",
+                                            "5"
+                                        ]
+                       }
+                   ],
+    "alias_candidates":  [
+                             {
+                                 "a":  "Agent Usage",
+                                 "a_key":  "agent usage",
+                                 "b":  "Agent Usage Monitor",
+                                 "b_key":  "agent usage monitor",
+                                 "reason":  "one_name_extends_other"
+                             },
+                             {
+                                 "a":  "Clash Verge Rev",
+                                 "a_key":  "clash verge rev",
+                                 "b":  "Clash Verge",
+                                 "b_key":  "clash verge",
+                                 "reason":  "one_name_extends_other"
+                             },
+                             {
+                                 "a":  "Frame",
+                                 "a_key":  "frame",
+                                 "b":  "Frame Player",
+                                 "b_key":  "frame player",
+                                 "reason":  "one_name_extends_other"
+                             },
+                             {
+                                 "a":  "Mimi",
+                                 "a_key":  "mimi",
+                                 "b":  "Mimir",
+                                 "b_key":  "mimir",
+                                 "reason":  "one_name_extends_other"
+                             },
+                             {
+                                 "a":  "Ollama GUI",
+                                 "a_key":  "ollama gui",
+                                 "b":  "Ollama",
+                                 "b_key":  "ollama",
+                                 "reason":  "one_name_extends_other"
+                             },
+                             {
+                                 "a":  "procs",
+                                 "a_key":  "procs",
+                                 "b":  "proc",
+                                 "b_key":  "proc",
+                                 "reason":  "one_name_extends_other"
+                             },
+                             {
+                                 "a":  "Ruffle",
+                                 "a_key":  "ruffle",
+                                 "b":  "Ruff",
+                                 "b_key":  "ruff",
+                                 "reason":  "one_name_extends_other"
+                             },
+                             {
+                                 "a":  "TernaryCode",
+                                 "a_key":  "ternarycode",
+                                 "b":  "tern",
+                                 "b_key":  "tern",
+                                 "reason":  "one_name_extends_other"
+                             }
+                         ],
+    "applied_aliases":  {
+                            "mullvad vpn client":  "mullvad vpn",
+                            "litho":  "deepwiki-rs/litho",
+                            "teka file manager":  "teka",
+                            "mullvad vpn app":  "mullvad vpn"
+                        }
+}

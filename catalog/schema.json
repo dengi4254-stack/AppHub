@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apphub.local/schemas/catalog-apps.schema.json",
+  "title": "App Hub — каталог приложений (черновик схемы, этап 0)",
+  "description": "Схема файла catalog/apps.json. Черновик этапа 0: описывает нормализованную запись каталога, сырые вхождения из исходного каталога редакции 2 и место для будущих проверенных полей (пакеты, скриншоты, зависимости). Значения 'unknown'/null/пустые массивы означают, что данные ещё не подтверждены, и не должны трактоваться как факт.",
+  "type": "object",
+  "required": ["schema_version", "catalog_version", "generated_at", "source_date", "apps"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[A-Za-z0-9.-]+)?$",
+      "description": "Версия схемы данных каталога (semver)."
+    },
+    "catalog_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Версия/редакция каталога, например edition-2-stage0-draft."
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Время генерации файла (UTC, ISO 8601)."
+    },
+    "source_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Дата редакции исходного каталога (2026-12-27)."
+    },
+    "target": {
+      "$ref": "#/$defs/target"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "stats": {
+      "type": "object",
+      "description": "Сводные счётчики, вычисленные генератором."
+    },
+    "apps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/app" },
+      "description": "Уникальные записи каталога (приложения, инструменты экосистемы, кандидаты по именам)."
+    }
+  },
+  "$defs": {
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["win10_minimum_planned", "win11", "architecture_priority"],
+      "properties": {
+        "win10_minimum_planned": {
+          "type": "string",
+          "description": "Минимальная целевая сборка Windows 10 для MVP (по решению пользователя: 22H2)."
+        },
+        "win11": { "type": "string" },
+        "architecture_priority": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "windows_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supported", "minimum", "confidence"],
+      "properties": {
+        "supported": {
+          "type": ["boolean", "null"],
+          "description": "true/false — подтверждено; null — неизвестно (не трактовать как true)."
+        },
+        "minimum": {
+          "type": ["string", "null"],
+          "description": "Минимальная версия/сборка ОС, например '1809' или '22H2'; null — неизвестно."
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["unknown", "developer_claim", "catalog_claim", "verified_test"],
+          "description": "Источник уверенности: unknown в черновике этапа 0 у всех записей."
+        }
+      }
+    },
+    "windows": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["win10", "win11"],
+      "properties": {
+        "win10": { "$ref": "#/$defs/windows_target" },
+        "win11": { "$ref": "#/$defs/windows_target" }
+      }
+    },
+    "screenshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "source_page"],
+      "properties": {
+        "url": { "type": "string", "format": "uri", "description": "Прямая ссылка на изображение из официального источника." },
+        "source_page": { "type": "string", "format": "uri", "description": "Официальная страница/репозиторий, где изображение опубликовано." },
+        "caption": { "type": "string" },
+        "attribution": { "type": "string", "description": "Атрибуция/лицензия изображения, если указана." }
+      }
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "architecture"],
+      "description": "Описание установочного пакета. В этапе 0 все массивы packages пусты: структурированных данных о пакетах исходный каталог не содержит.",
+      "properties": {
+        "type": { "enum": ["exe", "msi", "msix", "zip", "portable", "winget", "scoop", "other"] },
+        "architecture": { "enum": ["x64", "arm64", "x86", "neutral", "unknown"] },
+        "url": { "type": ["string", "null"], "format": "uri" },
+        "release_asset_rule": { "type": ["string", "null"], "description": "Правило выбора asset из официального релиза, если прямой URL не фиксируется." },
+        "version": { "type": ["string", "null"] },
+        "size_bytes": { "type": ["integer", "null"], "minimum": 0 },
+        "sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+        "signature_status": { "enum": ["signed_valid", "signed_invalid", "unsigned", "not_checked", "unknown"] },
+        "install_args": { "type": "array", "items": { "type": "string" }, "description": "Только документированные разработчиком аргументы; тихая установка запрещена." },
+        "detection": { "type": ["string", "null"], "description": "Документированный способ обнаружения установки." },
+        "uninstall": { "type": ["string", "null"], "description": "Штатный способ удаления." },
+        "source_url": { "type": ["string", "null"], "format": "uri" }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "required": { "type": ["boolean", "null"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "edition2_verification": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["checked_on", "windows", "stack_license", "findings", "recommendation"],
+      "description": "Данные из таблицы «Редакция 2 — дополнительная проверка ключевых проектов» (17 записей). Это проверка авторов каталога по README/релизам, не тест App Hub.",
+      "properties": {
+        "checked_on": { "type": "string", "format": "date" },
+        "windows": { "type": "string" },
+        "stack_license": { "type": "string" },
+        "findings": { "type": "string" },
+        "recommendation": { "type": "string" }
+      }
+    },
+    "occurrence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "kind"],
+      "description": "Сырое вхождение записи в исходном каталоге (MD-строка и/или строка XLSX). Всегда сохраняется без изменений для трассируемости.",
+      "properties": {
+        "source": { "enum": ["md", "xlsx"] },
+        "kind": { "enum": ["table_row", "bullet", "group_mention", "ecosystem_bullet", "name_list"] },
+        "table_type": { "enum": ["general4", "general6", "edition2"] },
+        "section": { "type": "string" },
+        "section_title": { "type": "string" },
+        "group": { "type": "string" },
+        "line": { "type": "integer", "minimum": 1 },
+        "excel_row": { "type": "integer", "minimum": 2 },
+        "sheet": { "type": "string" },
+        "name_raw": { "type": "string" },
+        "url": { "type": "string" },
+        "malformed_link": { "type": "boolean" },
+        "description": { "type": "string" },
+        "cells": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "app": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "name", "record_type", "summary", "summary_source", "stack_raw",
+        "license", "license_tokens", "license_status", "free_status", "windows",
+        "architectures", "architecture_source", "risk", "maturity", "maturity_status",
+        "official_homepage", "repository", "releases", "link_status",
+        "screenshots", "packages", "dependencies", "install_notes", "uninstall_notes",
+        "last_verified", "verification_status", "catalog_sections", "catalog_groups",
+        "categories", "edition2_verification", "review_flags", "audit_flags", "occurrences"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "Стабильный slug-идентификатор записи (латиница, цифры, дефис), уникален в файле."
+        },
+        "name": { "type": "string", "minLength": 1, "description": "Отображаемое имя из каталога (первое встреченное написание)." },
+        "record_type": {
+          "enum": ["application", "ecosystem_tool", "candidate_name"],
+          "description": "application — запись из таблиц/пунктов каталога; ecosystem_tool — смежный инструмент из раздела 4.2 (не обязательно Rust); candidate_name — имя без ссылки/описания (раздел 5 или упоминание в 2.2)."
+        },
+        "summary": { "type": "string", "description": "Краткое назначение из каталога; пустая строка, если в источнике его нет." },
+        "summary_source": {
+          "type": "string",
+          "pattern": "^(none|catalog_section_[0-9]+(\\.[0-9]+)?)$"
+        },
+        "stack_raw": { "type": "string", "description": "Стек/язык как написано в каталоге (не нормализовано)." },
+        "license": { "type": "string", "minLength": 1, "description": "Лицензия(и), найденные в тексте каталога, или 'unknown'. Не является проверкой LICENSE." },
+        "license_tokens": { "type": "array", "items": { "type": "string" } },
+        "license_status": { "enum": ["unknown", "mentioned_in_catalog_unverified"] },
+        "free_status": {
+          "enum": ["unknown", "free_open_source", "free_with_limitations", "conditional_free", "paid_service_required"],
+          "description": "В черновике этапа 0 всегда unknown; классификация — этап 2."
+        },
+        "windows": { "$ref": "#/$defs/windows" },
+        "architectures": {
+          "type": "array",
+          "items": { "enum": ["x64", "arm64", "x86"] },
+          "description": "Архитектуры, упомянутые в тексте каталога; не проверены."
+        },
+        "architecture_source": { "enum": ["none", "mentioned_in_catalog_unverified", "verified"] },
+        "risk": { "enum": ["unknown", "low", "medium", "high"], "description": "В черновике этапа 0 всегда unknown." },
+        "maturity": { "type": "string", "minLength": 1, "description": "Редакционная оценка из каталога (A/B/C/D, комбинации или пояснение) либо 'unknown'." },
+        "maturity_status": { "enum": ["unknown", "editorial_grade_from_catalog"] },
+        "official_homepage": { "type": ["string", "null"], "format": "uri" },
+        "repository": { "type": ["string", "null"], "format": "uri" },
+        "releases": { "type": ["string", "null"], "format": "uri", "description": "Страница релизов; для GitHub-репозиториев выводится как <repository>/releases." },
+        "link_status": {
+          "enum": ["repository", "homepage", "generic_github_url", "search_url", "catalog_aggregator_url", "missing_url"],
+          "description": "Качество ссылки: repository — конкретный GitHub-репозиторий; homepage — прочий официальный сайт; generic_github_url — только github.com/ или github.com/<org>; search_url — поисковая ссылка GitHub; catalog_aggregator_url — ссылка на репозиторий-агрегатор, а не upstream; missing_url — ссылки нет."
+        },
+        "screenshots": { "type": "array", "items": { "$ref": "#/$defs/screenshot" } },
+        "packages": { "type": "array", "items": { "$ref": "#/$defs/package" } },
+        "dependencies": { "type": "array", "items": { "$ref": "#/$defs/dependency" } },
+        "install_notes": { "type": "array", "items": { "type": "string" } },
+        "uninstall_notes": { "type": "array", "items": { "type": "string" } },
+        "last_verified": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Дата редакции каталога, к которой относится запись (2026-12-27). Не является датой проверки App Hub."
+        },
+        "verification_status": {
+          "enum": ["catalog_checked_edition_2", "catalog_only", "ecosystem_reference", "name_only"],
+          "description": "catalog_checked_edition_2 — есть строка в таблице доп. проверки редакции 2; catalog_only — только общий каталог; ecosystem_reference — смежный инструмент из 4.2; name_only — только имя без ссылки/описания."
+        },
+        "catalog_sections": { "type": "array", "items": { "type": "string" }, "description": "Разделы каталога, где встречается запись (1.1, 1.2, 2.1, 2.2, 3.x, 4.1, 4.2, 5, edition2)." },
+        "catalog_groups": { "type": "array", "items": { "type": "string" } },
+        "categories": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "desktop_shell", "files", "monitoring", "network", "security", "backup",
+              "development", "data", "documents", "graphics_media", "communications",
+              "productivity_finance", "ai_tools", "terminals", "downloads", "browsers",
+              "devices_remote", "communications_data_finance_games"
+            ]
+          },
+          "description": "Категории, механически выведенные из разделов/групп каталога (см. docs/CATALOG_SCHEMA.md)."
+        },
+        "edition2_verification": { "$ref": "#/$defs/edition2_verification" },
+        "review_flags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "review_possible_shell_or_desktop_change",
+              "review_possible_admin_or_service",
+              "review_possible_external_paid"
+            ]
+          },
+          "description": "Эвристические пометки «проверить вручную» по ключевым словам в тексте каталога. Не являются классификацией риска."
+        },
+        "audit_flags": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "occurrences": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/occurrence" } }
+      }
+    }
+  }
+}

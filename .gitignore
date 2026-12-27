@@ -1,0 +1,23 @@
+# Зависимости и сборка
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# Локальный переносимый тулчейн (Node, Rust, MinGW) — не часть репозитория
+.tools/
+
+# Локальные настройки и логи
+*.log
+.env
+.env.*
+!.env.example
+Thumbs.db
+desktop.ini
+
+# Готовые релизные артефакты (собираются локально и в CI, публикуются в GitHub Releases)
+release/
+
+# Секреты подписи не коммитить
+*.key
+*.password.txt

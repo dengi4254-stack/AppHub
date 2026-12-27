@@ -1,0 +1,42 @@
+{
+    "generated_at":  "2026-12-27T07:21:46Z",
+    "html_vs_xlsx":  {
+                         "html_rows_including_header":  311,
+                         "xlsx_rows_including_header":  311,
+                         "data_rows":  310,
+                         "cells_checked":  2177,
+                         "cell_differences":  0,
+                         "header_matches_xlsx":  true
+                     },
+    "docx_vs_md":  {
+                       "docx_tables":  17,
+                       "md_tables":  17,
+                       "data_rows_compared":  310,
+                       "header_and_non_project_cell_differences":  0,
+                       "project_cell_representation_differences":  231,
+                       "project_name_or_url_differences":  0,
+                       "note":  "DOCX хранит project-ячейку в виде «Имя — URL» (иногда с пояснением после URL), тогда как MD использует markdown-ссылки; поэтому различается представление, но не имя и не URL (0 различий по имени/URL)."
+                   },
+    "md_vs_xlsx":  {
+                       "rows_compared":  310,
+                       "non_project_cell_differences":  0,
+                       "project_name_or_url_differences":  0,
+                       "project_cell_identical_raw":  79,
+                       "project_cell_representation_differences":  231,
+                       "note":  "MD использует markdown-ссылки [Имя](URL), XLSX — «Имя — URL»; у 70 битых ссылок и 9 строк исключений project-ячейка в обоих форматах совпадает буквально. Остальные колонки сверены посимвольно."
+                   },
+    "docx_vs_xlsx":  {
+                         "rows_compared":  310,
+                         "name_or_url_differences":  0
+                     },
+    "pdf":  {
+                "checked":  false,
+                "method":  null,
+                "names_checked":  0,
+                "names_found_verbatim":  0,
+                "missing_names":  [
+
+                                  ],
+                "note":  "Проверка PDF через Word COM отключена по умолчанию (Word Automation может зависать при повторном запуске). Запустите скрипт с ключом -Pdf, если нужно повторить сверку."
+            }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "App Hub",
+  "version": "0.1.0",
+  "identifier": "local.apphub.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "App Hub",
+        "width": 1320,
+        "height": 880,
+        "minWidth": 960,
+        "minHeight": 640,
+        "resizable": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost ws://localhost:1420 http://localhost:1420"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../catalog/apps.json": "catalog/apps.json",
+      "../catalog/packages.json": "catalog/packages.json"
+    },
+    "shortDescription": "Локальный каталог и менеджер Windows-приложений (прототип)",
+    "longDescription": "App Hub — локальное Windows-приложение для просмотра каталога, безопасной загрузки, установки после подтверждения, проверки обновлений по локальному индексу пакетов, очереди пакетных операций и уведомления об обновлении самого App Hub по подписанному манифесту. Текущая сборка — прототип 0.1.0 без подписи Authenticode: установка Portable ZIP/EXE/MSI, инвентаризация, удаление, обновления и очередь; в индексе две проверенные записи (zoxide, FilesMate)."
+  }
+}

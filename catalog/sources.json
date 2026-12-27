@@ -1,0 +1,73 @@
+{
+    "schema_version":  "0.1.0-draft",
+    "generated_at":  "2026-12-27T07:21:14Z",
+    "catalog_edition":  "Rust Windows 10/11 Catalog — Edition 2",
+    "catalog_date":  "2026-12-27",
+    "stage":  "stage0-audit",
+    "imports_from":  [
+                         "Rust_Windows_10_11_Catalog_Edition_2/Rust_Windows_10_11_Research_Catalog_Edition_2.md",
+                         "Rust_Windows_10_11_Catalog_Edition_2/Rust_Windows_10_11_Catalog.xlsx"
+                     ],
+    "network_sources":  [
+
+                        ],
+    "network_note":  "Этап 0 не использует сеть. Список разрешённых сетевых источников для загрузки метаданных/пакетов будет сформирован на этапе 3 после отдельного согласования.",
+    "inputs":  [
+                   {
+                       "path":  "TECHNICAL_SPEC_RUST_WINDOWS_APP_HUB.md",
+                       "role":  "technical_specification",
+                       "format":  "markdown",
+                       "description":  "ТЗ App Hub v1.0 (основной документ)",
+                       "bytes":  55001,
+                       "sha256":  "15da569553ac39b03880491be404d1971fea599cfa834885fa81c0b388943e7d"
+                   },
+                   {
+                       "path":  "Rust_Windows_10_11_Catalog_Edition_2/Rust_Windows_10_11_Research_Catalog_Edition_2.md",
+                       "role":  "catalog_primary_text",
+                       "format":  "markdown",
+                       "description":  "Полный текст каталога редакции 2 (основной источник импорта)",
+                       "bytes":  109147,
+                       "sha256":  "e98facd1d2bc55ad19274cb4f5b8f1e2f6d4fe3e0b73bee6a3d170c979b2cf70"
+                   },
+                   {
+                       "path":  "Rust_Windows_10_11_Catalog_Edition_2/Rust_Windows_10_11_Catalog.xlsx",
+                       "role":  "catalog_table",
+                       "format":  "xlsx",
+                       "description":  "Таблица каталога (лист «Каталог», 310 строк данных; лист «Легенда»)",
+                       "bytes":  42084,
+                       "sha256":  "485e1206b999daabe02467c31a73620acee74a3312f033e5128d858bf5a4e703"
+                   },
+                   {
+                       "path":  "Rust_Windows_10_11_Catalog_Edition_2/Rust_Windows_10_11_Catalog.docx",
+                       "role":  "catalog_rendered_copy",
+                       "format":  "docx",
+                       "description":  "Редактируемая копия каталога (не источник импорта; сверена с MD/XLSX в verify-copies.ps1)",
+                       "bytes":  75740,
+                       "sha256":  "9791be7a3e32d1609adfaa74f3d87fadf1946f941e2891537e6d4425a7dc7c10"
+                   },
+                   {
+                       "path":  "Rust_Windows_10_11_Catalog_Edition_2/Rust_Windows_10_11_Catalog.pdf",
+                       "role":  "catalog_rendered_copy",
+                       "format":  "pdf",
+                       "description":  "PDF-копия каталога для чтения/печати (не источник импорта; проверка только на присутствие имён, автоматическая сверка не выполнялась)",
+                       "bytes":  174536,
+                       "sha256":  "0345f4830e40411e47e0ab9f37829923582e21c2cba29d1c0dccb4ad8837d0e4"
+                   },
+                   {
+                       "path":  "Rust_Windows_10_11_Catalog_Edition_2/Rust_Windows_10_11_Catalog.html",
+                       "role":  "catalog_rendered_copy",
+                       "format":  "html",
+                       "description":  "Автономная HTML-таблица с поиском (не источник импорта; сверена с XLSX в verify-copies.ps1)",
+                       "bytes":  93598,
+                       "sha256":  "1253a5cff8c5701fc7cb9ec806775f360980a2908aba224139c7e83263939965"
+                   },
+                   {
+                       "path":  "Rust_Windows_10_11_Catalog_Edition_2/README_Rust_Catalog_Package.txt",
+                       "role":  "catalog_readme",
+                       "format":  "text",
+                       "description":  "Описание комплекта редакции 2 и оговорка о характере проверки",
+                       "bytes":  1292,
+                       "sha256":  "ef685524fe052fb519b1737f928f8cb3de76875e0da0a98fe9eec2fa1e3984e2"
+                   }
+               ]
+}

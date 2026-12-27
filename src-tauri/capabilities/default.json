@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Базовые разрешения главного окна App Hub: IPC ядра и открытие внешних ссылок в системном браузере.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

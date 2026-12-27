@@ -101,6 +101,8 @@ jobs:
             throw 'Не задан секрет TAURI_SIGNING_PRIVATE_KEY (приватный ключ minisign).'
           }
           $notes = Get-Content (Join-Path $env:GITHUB_WORKSPACE 'release\release-notes.md') -Raw -Encoding UTF8
+          # Нормализуем переводы строк: манифест должен содержать только LF, без CR.
+          $notes = $notes.Replace("`r`n", "`n").Replace("`r", "`n")
           if ($notes.Length -gt 1500) { $notes = $notes.Substring(0, 1500) + '…' }
           $manifest = [ordered]@{
             schema = 1

@@ -2,6 +2,32 @@
 
 Все заметные изменения проекта App Hub. Формат — по мотивам Keep a Changelog; версии соответствуют этапам/черновикам схемы.
 
+## [0.9.1-draft] — 2026-12-27 — Публикация релизов v0.1.0/v0.1.1, проверка CI и живого обновления
+
+### Добавлено/исправлено
+
+- **GitHub-репозиторий опубликован:** `https://github.com/dengi4254-stack/AppHub` (public, SHA-256 объекты Git); код загружен (194 файла, коммит `5f65399`), `release/` и секреты в `.gitignore`; секреты подписи `TAURI_SIGNING_PRIVATE_KEY`/`TAURI_SIGNING_PRIVATE_KEY_PASSWORD` добавлены владельцем в Repository secrets.
+- **CI-workflow проверен и исправлен:** `actions/checkout@v7`, `actions/setup-node@v7`, `actions/upload-artifact@v7`, `actions/download-artifact@v8` (v4 не поддерживает SHA-256 репозитории); MSVC portable ZIP собирается без `WebView2Loader.dll` (загрузчик WebView2 статически встроен в exe; GNU-сборка DLL содержит), workflow копирует DLL только при наличии; `packaging/PORTABLE_README.txt` и `release-notes.md` уточнены для GNU/MSVC. Workflow-файл добавлялся/правился через веб-интерфейс GitHub из-за ограничения OAuth-токена `gh` на изменение workflows.
+- **Релизы:** `v0.1.0` (2026-12-27T16:01:30Z) и `v0.1.1` (`Latest`, 2026-12-27T16:13:21Z) опубликованы с 6 ассетами: `AppHub-Setup-x64.exe`, `AppHub-Portable-x64.zip`, `checksums.txt`, `latest.json`, `latest.json.sig`, `release-notes.md`; подпись манифеста в CI прошла. Для `v0.1.1`: Setup 3 728 006 байт SHA-256 `0e44e2549a2f3060e22bad5204557dcd85e467f8f35342f8ee67a1a779f500ec`; Portable 5 179 872 байт SHA-256 `331227793b220f9d6933566635baaa31a0a2f9519a86419c69e695dbca9c874a`; `latest.json` 2298 байт (LF-only), `latest.json.sig` 416 байт. Все артефакты `NotSigned` (Authenticode нет по решению владельца).
+- **Исправление манифеста:** первый манифест `v0.1.0` содержал CRLF в `notes`, и приложение 0.1.0 отклоняло его («Примечания к релизу ... некорректны»). Workflow нормализует переводы строк в LF; `app_update.rs` с версии 0.1.1 допускает `\r` в заметках (тест `validate_manifest_accepts_crlf_notes_and_rejects_other_controls`); версия поднята до `0.1.1` в `package.json`, `package-lock.json`, `tauri.conf.json`, `Cargo.toml`, `Cargo.lock`; `release-notes.md` обновлён. Перевыпущен релиз `v0.1.1`.
+- **Живая проверка обновления App Hub (Windows 10 22H2 x64, MSVC portable из релизов):**
+  - `0.1.0` → манифест `0.1.1` подтверждён встроенным ключом, UI показал «Доступна новая версия 0.1.1. Подпись манифеста проверена; установлена версия 0.1.0», заметки и кнопку «Открыть страницу релиза»; нажатие кнопки прошло без ошибки;
+  - `0.1.1` → «Установлена последняя опубликованная версия: 0.1.1. Подпись манифеста проверена.»; ошибок консоли нет.
+- **MSVC portable из CI** проверен запуском на Windows 10 22H2 без `WebView2Loader.dll`: каталог 513 записей, индекс 2 записи, проверка обновления работает.
+- **Документация:** обновлены `docs/RELEASE.md` (фактические запуски CI, релизы, хэши, SHA-256 особенности, MSVC DLL), `docs/UPDATE_DESIGN.md` (живая проверка, формат заметок), `docs/THREAT_MODEL.md`, `SECURITY.md`, `docs/TEST_PLAN.md`, `docs/ARCHITECTURE.md`, `README.md`, `release-notes.md`, `scripts/dev/build-release.ps1` (README из `packaging/`).
+
+### Проверено
+
+- CI: `main` run `52130626908` (9 мин 43 с) — все шаги успешны; теги `v0.1.0` run `52133188754` (8 мин 56 с), `v0.1.1` run `52134842271` (7 мин 8 с) — сборка, подпись манифеста, черновик и публикация релиза.
+- Rust: **139 passed, 0 failed** (`app_update` 10); Frontend: `svelte-check` 0/0, Vitest 48 тестов, `npm run build` успешно; `cargo audit` — 0 уязвимостей, 0 предупреждений; `npm audit` — 0.
+- Живые `https://github.com/dengi4254-stack/AppHub/releases/latest/download/latest.json` и `.sig` → HTTP 200; содержимое манифеста `version = 0.1.1`, `notes` без `\r`, подпись `ED` с trusted comment `version:0.1.1`.
+
+### Не проверялось
+
+- Windows 11 x64 и чистая Windows 10 22H2 (решение владельца — проверки только на Windows 10 22H2); ARM64.
+- Автоматическая загрузка/установка обновлений App Hub (не реализована), ротация ключа, установка `FilesMate` и реальные EXE/MSI-установщики.
+- SmartScreen на чистом профиле; Authenticode отсутствует по решению владельца.
+
 ## [0.9.0-draft] — 2026-12-27 — Этап 7: проверенные пакеты, CI и уведомление об обновлении App Hub
 
 ### Добавлено

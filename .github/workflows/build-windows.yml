@@ -62,7 +62,14 @@ jobs:
           if (Test-Path $portableRoot) { Remove-Item -Recurse -Force $portableRoot }
           New-Item -ItemType Directory -Force -Path (Join-Path $portableRoot 'catalog') | Out-Null
           Copy-Item -LiteralPath (Join-Path $target 'app-hub.exe') -Destination (Join-Path $portableRoot 'AppHub.exe')
-          Copy-Item -LiteralPath (Join-Path $target 'WebView2Loader.dll') -Destination (Join-Path $portableRoot 'WebView2Loader.dll')
+          # WebView2Loader.dll копируется только в GNU-сборке (tauri-build делает это для target_env=gnu).
+          # В MSVC-сборке загрузчик WebView2 статически встроен в exe и DLL в portable ZIP не требуется.
+          $webviewLoader = Join-Path $target 'WebView2Loader.dll'
+          if (Test-Path $webviewLoader) {
+            Copy-Item -LiteralPath $webviewLoader -Destination (Join-Path $portableRoot 'WebView2Loader.dll')
+          } else {
+            Write-Host 'WebView2Loader.dll не найден: для MSVC-сборки он статически встроен в exe.'
+          }
           Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'catalog\apps.json') -Destination (Join-Path $portableRoot 'catalog\apps.json')
           Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'catalog\packages.json') -Destination (Join-Path $portableRoot 'catalog\packages.json')
           Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'packaging\PORTABLE_README.txt') -Destination (Join-Path $portableRoot 'README.txt')

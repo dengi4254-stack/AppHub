@@ -1,28 +1,499 @@
 {
   "schema_version": "0.1.0-draft",
-  "generated_at": "2026-12-27T16:56:47Z",
-  "source_date": "2026-12-27",
-  "notes": "Тестовый расширенный индекс: 56 записей (zoxide, FilesMate и 54 установщиков EXE/MSI из официальных GitHub Releases). SHA-256 взяты из digest GitHub; ручная установка не проверялась. Portable-only приложения (CLI/архивы) и приложения без GitHub-релизов не включены.",
+  "generated_at": "2026-12-28T02:31:41Z",
+  "source_date": "2026-12-28",
+  "notes": "Тестовый расширенный индекс: 117 записей (portable_zip: 52, msi: 26, exe: 32, portable_exe: 7). zoxide и FilesMate проверены вручную; остальные — официальные GitHub Releases из карточки каталога с SHA-256 из digest GitHub, ручная установка не проверялась. Portable-пакеты: указан файл запуска (для Portable ZIP — путь внутри архива). Не включены: 286 кандидатов без подтверждения, приложения без официальных Windows-релизов, 8 репозиториев с 404.",
   "packages": [
     {
-      "id": "zoxide-win-x64-0-11-0",
-      "app_id": "zoxide",
-      "title": "zoxide 0.11.0 (Windows x64, Portable ZIP)",
+      "id": "aichat-win-x64-0-30-0",
+      "app_id": "aichat",
+      "title": "aichat 0.30.0 (Windows x64, Portable ZIP)",
       "kind": "portable_zip",
       "architecture": "x64",
-      "version": "0.11.0",
+      "version": "0.30.0",
       "source": {
         "type": "github_release",
-        "repo": "ajeetdsouza/zoxide",
-        "tag": "v0.11.0",
-        "asset_name": "zoxide-0.11.0-x86_64-pc-windows-msvc.zip"
+        "repo": "sigoden/aichat",
+        "tag": "v0.30.0",
+        "asset_name": "aichat-v0.30.0-x86_64-pc-windows-msvc.zip"
       },
-      "size_bytes": 578744,
-      "sha256": "cfc6e70f4daa794502023f90eb810756e678e90c7c98d8b95e55c26daa25c6e8",
-      "executable": "zoxide.exe",
-      "release_notes": "zoxide 0.11.0: добавлены GitHub artifact attestations; база хранится в db.txt; исправления совместимости (см. официальный релиз).",
-      "license": "MIT",
-      "notes": "Официальный GitHub Release ajeetdsouza/zoxide v0.11.0, ассет x86_64-pc-windows-msvc.zip. digest GitHub sha256:cfc6e70f… совпал с SHA-256 скачанного файла; внутри zoxide.exe (Authenticode: не подписан) и документация. Проверено 2026-12-27."
+      "size_bytes": 5252563,
+      "sha256": "89df8c4ccd6dad310ac713eb5d550494ae7fa14722cde346588fab38ff4afd8f",
+      "executable": "aichat.exe",
+      "notes": "Официальный GitHub Release sigoden/aichat (v0.30.0), файл aichat-v0.30.0-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: aichat.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "alacritty-win-x64-0-17-0",
+      "app_id": "alacritty",
+      "title": "Alacritty 0.17.0 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "0.17.0",
+      "source": {
+        "type": "github_release",
+        "repo": "alacritty/alacritty",
+        "tag": "v0.17.0",
+        "asset_name": "Alacritty-v0.17.0-installer.msi"
+      },
+      "size_bytes": 2396160,
+      "sha256": "acdb4d6e52bd23225497557fc19119ab1a2e6bf3439a7faf47ffe86804301132",
+      "notes": "Официальный GitHub Release alacritty/alacritty (v0.17.0), файл Alacritty-v0.17.0-installer.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "argus-win-x64-0-9-2",
+      "app_id": "argus",
+      "title": "Argus 0.9.2 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "0.9.2",
+      "source": {
+        "type": "github_release",
+        "repo": "Ray-lea/Argus",
+        "tag": "v0.9.2",
+        "asset_name": "Argus_0.9.2_x64-setup.exe"
+      },
+      "size_bytes": 15999320,
+      "sha256": "4a8300aa0024393802b7b45d343e3532ed9e901860906a0e5ab1279aa2fbbb38",
+      "notes": "Официальный GitHub Release Ray-lea/Argus (v0.9.2), файл Argus_0.9.2_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "arke-win-x64-0-15-1",
+      "app_id": "arke",
+      "title": "Arke 0.15.1 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "0.15.1",
+      "source": {
+        "type": "github_release",
+        "repo": "Koimsurai/Arke",
+        "tag": "v0.15.1",
+        "asset_name": "arke-0.15.1-setup.exe"
+      },
+      "size_bytes": 21819755,
+      "sha256": "55e8d52583980a3cb86066e6c6882d0847e59550278346a42fcf409b3595c9a6",
+      "notes": "Официальный GitHub Release Koimsurai/Arke (v0.15.1), файл arke-0.15.1-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "ast-grep-win-x64-0-51-4",
+      "app_id": "ast-grep",
+      "title": "ast-grep 0.51.4 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.51.4",
+      "source": {
+        "type": "github_release",
+        "repo": "ast-grep/ast-grep",
+        "tag": "0.51.4",
+        "asset_name": "app-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 16909217,
+      "sha256": "815abb95d923b4468dc5cae419b8e5af337de2622711cff51545539294114295",
+      "executable": "ast-grep.exe",
+      "notes": "Официальный GitHub Release ast-grep/ast-grep (0.51.4), файл app-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: ast-grep.exe. В архиве также sg.exe (тот же инструмент). SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "atac-win-x64-0-24-0",
+      "app_id": "atac",
+      "title": "ATAC 0.24.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.24.0",
+      "source": {
+        "type": "github_release",
+        "repo": "Julien-cpsn/ATAC",
+        "tag": "v0.24.0",
+        "asset_name": "atac-v0.24.0-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 7553030,
+      "sha256": "927b165091e5aaf4ed58849fe7af9eae310f7bab61c641800c2405a0a835f4e5",
+      "executable": "atac.exe",
+      "notes": "Официальный GitHub Release Julien-cpsn/ATAC (v0.24.0), файл atac-v0.24.0-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: atac.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "atuin-win-x64-18-29-0",
+      "app_id": "atuin",
+      "title": "Atuin 18.29.0 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "18.29.0",
+      "source": {
+        "type": "github_release",
+        "repo": "atuinsh/atuin",
+        "tag": "v18.29.0",
+        "asset_name": "atuin-x86_64-pc-windows-msvc.msi"
+      },
+      "size_bytes": 26710016,
+      "sha256": "88bb7dfd736aadce7be1b91b8b8783d1a161e043668c12b4b2ecf7cd535c63b9",
+      "notes": "Официальный GitHub Release atuinsh/atuin (v18.29.0), файл atuin-x86_64-pc-windows-msvc.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "bat-win-x64-0-27-0",
+      "app_id": "bat",
+      "title": "bat 0.27.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.27.0",
+      "source": {
+        "type": "github_release",
+        "repo": "sharkdp/bat",
+        "tag": "v0.27.0",
+        "asset_name": "bat-v0.27.0-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 4014447,
+      "sha256": "3c0b0a9765bd4679de82a1f2772c522025eea5a1de5f7b97c6fa119c25721b1b",
+      "executable": "bat-v0.27.0-x86_64-pc-windows-msvc/bat.exe",
+      "notes": "Официальный GitHub Release sharkdp/bat (v0.27.0), файл bat-v0.27.0-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: bat-v0.27.0-x86_64-pc-windows-msvc/bat.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "bongocat-win-x64-2-4-1",
+      "app_id": "bongocat",
+      "title": "BongoCat 2.4.1 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "2.4.1",
+      "source": {
+        "type": "github_release",
+        "repo": "ayangweb/BongoCat",
+        "tag": "v2.4.1",
+        "asset_name": "BongoCat_2.4.1_x64.exe"
+      },
+      "size_bytes": 11018656,
+      "sha256": "5c70890939c404fa3bfa4399a216ebebb6b96f5f5752f3ae0f9d73473813739b",
+      "notes": "Официальный GitHub Release ayangweb/BongoCat (v2.4.1), файл BongoCat_2.4.1_x64.exe. Официальный EXE-установщик (NSIS). SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "bore-win-x64-0-6-0",
+      "app_id": "bore",
+      "title": "bore 0.6.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.6.0",
+      "source": {
+        "type": "github_release",
+        "repo": "ekzhang/bore",
+        "tag": "v0.6.0",
+        "asset_name": "bore-v0.6.0-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 673531,
+      "sha256": "01709c64fe2787cdc9a21d7030b0f08ad72dff0c36b7ecb72f4f667a55a34b4f",
+      "executable": "bore.exe",
+      "notes": "Официальный GitHub Release ekzhang/bore (v0.6.0), файл bore-v0.6.0-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: bore.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "bottom-win-x64-0-16-1",
+      "app_id": "bottom",
+      "title": "bottom 0.16.1 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "0.16.1",
+      "source": {
+        "type": "github_release",
+        "repo": "ClementTsang/bottom",
+        "tag": "0.16.1",
+        "asset_name": "bottom_x86_64_installer.msi"
+      },
+      "size_bytes": 2064384,
+      "sha256": "76a549f7388eb1856ae19035523a2f531817ba7415397c3b6911fe0ae624cf01",
+      "notes": "Официальный GitHub Release ClementTsang/bottom (0.16.1), файл bottom_x86_64_installer.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "cc-switch-win-x64-4-0-64",
+      "app_id": "cc-switch",
+      "title": "CC Switch 4.0.64 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "4.0.64",
+      "source": {
+        "type": "github_release",
+        "repo": "farion1231/cc-switch",
+        "tag": "v4.0.64",
+        "asset_name": "CC-Switch-v4.0.64-Windows.msi"
+      },
+      "size_bytes": 21237760,
+      "sha256": "a7344f121931eac4bef1bbf1a7608551834e4f7edf4f71fb322d419e5b585a54",
+      "notes": "Официальный GitHub Release farion1231/cc-switch (v4.0.64), файл CC-Switch-v4.0.64-Windows.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "clash-verge-rev-win-x64-2-6-0",
+      "app_id": "clash-verge-rev",
+      "title": "Clash Verge Rev 2.6.0 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "2.6.0",
+      "source": {
+        "type": "github_release",
+        "repo": "clash-verge-rev/clash-verge-rev",
+        "tag": "v2.6.0",
+        "asset_name": "Clash.Verge_2.6.0_x64-setup.exe"
+      },
+      "size_bytes": 60556305,
+      "sha256": "11c0acb973993910d49c85a6f8d3039372f4c88ddb64417005afc056656e93c0",
+      "notes": "Официальный GitHub Release clash-verge-rev/clash-verge-rev (v2.6.0), файл Clash.Verge_2.6.0_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "cliproxy-rs-win-x64-0-4-8",
+      "app_id": "cliproxy-rs",
+      "title": "cliproxy-rs 0.4.8 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.4.8",
+      "source": {
+        "type": "github_release",
+        "repo": "vayungodara/cliproxy-rs",
+        "tag": "v0.4.8",
+        "asset_name": "cliproxy-0.4.8-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 19992826,
+      "sha256": "0f2df5f6c8f0583b4cd10c9500eae756055f725b19f05b1f9f5c16f0f980c25a",
+      "executable": "cliproxy-0.4.8-x86_64-pc-windows-msvc/cliproxy.exe",
+      "notes": "Официальный GitHub Release vayungodara/cliproxy-rs (v0.4.8), файл cliproxy-0.4.8-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: cliproxy-0.4.8-x86_64-pc-windows-msvc/cliproxy.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "core-win-x64-0-2-7",
+      "app_id": "core",
+      "title": "Core 0.2.7 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "0.2.7",
+      "source": {
+        "type": "github_release",
+        "repo": "pleiades-org/Core",
+        "tag": "v0.2.7",
+        "asset_name": "Core-Setup-0.2.7.exe"
+      },
+      "size_bytes": 22931753,
+      "sha256": "aa3a2560b44ce668a98b5d7f476659a93773c3f161a2394cf69d53afecfee7a6",
+      "notes": "Официальный GitHub Release pleiades-org/Core (v0.2.7), файл Core-Setup-0.2.7.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "czkawka-krokiet-win-x64-12-0-2",
+      "app_id": "czkawka-krokiet",
+      "title": "Czkawka / Krokiet 12.0.2 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "12.0.2",
+      "source": {
+        "type": "github_release",
+        "repo": "qarmin/czkawka",
+        "tag": "12.0.2",
+        "asset_name": "windows_krokiet_on_windows_all_backends.zip"
+      },
+      "size_bytes": 28726627,
+      "sha256": "e1448221dd5df8c79653e25d094ec138150632a7b1929454648e0015ca4066ac",
+      "executable": "krokiet.exe",
+      "notes": "Официальный GitHub Release qarmin/czkawka (12.0.2), файл windows_krokiet_on_windows_all_backends.zip. Файл запуска внутри архива: krokiet.exe. GUI Krokiet (все бэкенды); в архиве один исполняемый файл krokiet.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "deno-win-x64-2-9-10",
+      "app_id": "deno",
+      "title": "Deno 2.9.10 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "2.9.10",
+      "source": {
+        "type": "github_release",
+        "repo": "denoland/deno",
+        "tag": "v2.9.10",
+        "asset_name": "deno-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 44231544,
+      "sha256": "a450f28de01bcad49005eb4a1963883e871c19a0a1f642292882e5d079f3482d",
+      "executable": "deno.exe",
+      "notes": "Официальный GitHub Release denoland/deno (v2.9.10), файл deno-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: deno.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "difftastic-win-x64-0-72-0",
+      "app_id": "difftastic",
+      "title": "difftastic 0.72.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.72.0",
+      "source": {
+        "type": "github_release",
+        "repo": "Wilfred/difftastic",
+        "tag": "0.72.0",
+        "asset_name": "difft-0.72.0-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 8907291,
+      "sha256": "7b6295a9a433ba79978b02ad4b4b27f955423b8eb379927409b9ff4e5156379e",
+      "executable": "difft.exe",
+      "notes": "Официальный GitHub Release Wilfred/difftastic (0.72.0), файл difft-0.72.0-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: difft.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "dua-win-x64-3-2-0",
+      "app_id": "dua",
+      "title": "dua 3.2.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "3.2.0",
+      "source": {
+        "type": "github_release",
+        "repo": "Byron/dua-cli",
+        "tag": "v3.2.0",
+        "asset_name": "dua-v3.2.0-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 2177605,
+      "sha256": "08db5438aafa1fff8cf73eaf67cfb89ce4a164d3b7d0e8357dccd57489bf65db",
+      "executable": "dua-v3.2.0-x86_64-pc-windows-msvc/dua.exe",
+      "notes": "Официальный GitHub Release Byron/dua-cli (v3.2.0), файл dua-v3.2.0-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: dua-v3.2.0-x86_64-pc-windows-msvc/dua.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "duckdb-win-x64-2-0-1",
+      "app_id": "duckdb",
+      "title": "DuckDB 2.0.1 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "2.0.1",
+      "source": {
+        "type": "github_release",
+        "repo": "duckdb/duckdb",
+        "tag": "v2.0.1",
+        "asset_name": "duckdb-cli-windows-amd64.zip"
+      },
+      "size_bytes": 19890817,
+      "sha256": "9df372514a06e9edbdca294cc43fdfbfc4e80799c8292d0964239cfcbb8718cf",
+      "executable": "duckdb.exe",
+      "notes": "Официальный GitHub Release duckdb/duckdb (v2.0.1), файл duckdb-cli-windows-amd64.zip. Файл запуска внутри архива: duckdb.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "dust-win-x64-1-2-8",
+      "app_id": "dust",
+      "title": "dust 1.2.8 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "1.2.8",
+      "source": {
+        "type": "github_release",
+        "repo": "bootandy/dust",
+        "tag": "v1.2.8",
+        "asset_name": "dust-v1.2.8-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 1098572,
+      "sha256": "adfbdab0765c72e5e3a8c43ae9e92f4076cdb30c6364b68817301fb85fe44ecd",
+      "executable": "dust-v1.2.8-x86_64-pc-windows-msvc/dust.exe",
+      "notes": "Официальный GitHub Release bootandy/dust (v1.2.8), файл dust-v1.2.8-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: dust-v1.2.8-x86_64-pc-windows-msvc/dust.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "easytier-win-x64-2-7-2",
+      "app_id": "easytier",
+      "title": "EasyTier 2.7.2 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "2.7.2",
+      "source": {
+        "type": "github_release",
+        "repo": "EasyTier/EasyTier",
+        "tag": "v2.7.2",
+        "asset_name": "easytier-gui_2.7.2_x64-setup.exe"
+      },
+      "size_bytes": 12416282,
+      "sha256": "6143311c41bf0ef3b7e455db729637781e876eb532ac02cf01a3f346f3c573b6",
+      "notes": "Официальный GitHub Release EasyTier/EasyTier (v2.7.2), файл easytier-gui_2.7.2_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "ecopaste-win-x64-2-4-0",
+      "app_id": "ecopaste",
+      "title": "EcoPaste 2.4.0 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "2.4.0",
+      "source": {
+        "type": "github_release",
+        "repo": "ayangweb/EcoPaste",
+        "tag": "v2.4.0",
+        "asset_name": "ecopaste-2.4.0-windows-x64-setup.exe"
+      },
+      "size_bytes": 14899992,
+      "sha256": "f3152d05d2fe51c4139c3653d04c85ac41237493c48f8dfac57f5bd065ac6d1c",
+      "notes": "Официальный GitHub Release ayangweb/EcoPaste (v2.4.0), файл ecopaste-2.4.0-windows-x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "espanso-win-x64-2-4-1",
+      "app_id": "espanso",
+      "title": "Espanso 2.4.1 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "2.4.1",
+      "source": {
+        "type": "github_release",
+        "repo": "espanso/espanso",
+        "tag": "v2.4.1",
+        "asset_name": "Espanso-Win-Installer-x86_64.exe"
+      },
+      "size_bytes": 7296664,
+      "sha256": "995c9c8ae9df4b1c464caa2595e478ed35521e1433f95d0945eed8ecbfc7a1f2",
+      "notes": "Официальный GitHub Release espanso/espanso (v2.4.1), файл Espanso-Win-Installer-x86_64.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "eza-win-x64-0-23-5",
+      "app_id": "eza",
+      "title": "eza 0.23.5 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.23.5",
+      "source": {
+        "type": "github_release",
+        "repo": "eza-community/eza",
+        "tag": "v0.23.5",
+        "asset_name": "eza.exe_x86_64-pc-windows-gnu.zip"
+      },
+      "size_bytes": 1491797,
+      "sha256": "c830638c844a5b89d39ba662b5549903a71fa539018e813880f5b8afa77bac2e",
+      "executable": "eza.exe",
+      "notes": "Официальный GitHub Release eza-community/eza (v0.23.5), файл eza.exe_x86_64-pc-windows-gnu.zip. Файл запуска внутри архива: eza.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "fd-win-x64-10-5-2",
+      "app_id": "fd",
+      "title": "fd 10.5.2 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "10.5.2",
+      "source": {
+        "type": "github_release",
+        "repo": "sharkdp/fd",
+        "tag": "v10.5.2",
+        "asset_name": "fd-v10.5.2-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 1564536,
+      "sha256": "7edac75ef96b7e9a01ebb251a21ee86ea365a09adcfb865f1ec3346a906153b6",
+      "executable": "fd-v10.5.2-x86_64-pc-windows-msvc/fd.exe",
+      "notes": "Официальный GitHub Release sharkdp/fd (v10.5.2), файл fd-v10.5.2-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: fd-v10.5.2-x86_64-pc-windows-msvc/fd.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "fend-win-x64-1-5-9",
+      "app_id": "fend",
+      "title": "fend 1.5.9 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "1.5.9",
+      "source": {
+        "type": "github_release",
+        "repo": "printfn/fend",
+        "tag": "v1.5.9",
+        "asset_name": "fend-1.5.9-windows-x64.msi"
+      },
+      "size_bytes": 2424832,
+      "sha256": "4398186a6cb601fd0c1e3162c6ae5b6c063975020a391ed927e0059cfd510096",
+      "notes": "Официальный GitHub Release printfn/fend (v1.5.9), файл fend-1.5.9-windows-x64.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "feroxbuster-win-x64-2-14-0",
+      "app_id": "feroxbuster",
+      "title": "feroxbuster 2.14.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "2.14.0",
+      "source": {
+        "type": "github_release",
+        "repo": "epi052/feroxbuster",
+        "tag": "v2.14.0",
+        "asset_name": "x86_64-windows-feroxbuster.exe.zip"
+      },
+      "size_bytes": 4067286,
+      "sha256": "a0619feef7de06e25bde4c67ae85227c16afb4d4df43bb57230205219536120a",
+      "executable": "feroxbuster.exe",
+      "notes": "Официальный GitHub Release epi052/feroxbuster (v2.14.0), файл x86_64-windows-feroxbuster.exe.zip. Файл запуска внутри архива: feroxbuster.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
     },
     {
       "id": "filesmate-polish454-portable-x64",
@@ -45,482 +516,6 @@
       "notes": "Официальный GitHub Release DieDust/FilesMate с тегом v0.1.0-test-beta.20261227.polish454 (GitHub помечает prerelease=false, но тег содержит test-beta). digest GitHub sha256:69d06514… совпал с SHA-256 скачанного файла и SHA256SUMS.txt релиза; внутри filesmate-rust.exe, вспомогательные exe и лицензии. Реальная установка/запуск FilesMate не выполнялись (только проверка ассета). Проверено 2026-12-27."
     },
     {
-      "id": "pixelperch-win-x64-1-4-1",
-      "app_id": "pixelperch",
-      "title": "PixelPerch 1.4.1 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "1.4.1",
-      "source": {
-        "type": "github_release",
-        "repo": "Rover1218/PixelPerch",
-        "tag": "v1.4.1",
-        "asset_name": "PixelPerch-Setup.exe"
-      },
-      "size_bytes": 3059200,
-      "sha256": "450f9f9f3d4455d151da8942b914c7d2d48e7bcc1c3db5d414f025cd0caf378f",
-      "notes": "Официальный GitHub Release Rover1218/PixelPerch (v1.4.1), файл PixelPerch-Setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "rustwtm-win-x64-0-46-7",
-      "app_id": "rustwtm",
-      "title": "RustWTM 0.46.7 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "0.46.7",
-      "source": {
-        "type": "github_release",
-        "repo": "RustWTM/RustWTM",
-        "tag": "v0.46.7",
-        "asset_name": "RustWTM-0.46.7-x64.msi"
-      },
-      "size_bytes": 42340352,
-      "sha256": "b4e68dfc4fa4eb211dc1f13b04d89c5f5ea2e2119a6a542201a0db783fde1b4e",
-      "notes": "Официальный GitHub Release RustWTM/RustWTM (v0.46.7), файл RustWTM-0.46.7-x64.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "core-win-x64-0-2-7",
-      "app_id": "core",
-      "title": "Core 0.2.7 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "0.2.7",
-      "source": {
-        "type": "github_release",
-        "repo": "pleiades-org/Core",
-        "tag": "v0.2.7",
-        "asset_name": "Core-Setup-0.2.7.exe"
-      },
-      "size_bytes": 22931753,
-      "sha256": "aa3a2560b44ce668a98b5d7f476659a93773c3f161a2394cf69d53afecfee7a6",
-      "notes": "Официальный GitHub Release pleiades-org/Core (v0.2.7), файл Core-Setup-0.2.7.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "seelen-ui-win-x64-2-9-0",
-      "app_id": "seelen-ui",
-      "title": "Seelen UI 2.9.0 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "2.9.0",
-      "source": {
-        "type": "github_release",
-        "repo": "eythaann/Seelen-UI",
-        "tag": "v2.9.0",
-        "asset_name": "Seelen.UI_2.9.0_x64-setup.exe"
-      },
-      "size_bytes": 47607056,
-      "sha256": "64a190d7be44426a95b900c524a15d71044957160a245300c9ee98e2ad2be906",
-      "notes": "Официальный GitHub Release eythaann/Seelen-UI (v2.9.0), файл Seelen.UI_2.9.0_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "glazewm-win-x64-3-10-1",
-      "app_id": "glazewm",
-      "title": "GlazeWM 3.10.1 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "3.10.1",
-      "source": {
-        "type": "github_release",
-        "repo": "glzr-io/glazewm",
-        "tag": "v3.10.1",
-        "asset_name": "standalone-glazewm-v3.10.1-x64.msi"
-      },
-      "size_bytes": 5124096,
-      "sha256": "ad4122dd4420690e502e7df3ce8d1e4772bf1246cc815db0dd2aaac0e4dc583f",
-      "notes": "Официальный GitHub Release glzr-io/glazewm (v3.10.1), файл standalone-glazewm-v3.10.1-x64.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "rexplorer-win-x64-1-5-0",
-      "app_id": "rexplorer",
-      "title": "Rexplorer 1.5.0 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "1.5.0",
-      "source": {
-        "type": "github_release",
-        "repo": "CodingDiego/rexplorer",
-        "tag": "v1.5.0",
-        "asset_name": "rexplorer-setup-1.5.0-x64.exe"
-      },
-      "size_bytes": 5831680,
-      "sha256": "c698572b431597b714b4399b52e9f9715dd260594284b65f4246fc4ecac6c954",
-      "notes": "Официальный GitHub Release CodingDiego/rexplorer (v1.5.0), файл rexplorer-setup-1.5.0-x64.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "moly-win-x64-0-2-4",
-      "app_id": "moly",
-      "title": "Moly 0.2.4 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "0.2.4",
-      "source": {
-        "type": "github_release",
-        "repo": "moly-ai/moly-ai",
-        "tag": "v0.2.4",
-        "asset_name": "moly_0.2.4_x64-setup.exe"
-      },
-      "size_bytes": 45237677,
-      "sha256": "e886efb24bcffa179d9f350d64fe8476eae247a52aa741752a16699e50e44492",
-      "notes": "Официальный GitHub Release moly-ai/moly-ai (v0.2.4), файл moly_0.2.4_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "argus-win-x64-0-9-2",
-      "app_id": "argus",
-      "title": "Argus 0.9.2 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "0.9.2",
-      "source": {
-        "type": "github_release",
-        "repo": "Ray-lea/Argus",
-        "tag": "v0.9.2",
-        "asset_name": "Argus_0.9.2_x64-setup.exe"
-      },
-      "size_bytes": 15999320,
-      "sha256": "4a8300aa0024393802b7b45d343e3532ed9e901860906a0e5ab1279aa2fbbb38",
-      "notes": "Официальный GitHub Release Ray-lea/Argus (v0.9.2), файл Argus_0.9.2_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "rustdesk-win-x64-1-5-5",
-      "app_id": "rustdesk",
-      "title": "RustDesk 1.5.5 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "1.5.5",
-      "source": {
-        "type": "github_release",
-        "repo": "rustdesk/rustdesk",
-        "tag": "1.5.5",
-        "asset_name": "rustdesk-1.5.5-x86_64.msi"
-      },
-      "size_bytes": 26865664,
-      "sha256": "ce62a2b8a9071c295eb7a8661854005caeca502a27d99fee377ebc5e775efa8b",
-      "notes": "Официальный GitHub Release rustdesk/rustdesk (1.5.5), файл rustdesk-1.5.5-x86_64.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "easytier-win-x64-2-7-2",
-      "app_id": "easytier",
-      "title": "EasyTier 2.7.2 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "2.7.2",
-      "source": {
-        "type": "github_release",
-        "repo": "EasyTier/EasyTier",
-        "tag": "v2.7.2",
-        "asset_name": "easytier-gui_2.7.2_x64-setup.exe"
-      },
-      "size_bytes": 12416282,
-      "sha256": "6143311c41bf0ef3b7e455db729637781e876eb532ac02cf01a3f346f3c573b6",
-      "notes": "Официальный GitHub Release EasyTier/EasyTier (v2.7.2), файл easytier-gui_2.7.2_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "clash-verge-rev-win-x64-2-6-0",
-      "app_id": "clash-verge-rev",
-      "title": "Clash Verge Rev 2.6.0 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "2.6.0",
-      "source": {
-        "type": "github_release",
-        "repo": "clash-verge-rev/clash-verge-rev",
-        "tag": "v2.6.0",
-        "asset_name": "Clash.Verge_2.6.0_x64-setup.exe"
-      },
-      "size_bytes": 60556305,
-      "sha256": "11c0acb973993910d49c85a6f8d3039372f4c88ddb64417005afc056656e93c0",
-      "notes": "Официальный GitHub Release clash-verge-rev/clash-verge-rev (v2.6.0), файл Clash.Verge_2.6.0_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "bottom-win-x64-0-16-1",
-      "app_id": "bottom",
-      "title": "bottom 0.16.1 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "0.16.1",
-      "source": {
-        "type": "github_release",
-        "repo": "ClementTsang/bottom",
-        "tag": "0.16.1",
-        "asset_name": "bottom_x86_64_installer.msi"
-      },
-      "size_bytes": 2064384,
-      "sha256": "76a549f7388eb1856ae19035523a2f531817ba7415397c3b6911fe0ae624cf01",
-      "notes": "Официальный GitHub Release ClementTsang/bottom (0.16.1), файл bottom_x86_64_installer.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "rio-win-x64-0-6-0",
-      "app_id": "rio",
-      "title": "Rio 0.6.0 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "0.6.0",
-      "source": {
-        "type": "github_release",
-        "repo": "raphamorim/rio",
-        "tag": "v0.6.0",
-        "asset_name": "rio-installer-x86_64.msi"
-      },
-      "size_bytes": 10928128,
-      "sha256": "d51ccae025b69d5a68db359a9ce4b7ef96b2f7f1ac92e34c2b577fd0538049ab",
-      "notes": "Официальный GitHub Release raphamorim/rio (v0.6.0), файл rio-installer-x86_64.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "alacritty-win-x64-0-17-0",
-      "app_id": "alacritty",
-      "title": "Alacritty 0.17.0 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "0.17.0",
-      "source": {
-        "type": "github_release",
-        "repo": "alacritty/alacritty",
-        "tag": "v0.17.0",
-        "asset_name": "Alacritty-v0.17.0-installer.msi"
-      },
-      "size_bytes": 2396160,
-      "sha256": "acdb4d6e52bd23225497557fc19119ab1a2e6bf3439a7faf47ffe86804301132",
-      "notes": "Официальный GitHub Release alacritty/alacritty (v0.17.0), файл Alacritty-v0.17.0-installer.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "zellij-win-x64-0-46-2",
-      "app_id": "zellij",
-      "title": "Zellij 0.46.2 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "0.46.2",
-      "source": {
-        "type": "github_release",
-        "repo": "zellij-org/zellij",
-        "tag": "v0.46.2",
-        "asset_name": "zellij-x86_64-pc-windows-msvc-installer.msi"
-      },
-      "size_bytes": 32915456,
-      "sha256": "9d91babb0b14fd7f8038967a70657fa4513250275340a6bf086f6e35215a76f8",
-      "notes": "Официальный GitHub Release zellij-org/zellij (v0.46.2), файл zellij-x86_64-pc-windows-msvc-installer.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "nushell-win-x64-0-118-0",
-      "app_id": "nushell",
-      "title": "Nushell 0.118.0 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "0.118.0",
-      "source": {
-        "type": "github_release",
-        "repo": "nushell/nushell",
-        "tag": "0.118.0",
-        "asset_name": "nu-0.118.0-x86_64-pc-windows-msvc.msi"
-      },
-      "size_bytes": 69038080,
-      "sha256": "418f6cb7efd9ec3cc2b5801171f851739275636377a58a555094b2e9848ca698",
-      "notes": "Официальный GitHub Release nushell/nushell (0.118.0), файл nu-0.118.0-x86_64-pc-windows-msvc.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "atuin-win-x64-18-29-0",
-      "app_id": "atuin",
-      "title": "Atuin 18.29.0 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "18.29.0",
-      "source": {
-        "type": "github_release",
-        "repo": "atuinsh/atuin",
-        "tag": "v18.29.0",
-        "asset_name": "atuin-x86_64-pc-windows-msvc.msi"
-      },
-      "size_bytes": 26710016,
-      "sha256": "88bb7dfd736aadce7be1b91b8b8783d1a161e043668c12b4b2ecf7cd535c63b9",
-      "notes": "Официальный GitHub Release atuinsh/atuin (v18.29.0), файл atuin-x86_64-pc-windows-msvc.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "espanso-win-x64-2-4-1",
-      "app_id": "espanso",
-      "title": "Espanso 2.4.1 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "2.4.1",
-      "source": {
-        "type": "github_release",
-        "repo": "espanso/espanso",
-        "tag": "v2.4.1",
-        "asset_name": "Espanso-Win-Installer-x86_64.exe"
-      },
-      "size_bytes": 7296664,
-      "sha256": "995c9c8ae9df4b1c464caa2595e478ed35521e1433f95d0945eed8ecbfc7a1f2",
-      "notes": "Официальный GitHub Release espanso/espanso (v2.4.1), файл Espanso-Win-Installer-x86_64.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "starship-win-x64-1-28-1",
-      "app_id": "starship",
-      "title": "Starship 1.28.1 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "1.28.1",
-      "source": {
-        "type": "github_release",
-        "repo": "starship/starship",
-        "tag": "v1.28.1",
-        "asset_name": "starship-x86_64-pc-windows-msvc.msi"
-      },
-      "size_bytes": 6692864,
-      "sha256": "32ac4690fceee61cb7d8e66232d6f8d8cc11fde13e26443fc291729cff371bc9",
-      "notes": "Официальный GitHub Release starship/starship (v1.28.1), файл starship-x86_64-pc-windows-msvc.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "rnote-win-x64-0-14-2",
-      "app_id": "rnote",
-      "title": "Rnote 0.14.2 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "0.14.2",
-      "source": {
-        "type": "github_release",
-        "repo": "flxzt/rnote",
-        "tag": "v0.14.2",
-        "asset_name": "rnote-win-installer-0.14.2-x86_64.exe"
-      },
-      "size_bytes": 75917508,
-      "sha256": "fc91a686a7cd1f85040b0d7b06343386bbda0101bcf6bec15a22bc8c31fd26cd",
-      "notes": "Официальный GitHub Release flxzt/rnote (v0.14.2), файл rnote-win-installer-0.14.2-x86_64.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "lockbook-win-x64-26-12-19",
-      "app_id": "lockbook",
-      "title": "Lockbook 26.12.19 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "26.12.19",
-      "source": {
-        "type": "github_release",
-        "repo": "lockbook/lockbook",
-        "tag": "26.12.19",
-        "asset_name": "lockbook-windows-setup-x86_64.exe"
-      },
-      "size_bytes": 189347840,
-      "sha256": "cdd305ec43ea03b6ba82d542cd7d2d47b4d94c19c37df64335925ab4b5ed603a",
-      "notes": "Официальный GitHub Release lockbook/lockbook (26.12.19), файл lockbook-windows-setup-x86_64.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "halloy-win-x64-2026-10-1",
-      "app_id": "halloy",
-      "title": "Halloy 2026.10.1 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "2026.10.1",
-      "source": {
-        "type": "github_release",
-        "repo": "squidowl/halloy",
-        "tag": "2026.10.1",
-        "asset_name": "halloy-installer.exe"
-      },
-      "size_bytes": 18237200,
-      "sha256": "d0061a1e4253d2cc6e0fa62cf43bf5c9b9303f84426aaa7d3ea4099c6bb48c98",
-      "notes": "Официальный GitHub Release squidowl/halloy (2026.10.1), файл halloy-installer.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "yaak-win-x64-2026-9-1",
-      "app_id": "yaak",
-      "title": "Yaak 2026.9.1 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "2026.9.1",
-      "source": {
-        "type": "github_release",
-        "repo": "mountain-loop/yaak",
-        "tag": "v2026.9.1",
-        "asset_name": "Yaak_2026.9.1_x64-setup.exe"
-      },
-      "size_bytes": 46732096,
-      "sha256": "823084c8833add90c5ffd35bf38f49d2b9867f054920b2f22e00662b88a05750",
-      "notes": "Официальный GitHub Release mountain-loop/yaak (v2026.9.1), файл Yaak_2026.9.1_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "teka-win-x64-0-57-1",
-      "app_id": "teka",
-      "title": "Teka 0.57.1 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "0.57.1",
-      "source": {
-        "type": "github_release",
-        "repo": "BaeronGreg/teka",
-        "tag": "v0.57.1",
-        "asset_name": "TekaSetup.exe"
-      },
-      "size_bytes": 31979008,
-      "sha256": "e5819904685a1026633f70017b8c394bed370cc61cb28e952770958df5a3b47b",
-      "notes": "Официальный GitHub Release BaeronGreg/teka (v0.57.1), файл TekaSetup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "ecopaste-win-x64-2-4-0",
-      "app_id": "ecopaste",
-      "title": "EcoPaste 2.4.0 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "2.4.0",
-      "source": {
-        "type": "github_release",
-        "repo": "ayangweb/EcoPaste",
-        "tag": "v2.4.0",
-        "asset_name": "ecopaste-2.4.0-windows-x64-setup.exe"
-      },
-      "size_bytes": 14899992,
-      "sha256": "f3152d05d2fe51c4139c3653d04c85ac41237493c48f8dfac57f5bd065ac6d1c",
-      "notes": "Официальный GitHub Release ayangweb/EcoPaste (v2.4.0), файл ecopaste-2.4.0-windows-x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "arke-win-x64-0-15-1",
-      "app_id": "arke",
-      "title": "Arke 0.15.1 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "0.15.1",
-      "source": {
-        "type": "github_release",
-        "repo": "Koimsurai/Arke",
-        "tag": "v0.15.1",
-        "asset_name": "arke-0.15.1-setup.exe"
-      },
-      "size_bytes": 21819755,
-      "sha256": "55e8d52583980a3cb86066e6c6882d0847e59550278346a42fcf409b3595c9a6",
-      "notes": "Официальный GitHub Release Koimsurai/Arke (v0.15.1), файл arke-0.15.1-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "rustyfiles-win-x64-1-3-4",
-      "app_id": "rustyfiles",
-      "title": "RustyFiles 1.3.4 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "1.3.4",
-      "source": {
-        "type": "github_release",
-        "repo": "gelenmedya/rustyfiles",
-        "tag": "v1.3.4",
-        "asset_name": "rustyfiles-win-Setup.exe"
-      },
-      "size_bytes": 55019417,
-      "sha256": "7b60e9d93cbb65c26e411093ea98f3334214f4dd8e1dba09cc8efd677b7600e9",
-      "notes": "Официальный GitHub Release gelenmedya/rustyfiles (v1.3.4), файл rustyfiles-win-Setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "lan-mouse-win-x64-0-12-0",
-      "app_id": "lan-mouse",
-      "title": "Lan Mouse 0.12.0 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "0.12.0",
-      "source": {
-        "type": "github_release",
-        "repo": "feschber/lan-mouse",
-        "tag": "v0.12.0",
-        "asset_name": "lan-mouse-setup-x86_64.exe"
-      },
-      "size_bytes": 26398867,
-      "sha256": "b6fedb18741a0b795fa5d085b93c2676b0581417873321b776ea9048b4b71df6",
-      "notes": "Официальный GitHub Release feschber/lan-mouse (v0.12.0), файл lan-mouse-setup-x86_64.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
       "id": "flying-carpet-win-x64-10-0-0",
       "app_id": "flying-carpet",
       "title": "Flying Carpet 10.0.0 (Windows x64, MSI-установщик)",
@@ -536,23 +531,6 @@
       "size_bytes": 4358144,
       "sha256": "677955699324c3ad58cd750f01d8eaf8d9f79594fa73cb8fd19b9fe3a01eec82",
       "notes": "Официальный GitHub Release spieglt/FlyingCarpet (v10.0.0), файл FlyingCarpet_10.0.0_x64_en-US.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "lapce-win-x64-0-4-6",
-      "app_id": "lapce",
-      "title": "Lapce 0.4.6 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "0.4.6",
-      "source": {
-        "type": "github_release",
-        "repo": "lapce/lapce",
-        "tag": "v0.4.6",
-        "asset_name": "Lapce-windows.msi"
-      },
-      "size_bytes": 20393984,
-      "sha256": "1c80a3fbeaafa6577d01b9072ea043c3e1d98d2e7bad774d399fa711de8b736b",
-      "notes": "Официальный GitHub Release lapce/lapce (v0.4.6), файл Lapce-windows.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
     },
     {
       "id": "fresh-win-x64-0-5-13",
@@ -572,6 +550,24 @@
       "notes": "Официальный GitHub Release sinelaw/fresh (v0.5.13), файл fresh-gui-0.5.13-x86_64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
     },
     {
+      "id": "gitoxide-win-x64-0-62-0",
+      "app_id": "gitoxide",
+      "title": "gitoxide 0.62.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.62.0",
+      "source": {
+        "type": "github_release",
+        "repo": "GitoxideLabs/gitoxide",
+        "tag": "v0.62.0",
+        "asset_name": "gitoxide-lean-v0.62.0-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 15289079,
+      "sha256": "0101250e038fb185050437b0eee1ff4e04189ae49608ec12173ed02e2219f488",
+      "executable": "gitoxide-lean-v0.62.0-x86_64-pc-windows-msvc/gix.exe",
+      "notes": "Официальный GitHub Release GitoxideLabs/gitoxide (v0.62.0), файл gitoxide-lean-v0.62.0-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: gitoxide-lean-v0.62.0-x86_64-pc-windows-msvc/gix.exe. Выбрана lean-сборка MSVC (в архиве также ein.exe). SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
       "id": "gitui-win-x64-0-28-1",
       "app_id": "gitui",
       "title": "gitui 0.28.1 (Windows x64, MSI-установщик)",
@@ -589,276 +585,128 @@
       "notes": "Официальный GitHub Release extrawurst/gitui (v0.28.1), файл gitui-win.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
     },
     {
-      "id": "rscoop-win-x64-1-12-0",
-      "app_id": "rscoop",
-      "title": "Rscoop 1.12.0 (Windows x64, MSI-установщик)",
+      "id": "glazewm-win-x64-3-10-1",
+      "app_id": "glazewm",
+      "title": "GlazeWM 3.10.1 (Windows x64, MSI-установщик)",
       "kind": "msi",
       "architecture": "x64",
-      "version": "1.12.0",
+      "version": "3.10.1",
       "source": {
         "type": "github_release",
-        "repo": "AmarBego/Rscoop",
-        "tag": "v1.12.0",
-        "asset_name": "rscoop_1.12.0_x64_en-US.msi"
+        "repo": "glzr-io/glazewm",
+        "tag": "v3.10.1",
+        "asset_name": "standalone-glazewm-v3.10.1-x64.msi"
       },
-      "size_bytes": 9834496,
-      "sha256": "0a46af941c251ddf63dedc0e7ff345e38f359f2f76f48c26f51c50e2c7e8c8d5",
-      "notes": "Официальный GitHub Release AmarBego/Rscoop (v1.12.0), файл rscoop_1.12.0_x64_en-US.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+      "size_bytes": 5124096,
+      "sha256": "ad4122dd4420690e502e7df3ce8d1e4772bf1246cc815db0dd2aaac0e4dc583f",
+      "notes": "Официальный GitHub Release glzr-io/glazewm (v3.10.1), файл standalone-glazewm-v3.10.1-x64.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
     },
     {
-      "id": "neovide-win-x64-0-17-7",
-      "app_id": "neovide",
-      "title": "Neovide 0.17.7 (Windows x64, MSI-установщик)",
-      "kind": "msi",
+      "id": "goose-win-x64-1-64-0",
+      "app_id": "goose",
+      "title": "goose 1.64.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
       "architecture": "x64",
-      "version": "0.17.7",
+      "version": "1.64.0",
       "source": {
         "type": "github_release",
-        "repo": "neovide/neovide",
-        "tag": "0.17.7",
-        "asset_name": "neovide.msi"
+        "repo": "block/goose",
+        "tag": "v1.64.0",
+        "asset_name": "goose-x86_64-pc-windows-msvc.zip"
       },
-      "size_bytes": 10567680,
-      "sha256": "4fe77fd838bc7870e7e2eaa0a970b02863414a79cca3ba3c118c66c8ef7338f0",
-      "notes": "Официальный GitHub Release neovide/neovide (0.17.7), файл neovide.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+      "size_bytes": 54034204,
+      "sha256": "a02da1200886369806c601bc0772acfdd8da6814d20b936a6ff3928b6537ba60",
+      "executable": "goose-package/goose.exe",
+      "notes": "Официальный GitHub Release block/goose (v1.64.0), файл goose-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: goose-package/goose.exe. CLI-сборка Goose; EXE-установщик Goose-win32-x64-setup.exe в этот пакет не включён. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
     },
     {
-      "id": "vtracer-win-x64-1-1-0",
-      "app_id": "vtracer",
-      "title": "VTracer 1.1.0 (Windows x64, EXE-установщик)",
-      "kind": "exe",
+      "id": "gping-win-x64-gping-v1-21-0",
+      "app_id": "gping",
+      "title": "gping gping-v1.21.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
       "architecture": "x64",
-      "version": "1.1.0",
+      "version": "gping-v1.21.0",
       "source": {
         "type": "github_release",
-        "repo": "visioncortex/vtracer",
-        "tag": "1.1.0",
-        "asset_name": "VTracer_1.1.0_x64-setup.exe"
+        "repo": "orf/gping",
+        "tag": "gping-v1.21.0",
+        "asset_name": "gping-Windows-msvc-x86_64.zip"
       },
-      "size_bytes": 22714698,
-      "sha256": "cd639f658c7a8f173299ec4f47bacb2de1c34f2bb8e26bb0a11c5abb0b3a209c",
-      "notes": "Официальный GitHub Release visioncortex/vtracer (1.1.0), файл VTracer_1.1.0_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+      "size_bytes": 1165727,
+      "sha256": "0de92fab46f4de8ac63f6d3247e9426bf430fae08d231bb513987dc7ea5b331d",
+      "executable": "gping.exe",
+      "notes": "Официальный GitHub Release orf/gping (gping-v1.21.0), файл gping-Windows-msvc-x86_64.zip. Файл запуска внутри архива: gping.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
     },
     {
-      "id": "wealthfolio-win-x64-3-14-1",
-      "app_id": "wealthfolio",
-      "title": "Wealthfolio 3.14.1 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "3.14.1",
-      "source": {
-        "type": "github_release",
-        "repo": "wealthfolio/wealthfolio",
-        "tag": "v3.14.1",
-        "asset_name": "Wealthfolio_3.14.1_x64_en-US.msi"
-      },
-      "size_bytes": 68718592,
-      "sha256": "a0407c716f29045f765bf62a89cd0b5cd42c8cd8ab1bf8b58ade43dcbcdbeadb",
-      "notes": "Официальный GitHub Release wealthfolio/wealthfolio (v3.14.1), файл Wealthfolio_3.14.1_x64_en-US.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "kalker-win-x64-2-2-3",
-      "app_id": "kalker",
-      "title": "kalker 2.2.3 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "2.2.3",
-      "source": {
-        "type": "github_release",
-        "repo": "PaddiM8/kalker",
-        "tag": "v2.2.3",
-        "asset_name": "kalker-windows.msi"
-      },
-      "size_bytes": 2355200,
-      "sha256": "f7575c69a08a4bf41ebca66a568d82702e64856d2f11601659bd84cf7a7aded3",
-      "notes": "Официальный GitHub Release PaddiM8/kalker (v2.2.3), файл kalker-windows.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "fend-win-x64-1-5-9",
-      "app_id": "fend",
-      "title": "fend 1.5.9 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "1.5.9",
-      "source": {
-        "type": "github_release",
-        "repo": "printfn/fend",
-        "tag": "v1.5.9",
-        "asset_name": "fend-1.5.9-windows-x64.msi"
-      },
-      "size_bytes": 2424832,
-      "sha256": "4398186a6cb601fd0c1e3162c6ae5b6c063975020a391ed927e0059cfd510096",
-      "notes": "Официальный GitHub Release printfn/fend (v1.5.9), файл fend-1.5.9-windows-x64.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "pomotroid-win-x64-1-7-1",
-      "app_id": "pomotroid",
-      "title": "Pomotroid 1.7.1 (Windows x64, EXE-установщик)",
-      "kind": "exe",
+      "id": "gyroflow-win-x64-1-7-1",
+      "app_id": "gyroflow",
+      "title": "Gyroflow 1.7.1 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
       "architecture": "x64",
       "version": "1.7.1",
       "source": {
         "type": "github_release",
-        "repo": "Splode/pomotroid",
+        "repo": "gyroflow/gyroflow",
         "tag": "v1.7.1",
-        "asset_name": "Pomotroid_1.7.1_x64-setup.exe"
+        "asset_name": "Gyroflow-windows64.zip"
       },
-      "size_bytes": 5770979,
-      "sha256": "a64e2a8c5d292720355033e26525fa751f226a1c5660b946857fbf114ef25fa1",
-      "notes": "Официальный GitHub Release Splode/pomotroid (v1.7.1), файл Pomotroid_1.7.1_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+      "size_bytes": 84144696,
+      "sha256": "e882319e0455c452dd7c4dd69433d32bfd8271ba20fcf7f01ec9af669487b3d9",
+      "executable": "Gyroflow.exe",
+      "notes": "Официальный GitHub Release gyroflow/gyroflow (v1.7.1), файл Gyroflow-windows64.zip. Файл запуска внутри архива: Gyroflow.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
     },
     {
-      "id": "cc-switch-win-x64-4-0-64",
-      "app_id": "cc-switch",
-      "title": "CC Switch 4.0.64 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "4.0.64",
-      "source": {
-        "type": "github_release",
-        "repo": "farion1231/cc-switch",
-        "tag": "v4.0.64",
-        "asset_name": "CC-Switch-v4.0.64-Windows.msi"
-      },
-      "size_bytes": 21237760,
-      "sha256": "a7344f121931eac4bef1bbf1a7608551834e4f7edf4f71fb322d419e5b585a54",
-      "notes": "Официальный GitHub Release farion1231/cc-switch (v4.0.64), файл CC-Switch-v4.0.64-Windows.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "waku-win-x64-0-1-20",
-      "app_id": "waku",
-      "title": "Waku 0.1.20 (Windows x64, EXE-установщик)",
+      "id": "halloy-win-x64-2026-10-1",
+      "app_id": "halloy",
+      "title": "Halloy 2026.10.1 (Windows x64, EXE-установщик)",
       "kind": "exe",
       "architecture": "x64",
-      "version": "0.1.20",
+      "version": "2026.10.1",
       "source": {
         "type": "github_release",
-        "repo": "egoist/waku",
-        "tag": "v0.1.20",
-        "asset_name": "Waku-0.1.20-x86_64-Setup.exe"
+        "repo": "squidowl/halloy",
+        "tag": "2026.10.1",
+        "asset_name": "halloy-installer.exe"
       },
-      "size_bytes": 25255921,
-      "sha256": "71931591c67e56714429e19a38b6c30be2afa76aa38a485add8c75407aeff2b6",
-      "notes": "Официальный GitHub Release egoist/waku (v0.1.20), файл Waku-0.1.20-x86_64-Setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+      "size_bytes": 18237200,
+      "sha256": "d0061a1e4253d2cc6e0fa62cf43bf5c9b9303f84426aaa7d3ea4099c6bb48c98",
+      "notes": "Официальный GitHub Release squidowl/halloy (2026.10.1), файл halloy-installer.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
     },
     {
-      "id": "zeron-win-x64-0-3-39",
-      "app_id": "zeron",
-      "title": "Zeron 0.3.39 (Windows x64, EXE-установщик)",
-      "kind": "exe",
+      "id": "helix-win-x64-25-07-1",
+      "app_id": "helix",
+      "title": "Helix 25.07.1 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
       "architecture": "x64",
-      "version": "0.3.39",
+      "version": "25.07.1",
       "source": {
         "type": "github_release",
-        "repo": "zeronsh/zeron",
-        "tag": "v0.3.39",
-        "asset_name": "zeron-0.3.39-windows-x86_64-setup.exe"
+        "repo": "helix-editor/helix",
+        "tag": "25.07.1",
+        "asset_name": "helix-25.07.1-x86_64-windows.zip"
       },
-      "size_bytes": 61702203,
-      "sha256": "e5738729dccdd75ecda68b3b313564785a6bb27cbdc7f786e6108fa13f01a59c",
-      "notes": "Официальный GitHub Release zeronsh/zeron (v0.3.39), файл zeron-0.3.39-windows-x86_64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+      "size_bytes": 28550028,
+      "sha256": "5c8325ced8bacd8418d62706f669e96d9c3578a9237526e34d546900cbc049b6",
+      "executable": "helix-25.07.1-x86_64-windows/hx.exe",
+      "notes": "Официальный GitHub Release helix-editor/helix (25.07.1), файл helix-25.07.1-x86_64-windows.zip. Файл запуска внутри архива: helix-25.07.1-x86_64-windows/hx.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
     },
     {
-      "id": "trek-win-x64-0-4-83",
-      "app_id": "trek",
-      "title": "Trek 0.4.83 (Windows x64, EXE-установщик)",
-      "kind": "exe",
+      "id": "hyperfine-win-x64-2-0-0",
+      "app_id": "hyperfine",
+      "title": "hyperfine 2.0.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
       "architecture": "x64",
-      "version": "0.4.83",
+      "version": "2.0.0",
       "source": {
         "type": "github_release",
-        "repo": "dokyit/Trek",
-        "tag": "v0.4.83",
-        "asset_name": "Trek-Setup-x86_64.exe"
+        "repo": "sharkdp/hyperfine",
+        "tag": "v2.0.0",
+        "asset_name": "hyperfine-v2.0.0-x86_64-pc-windows-msvc.zip"
       },
-      "size_bytes": 46019886,
-      "sha256": "f42f08dd311916a60b77c0c709ef401c60a498e03d496233acb0bf792df882e2",
-      "notes": "Официальный GitHub Release dokyit/Trek (v0.4.83), файл Trek-Setup-x86_64.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "skills-manager-win-x64-1-51-0",
-      "app_id": "skills-manager",
-      "title": "Skills Manager 1.51.0 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "1.51.0",
-      "source": {
-        "type": "github_release",
-        "repo": "xingkongliang/skills-manager",
-        "tag": "v1.51.0",
-        "asset_name": "skills-manager_1.51.0_x64_en-US.msi"
-      },
-      "size_bytes": 16973824,
-      "sha256": "284f6080dcf355fe2c0a8103ffd523d8a09ae47abc07dbb7e39796b1e93f38e4",
-      "notes": "Официальный GitHub Release xingkongliang/skills-manager (v1.51.0), файл skills-manager_1.51.0_x64_en-US.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "openagentd-win-x64-4-8-0",
-      "app_id": "openagentd",
-      "title": "OpenAgentd 4.8.0 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "4.8.0",
-      "source": {
-        "type": "github_release",
-        "repo": "lthoangg/OpenAgentd",
-        "tag": "v4.8.0",
-        "asset_name": "OpenAgentd_4.8.0_x64_en-US.msi"
-      },
-      "size_bytes": 41369600,
-      "sha256": "e4a33d560546573d1073bc8e36cd8ae6113f88de2ae4a1e3145ef16ecfd9f63d",
-      "notes": "Официальный GitHub Release lthoangg/OpenAgentd (v4.8.0), файл OpenAgentd_4.8.0_x64_en-US.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "taurus-ai-shell-win-x64-0-4-1",
-      "app_id": "taurus-ai-shell",
-      "title": "Taurus AI Shell 0.4.1 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "0.4.1",
-      "source": {
-        "type": "github_release",
-        "repo": "Lukeus/taurus",
-        "tag": "v0.4.1",
-        "asset_name": "Taurus_0.4.1_x64_en-US.msi"
-      },
-      "size_bytes": 60096512,
-      "sha256": "55e59fe702ef83d9a44ff4349c6cd39d0e078f3efc6d39ecf35f63da2bd767a3",
-      "notes": "Официальный GitHub Release Lukeus/taurus (v0.4.1), файл Taurus_0.4.1_x64_en-US.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "pengyr-win-x64-1-18-4",
-      "app_id": "pengyr",
-      "title": "PengyR 1.18.4 (Windows x64, MSI-установщик)",
-      "kind": "msi",
-      "architecture": "x64",
-      "version": "1.18.4",
-      "source": {
-        "type": "github_release",
-        "repo": "patw/PengyR",
-        "tag": "v1.18.4",
-        "asset_name": "PengyR-Windows-v1.18.4.msi"
-      },
-      "size_bytes": 33251328,
-      "sha256": "d476539e17add1c5d8ca24f69cc81bb2b4f710d8c2a95a5af836e03bf4f8966b",
-      "notes": "Официальный GitHub Release patw/PengyR (v1.18.4), файл PengyR-Windows-v1.18.4.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
-    },
-    {
-      "id": "pok-agent-win-x64-0-1-23",
-      "app_id": "pok-agent",
-      "title": "POK-Agent 0.1.23 (Windows x64, EXE-установщик)",
-      "kind": "exe",
-      "architecture": "x64",
-      "version": "0.1.23",
-      "source": {
-        "type": "github_release",
-        "repo": "acekorneya/pok-agent",
-        "tag": "v0.1.23",
-        "asset_name": "POK-Agent-windows-x64-setup.exe"
-      },
-      "size_bytes": 20137664,
-      "sha256": "b8840168147364828258713d8f9ef3aed882fd58b6fcef0915d27ec23acf37d5",
-      "notes": "Официальный GitHub Release acekorneya/pok-agent (v0.1.23), файл POK-Agent-windows-x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+      "size_bytes": 632670,
+      "sha256": "3dec51acee1060908e67948838d6bc0a7aacde0774acebfa4afb220dcf0bc078",
+      "executable": "hyperfine-v2.0.0-x86_64-pc-windows-msvc/hyperfine.exe",
+      "notes": "Официальный GitHub Release sharkdp/hyperfine (v2.0.0), файл hyperfine-v2.0.0-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: hyperfine-v2.0.0-x86_64-pc-windows-msvc/hyperfine.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
     },
     {
       "id": "jan-win-x64-0-8-8",
@@ -878,21 +726,145 @@
       "notes": "Официальный GitHub Release janhq/jan (v0.8.8), файл Jan_0.8.8_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
     },
     {
-      "id": "monolith-win-x64-0-1-0",
-      "app_id": "monolith",
-      "title": "Monolith 0.1.0 (Windows x64, EXE-установщик)",
-      "kind": "exe",
+      "id": "jujutsu-win-x64-0-48-0",
+      "app_id": "jujutsu",
+      "title": "Jujutsu 0.48.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
       "architecture": "x64",
-      "version": "0.1.0",
+      "version": "0.48.0",
       "source": {
         "type": "github_release",
-        "repo": "amine123max/Monolith",
-        "tag": "v0.1.0",
-        "asset_name": "Monolith_0.1.0_x64-setup.exe"
+        "repo": "jj-vcs/jj",
+        "tag": "v0.48.0",
+        "asset_name": "jj-v0.48.0-x86_64-pc-windows-msvc.zip"
       },
-      "size_bytes": 230456367,
-      "sha256": "b6bfeb02aa60408dc866e2fcd1608e6e7d7eedfdb459c4176c5c19287dd63c4c",
-      "notes": "Официальный GitHub Release amine123max/Monolith (v0.1.0), файл Monolith_0.1.0_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+      "size_bytes": 11395756,
+      "sha256": "aa752a2ec0f9c71495b7f8a2aaf26c0f5569597a2dcd42b9172089e2da4ca6c5",
+      "executable": "jj.exe",
+      "notes": "Официальный GitHub Release jj-vcs/jj (v0.48.0), файл jj-v0.48.0-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: jj.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "just-win-x64-1-60-0",
+      "app_id": "just",
+      "title": "just 1.60.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "1.60.0",
+      "source": {
+        "type": "github_release",
+        "repo": "casey/just",
+        "tag": "1.60.0",
+        "asset_name": "just-1.60.0-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 2520936,
+      "sha256": "a23fd42ff359286f4e5144c95d577c5dcda5f8ad4087c0c57ed03178c71adec0",
+      "executable": "just.exe",
+      "notes": "Официальный GitHub Release casey/just (1.60.0), файл just-1.60.0-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: just.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "kalker-win-x64-2-2-3",
+      "app_id": "kalker",
+      "title": "kalker 2.2.3 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "2.2.3",
+      "source": {
+        "type": "github_release",
+        "repo": "PaddiM8/kalker",
+        "tag": "v2.2.3",
+        "asset_name": "kalker-windows.msi"
+      },
+      "size_bytes": 2355200,
+      "sha256": "f7575c69a08a4bf41ebca66a568d82702e64856d2f11601659bd84cf7a7aded3",
+      "notes": "Официальный GitHub Release PaddiM8/kalker (v2.2.3), файл kalker-windows.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "kanata-win-x64-1-13-0",
+      "app_id": "kanata",
+      "title": "kanata 1.13.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "1.13.0",
+      "source": {
+        "type": "github_release",
+        "repo": "jtroo/kanata",
+        "tag": "v1.13.0",
+        "asset_name": "windows-binaries-x64.zip"
+      },
+      "size_bytes": 9530368,
+      "sha256": "d8f5515ee71254592710a85959cfc872d16498cb764d4ec3b534588ea9c85afb",
+      "executable": "kanata_windows_gui_winIOv2_x64.exe",
+      "notes": "Официальный GitHub Release jtroo/kanata (v1.13.0), файл windows-binaries-x64.zip. Файл запуска внутри архива: kanata_windows_gui_winIOv2_x64.exe. В архиве 8 вариантов сборок (tty/gui, winIOv2/wintercept, cmd_allowed); выбран GUI-вариант winIOv2 без cmd_allowed. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "lan-mouse-win-x64-0-12-0",
+      "app_id": "lan-mouse",
+      "title": "Lan Mouse 0.12.0 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "0.12.0",
+      "source": {
+        "type": "github_release",
+        "repo": "feschber/lan-mouse",
+        "tag": "v0.12.0",
+        "asset_name": "lan-mouse-setup-x86_64.exe"
+      },
+      "size_bytes": 26398867,
+      "sha256": "b6fedb18741a0b795fa5d085b93c2676b0581417873321b776ea9048b4b71df6",
+      "notes": "Официальный GitHub Release feschber/lan-mouse (v0.12.0), файл lan-mouse-setup-x86_64.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "lapce-win-x64-0-4-6",
+      "app_id": "lapce",
+      "title": "Lapce 0.4.6 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "0.4.6",
+      "source": {
+        "type": "github_release",
+        "repo": "lapce/lapce",
+        "tag": "v0.4.6",
+        "asset_name": "Lapce-windows.msi"
+      },
+      "size_bytes": 20393984,
+      "sha256": "1c80a3fbeaafa6577d01b9072ea043c3e1d98d2e7bad774d399fa711de8b736b",
+      "notes": "Официальный GitHub Release lapce/lapce (v0.4.6), файл Lapce-windows.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "llmfit-win-x64-1-1-27",
+      "app_id": "llmfit",
+      "title": "llmfit 1.1.27 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "1.1.27",
+      "source": {
+        "type": "github_release",
+        "repo": "AlexsJones/llmfit",
+        "tag": "v1.1.27",
+        "asset_name": "llmfit-v1.1.27-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 8140574,
+      "sha256": "019204e80bf3e2da16208833bd0b93445ed3e83dd33113b65a53d88e9030a118",
+      "executable": "llmfit-v1.1.27-x86_64-pc-windows-msvc/llmfit.exe",
+      "notes": "Официальный GitHub Release AlexsJones/llmfit (v1.1.27), файл llmfit-v1.1.27-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: llmfit-v1.1.27-x86_64-pc-windows-msvc/llmfit.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "llmserve-win-x64-0-0-11",
+      "app_id": "llmserve",
+      "title": "llmserve 0.0.11 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.0.11",
+      "source": {
+        "type": "github_release",
+        "repo": "AlexsJones/llmserve",
+        "tag": "v0.0.11",
+        "asset_name": "llmserve-v0.0.11-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 1554854,
+      "sha256": "d8c0cac60b7bada61b4d9f9d8792272f3b12f17a6da46cf1b994e43f596a80b4",
+      "executable": "llmserve-v0.0.11-x86_64-pc-windows-msvc/llmserve.exe",
+      "notes": "Официальный GitHub Release AlexsJones/llmserve (v0.0.11), файл llmserve-v0.0.11-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: llmserve-v0.0.11-x86_64-pc-windows-msvc/llmserve.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
     },
     {
       "id": "localmod-win-x64-0-1-0",
@@ -912,6 +884,197 @@
       "notes": "Официальный GitHub Release softodesign/localmod (v0.1.0), файл LocalModFiles_0.1.0_x64_en-US.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
     },
     {
+      "id": "lockbook-win-x64-26-12-19",
+      "app_id": "lockbook",
+      "title": "Lockbook 26.12.19 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "26.12.19",
+      "source": {
+        "type": "github_release",
+        "repo": "lockbook/lockbook",
+        "tag": "26.12.19",
+        "asset_name": "lockbook-windows-setup-x86_64.exe"
+      },
+      "size_bytes": 189347840,
+      "sha256": "cdd305ec43ea03b6ba82d542cd7d2d47b4d94c19c37df64335925ab4b5ed603a",
+      "notes": "Официальный GitHub Release lockbook/lockbook (26.12.19), файл lockbook-windows-setup-x86_64.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "ludusavi-win-x64-0-32-1",
+      "app_id": "ludusavi",
+      "title": "Ludusavi 0.32.1 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.32.1",
+      "source": {
+        "type": "github_release",
+        "repo": "mtkennerly/ludusavi",
+        "tag": "v0.32.1",
+        "asset_name": "ludusavi-v0.32.1-win64.zip"
+      },
+      "size_bytes": 16938432,
+      "sha256": "54d7f2d086f42cb6713d5910f7596e57c26f7276d74efe5580fc1445f9c7998c",
+      "executable": "ludusavi.exe",
+      "notes": "Официальный GitHub Release mtkennerly/ludusavi (v0.32.1), файл ludusavi-v0.32.1-win64.zip. Файл запуска внутри архива: ludusavi.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "magpie-win-x64-0-13-1",
+      "app_id": "magpie",
+      "title": "Magpie 0.13.1 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.13.1",
+      "source": {
+        "type": "github_release",
+        "repo": "Blinue/Magpie",
+        "tag": "v0.13.1",
+        "asset_name": "Magpie-v0.13.1-x64.zip"
+      },
+      "size_bytes": 10091828,
+      "sha256": "8a23bbaff3283e18624f946dd1c6b408cef69f0ab4a42efaf215d816eb89f838",
+      "executable": "Magpie.exe",
+      "notes": "Официальный GitHub Release Blinue/Magpie (v0.13.1), файл Magpie-v0.13.1-x64.zip. Файл запуска внутри архива: Magpie.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "miniserve-win-x64-0-35-0",
+      "app_id": "miniserve",
+      "title": "miniserve 0.35.0 (Windows x64, Portable EXE)",
+      "kind": "portable_exe",
+      "architecture": "x64",
+      "version": "0.35.0",
+      "source": {
+        "type": "github_release",
+        "repo": "svenstaro/miniserve",
+        "tag": "v0.35.0",
+        "asset_name": "miniserve-0.35.0-x86_64-pc-windows-msvc.exe"
+      },
+      "size_bytes": 2191360,
+      "sha256": "3229e75b40b3870382d23c9a0ecec880b9bd5f6e49160ce602bb15d00f275b6a",
+      "notes": "Официальный GitHub Release svenstaro/miniserve (v0.35.0), файл miniserve-0.35.0-x86_64-pc-windows-msvc.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "mise-win-x64-2026-12-20",
+      "app_id": "mise",
+      "title": "mise 2026.12.20 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "2026.12.20",
+      "source": {
+        "type": "github_release",
+        "repo": "jdx/mise",
+        "tag": "v2026.12.20",
+        "asset_name": "mise-v2026.12.20-windows-x64.zip"
+      },
+      "size_bytes": 103376998,
+      "sha256": "2c437eb62c66ad244565dd5b18389ce8eda476caf8bd1f4468b156c6cbf5fa44",
+      "executable": "mise/bin/mise.exe",
+      "notes": "Официальный GitHub Release jdx/mise (v2026.12.20), файл mise-v2026.12.20-windows-x64.zip. Файл запуска внутри архива: mise/bin/mise.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "moly-win-x64-0-2-4",
+      "app_id": "moly",
+      "title": "Moly 0.2.4 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "0.2.4",
+      "source": {
+        "type": "github_release",
+        "repo": "moly-ai/moly-ai",
+        "tag": "v0.2.4",
+        "asset_name": "moly_0.2.4_x64-setup.exe"
+      },
+      "size_bytes": 45237677,
+      "sha256": "e886efb24bcffa179d9f350d64fe8476eae247a52aa741752a16699e50e44492",
+      "notes": "Официальный GitHub Release moly-ai/moly-ai (v0.2.4), файл moly_0.2.4_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "monolith-win-x64-0-1-0",
+      "app_id": "monolith",
+      "title": "Monolith 0.1.0 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "0.1.0",
+      "source": {
+        "type": "github_release",
+        "repo": "amine123max/Monolith",
+        "tag": "v0.1.0",
+        "asset_name": "Monolith_0.1.0_x64-setup.exe"
+      },
+      "size_bytes": 230456367,
+      "sha256": "b6bfeb02aa60408dc866e2fcd1608e6e7d7eedfdb459c4176c5c19287dd63c4c",
+      "notes": "Официальный GitHub Release amine123max/Monolith (v0.1.0), файл Monolith_0.1.0_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "mprocs-win-x64-0-12-1",
+      "app_id": "mprocs",
+      "title": "mprocs 0.12.1 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.12.1",
+      "source": {
+        "type": "github_release",
+        "repo": "pvolok/mprocs",
+        "tag": "v0.12.1",
+        "asset_name": "dekit-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 3224422,
+      "sha256": "a124d1bd2572264875313a90fa5fb9801f14e88fb64e6119875ceda74800a32d",
+      "executable": "dekit.exe",
+      "notes": "Официальный GitHub Release pvolok/mprocs (v0.12.1), файл dekit-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: dekit.exe. В релизе pvolok/mprocs v0.12.1 проект переименован в dekit; исполняемый файл — dekit.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "neovide-win-x64-0-17-7",
+      "app_id": "neovide",
+      "title": "Neovide 0.17.7 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "0.17.7",
+      "source": {
+        "type": "github_release",
+        "repo": "neovide/neovide",
+        "tag": "0.17.7",
+        "asset_name": "neovide.msi"
+      },
+      "size_bytes": 10567680,
+      "sha256": "4fe77fd838bc7870e7e2eaa0a970b02863414a79cca3ba3c118c66c8ef7338f0",
+      "notes": "Официальный GitHub Release neovide/neovide (0.17.7), файл neovide.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "nomino-win-x64-1-6-4",
+      "app_id": "nomino",
+      "title": "nomino 1.6.4 (Windows x64, Portable EXE)",
+      "kind": "portable_exe",
+      "architecture": "x64",
+      "version": "1.6.4",
+      "source": {
+        "type": "github_release",
+        "repo": "yaa110/nomino",
+        "tag": "v1.6.4",
+        "asset_name": "nomino-windows-64bit.exe"
+      },
+      "size_bytes": 2079232,
+      "sha256": "ea77b987adb4d802983ed73ada32e026cf92f8dfde23a35e2cc547e622b283b8",
+      "notes": "Официальный GitHub Release yaa110/nomino (v1.6.4), файл nomino-windows-64bit.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "nushell-win-x64-0-118-0",
+      "app_id": "nushell",
+      "title": "Nushell 0.118.0 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "0.118.0",
+      "source": {
+        "type": "github_release",
+        "repo": "nushell/nushell",
+        "tag": "0.118.0",
+        "asset_name": "nu-0.118.0-x86_64-pc-windows-msvc.msi"
+      },
+      "size_bytes": 69038080,
+      "sha256": "418f6cb7efd9ec3cc2b5801171f851739275636377a58a555094b2e9848ca698",
+      "notes": "Официальный GitHub Release nushell/nushell (0.118.0), файл nu-0.118.0-x86_64-pc-windows-msvc.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
       "id": "ollama-win-x64-0-40-26",
       "app_id": "ollama",
       "title": "Ollama 0.40.26 (Windows x64, EXE-установщик)",
@@ -927,6 +1090,770 @@
       "size_bytes": 2109369192,
       "sha256": "c9863bd8abebee1edc956b10513ee80e553e8a9e23c23b3b2ba342e9d4ffcd66",
       "notes": "Официальный GitHub Release ollama/ollama (v0.40.26), файл OllamaSetup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "openagentd-win-x64-4-8-0",
+      "app_id": "openagentd",
+      "title": "OpenAgentd 4.8.0 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "4.8.0",
+      "source": {
+        "type": "github_release",
+        "repo": "lthoangg/OpenAgentd",
+        "tag": "v4.8.0",
+        "asset_name": "OpenAgentd_4.8.0_x64_en-US.msi"
+      },
+      "size_bytes": 41369600,
+      "sha256": "e4a33d560546573d1073bc8e36cd8ae6113f88de2ae4a1e3145ef16ecfd9f63d",
+      "notes": "Официальный GitHub Release lthoangg/OpenAgentd (v4.8.0), файл OpenAgentd_4.8.0_x64_en-US.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "opencode-win-x64-2-6-7",
+      "app_id": "opencode",
+      "title": "OpenCode 2.6.7 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "2.6.7",
+      "source": {
+        "type": "github_release",
+        "repo": "anomalyco/opencode",
+        "tag": "v2.6.7",
+        "asset_name": "opencode-windows-x64.zip"
+      },
+      "size_bytes": 131273528,
+      "sha256": "f0714eb89b2dc8390b75f1a739f7ac6bd1a873b046db6673672dd9d8d939f1c2",
+      "executable": "opencode.exe",
+      "notes": "Официальный GitHub Release anomalyco/opencode (v2.6.7), файл opencode-windows-x64.zip. Файл запуска внутри архива: opencode.exe. CLI-сборка coding agent; отдельный desktop-EXE в пакет не включён. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "ouch-win-x64-0-8-3",
+      "app_id": "ouch",
+      "title": "ouch 0.8.3 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.8.3",
+      "source": {
+        "type": "github_release",
+        "repo": "ouch-org/ouch",
+        "tag": "0.8.3",
+        "asset_name": "ouch-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 2684389,
+      "sha256": "6383a95987894412d5c9c4172e3d1d87c86aa322acb2b7ffcad42f492abc5dfe",
+      "executable": "ouch-x86_64-pc-windows-msvc/ouch.exe",
+      "notes": "Официальный GitHub Release ouch-org/ouch (0.8.3), файл ouch-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: ouch-x86_64-pc-windows-msvc/ouch.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "ox-win-x64-0-8-0",
+      "app_id": "ox",
+      "title": "Ox 0.8.0 (Windows x64, Portable EXE)",
+      "kind": "portable_exe",
+      "architecture": "x64",
+      "version": "0.8.0",
+      "source": {
+        "type": "github_release",
+        "repo": "curlpipe/ox",
+        "tag": "0.8.0",
+        "asset_name": "ox.exe"
+      },
+      "size_bytes": 6316032,
+      "sha256": "4f21cccf7272ee0e092a28a57ec1cd8a6535ceabb33017204c32f45744c2cd7e",
+      "notes": "Официальный GitHub Release curlpipe/ox (0.8.0), файл ox.exe. В имени файла нет архитектуры; PE-заголовок официального ox.exe — x86_64. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "oxipng-win-x64-10-2-1",
+      "app_id": "oxipng",
+      "title": "oxipng 10.2.1 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "10.2.1",
+      "source": {
+        "type": "github_release",
+        "repo": "oxipng/oxipng",
+        "tag": "v10.2.1",
+        "asset_name": "oxipng-10.2.1-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 497302,
+      "sha256": "7e940f83ee46874b73f53031f96a15834cb70b220af27391fb06fe7b4dd798e1",
+      "executable": "oxipng-10.2.1-x86_64-pc-windows-msvc/oxipng.exe",
+      "notes": "Официальный GitHub Release oxipng/oxipng (v10.2.1), файл oxipng-10.2.1-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: oxipng-10.2.1-x86_64-pc-windows-msvc/oxipng.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "pengyr-win-x64-1-18-4",
+      "app_id": "pengyr",
+      "title": "PengyR 1.18.4 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "1.18.4",
+      "source": {
+        "type": "github_release",
+        "repo": "patw/PengyR",
+        "tag": "v1.18.4",
+        "asset_name": "PengyR-Windows-v1.18.4.msi"
+      },
+      "size_bytes": 33251328,
+      "sha256": "d476539e17add1c5d8ca24f69cc81bb2b4f710d8c2a95a5af836e03bf4f8966b",
+      "notes": "Официальный GitHub Release patw/PengyR (v1.18.4), файл PengyR-Windows-v1.18.4.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "pixelperch-win-x64-1-4-1",
+      "app_id": "pixelperch",
+      "title": "PixelPerch 1.4.1 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "1.4.1",
+      "source": {
+        "type": "github_release",
+        "repo": "Rover1218/PixelPerch",
+        "tag": "v1.4.1",
+        "asset_name": "PixelPerch-Setup.exe"
+      },
+      "size_bytes": 3059200,
+      "sha256": "450f9f9f3d4455d151da8942b914c7d2d48e7bcc1c3db5d414f025cd0caf378f",
+      "notes": "Официальный GitHub Release Rover1218/PixelPerch (v1.4.1), файл PixelPerch-Setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "pok-agent-win-x64-0-1-23",
+      "app_id": "pok-agent",
+      "title": "POK-Agent 0.1.23 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "0.1.23",
+      "source": {
+        "type": "github_release",
+        "repo": "acekorneya/pok-agent",
+        "tag": "v0.1.23",
+        "asset_name": "POK-Agent-windows-x64-setup.exe"
+      },
+      "size_bytes": 20137664,
+      "sha256": "b8840168147364828258713d8f9ef3aed882fd58b6fcef0915d27ec23acf37d5",
+      "notes": "Официальный GitHub Release acekorneya/pok-agent (v0.1.23), файл POK-Agent-windows-x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "pomotroid-win-x64-1-7-1",
+      "app_id": "pomotroid",
+      "title": "Pomotroid 1.7.1 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "1.7.1",
+      "source": {
+        "type": "github_release",
+        "repo": "Splode/pomotroid",
+        "tag": "v1.7.1",
+        "asset_name": "Pomotroid_1.7.1_x64-setup.exe"
+      },
+      "size_bytes": 5770979,
+      "sha256": "a64e2a8c5d292720355033e26525fa751f226a1c5660b946857fbf114ef25fa1",
+      "notes": "Официальный GitHub Release Splode/pomotroid (v1.7.1), файл Pomotroid_1.7.1_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "procs-win-x64-0-14-12",
+      "app_id": "procs",
+      "title": "procs 0.14.12 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.14.12",
+      "source": {
+        "type": "github_release",
+        "repo": "dalance/procs",
+        "tag": "v0.14.12",
+        "asset_name": "procs-v0.14.12-x86_64-windows.zip"
+      },
+      "size_bytes": 1571894,
+      "sha256": "4928c399ae78ee82f99139a5629077b8d90a58599d834584dd4e613cb60c83d0",
+      "executable": "procs.exe",
+      "notes": "Официальный GitHub Release dalance/procs (v0.14.12), файл procs-v0.14.12-x86_64-windows.zip. Файл запуска внутри архива: procs.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "pueue-win-x64-4-0-5-pueue",
+      "app_id": "pueue",
+      "title": "Pueue 4.0.5 (Windows x64, Portable EXE, клиент pueue)",
+      "kind": "portable_exe",
+      "architecture": "x64",
+      "version": "4.0.5",
+      "source": {
+        "type": "github_release",
+        "repo": "Nukesor/pueue",
+        "tag": "v4.0.5",
+        "asset_name": "pueue-x86_64-pc-windows-msvc.exe"
+      },
+      "size_bytes": 8215040,
+      "sha256": "398cc179b732724bb901791b6ecc2938ac36be8fd408291299e832b7d43c80ee",
+      "notes": "Официальный GitHub Release Nukesor/pueue (v4.0.5), файл pueue-x86_64-pc-windows-msvc.exe. Официальный релиз поставляет клиент pueue.exe и демон pueued.exe отдельными файлами; здесь клиент. Для работы установите также пакет демона pueued. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "pueue-win-x64-4-0-5-pueued",
+      "app_id": "pueue",
+      "title": "Pueue 4.0.5 (Windows x64, Portable EXE, демон pueued)",
+      "kind": "portable_exe",
+      "architecture": "x64",
+      "version": "4.0.5",
+      "source": {
+        "type": "github_release",
+        "repo": "Nukesor/pueue",
+        "tag": "v4.0.5",
+        "asset_name": "pueued-x86_64-pc-windows-msvc.exe"
+      },
+      "size_bytes": 7336960,
+      "sha256": "047a0dbe0148de8fcb6ec18c503a3709b466e80ac8449f14955290f5e8196937",
+      "notes": "Официальный GitHub Release Nukesor/pueue (v4.0.5), файл pueued-x86_64-pc-windows-msvc.exe. Официальный релиз поставляет демон pueued.exe отдельно от клиента pueue.exe; здесь демон. Для работы установите также пакет клиента pueue. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "qsv-win-x64-30-0-0",
+      "app_id": "qsv",
+      "title": "qsv 30.0.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "30.0.0",
+      "source": {
+        "type": "github_release",
+        "repo": "dathere/qsv",
+        "tag": "30.0.0",
+        "asset_name": "qsv-30.0.0-x86_64-pc-windows-gnu.zip"
+      },
+      "size_bytes": 140125567,
+      "sha256": "461b93467c8f60407a3714e754f319c6a179a226734fe6a38be0b529930fdd27",
+      "executable": "qsv.exe",
+      "notes": "Официальный GitHub Release dathere/qsv (30.0.0), файл qsv-30.0.0-x86_64-pc-windows-gnu.zip. Файл запуска внутри архива: qsv.exe. Выбрана GNU-сборка (133,6 МБ вместо 408,4 МБ MSVC); в архиве также qsvlite.exe и qsvmcp.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "rage-win-x64-0-13-0",
+      "app_id": "rage",
+      "title": "rage 0.13.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.13.0",
+      "source": {
+        "type": "github_release",
+        "repo": "str4d/rage",
+        "tag": "v0.13.0",
+        "asset_name": "rage-v0.13.0-x86_64-windows.zip"
+      },
+      "size_bytes": 2675572,
+      "sha256": "61db312eafa0f8a3e15a027fb99016060da6587105c2cef8752f53979d4de42d",
+      "executable": "rage/rage.exe",
+      "notes": "Официальный GitHub Release str4d/rage (v0.13.0), файл rage-v0.13.0-x86_64-windows.zip. Файл запуска внутри архива: rage/rage.exe. В архиве также rage-keygen.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "rapidraw-win-x64-1-7-5",
+      "app_id": "rapidraw",
+      "title": "RapidRAW 1.7.5 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "1.7.5",
+      "source": {
+        "type": "github_release",
+        "repo": "CyberTimon/RapidRAW",
+        "tag": "v1.7.5",
+        "asset_name": "01_RapidRAW_v1.7.5_windows_x64.exe"
+      },
+      "size_bytes": 58548749,
+      "sha256": "72b605a417ce9351c5f2cf7518983e5967c86426940763285ff10525c4b5c49d",
+      "notes": "Официальный GitHub Release CyberTimon/RapidRAW (v1.7.5), файл 01_RapidRAW_v1.7.5_windows_x64.exe. Официальный EXE-установщик (NSIS). SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "rexplorer-win-x64-1-5-0",
+      "app_id": "rexplorer",
+      "title": "Rexplorer 1.5.0 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "1.5.0",
+      "source": {
+        "type": "github_release",
+        "repo": "CodingDiego/rexplorer",
+        "tag": "v1.5.0",
+        "asset_name": "rexplorer-setup-1.5.0-x64.exe"
+      },
+      "size_bytes": 5831680,
+      "sha256": "c698572b431597b714b4399b52e9f9715dd260594284b65f4246fc4ecac6c954",
+      "notes": "Официальный GitHub Release CodingDiego/rexplorer (v1.5.0), файл rexplorer-setup-1.5.0-x64.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "rio-win-x64-0-6-0",
+      "app_id": "rio",
+      "title": "Rio 0.6.0 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "0.6.0",
+      "source": {
+        "type": "github_release",
+        "repo": "raphamorim/rio",
+        "tag": "v0.6.0",
+        "asset_name": "rio-installer-x86_64.msi"
+      },
+      "size_bytes": 10928128,
+      "sha256": "d51ccae025b69d5a68db359a9ce4b7ef96b2f7f1ac92e34c2b577fd0538049ab",
+      "notes": "Официальный GitHub Release raphamorim/rio (v0.6.0), файл rio-installer-x86_64.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "ripgrep-win-x64-16-0-0",
+      "app_id": "ripgrep",
+      "title": "ripgrep 16.0.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "16.0.0",
+      "source": {
+        "type": "github_release",
+        "repo": "BurntSushi/ripgrep",
+        "tag": "16.0.0",
+        "asset_name": "ripgrep-16.0.0-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 1782487,
+      "sha256": "f418ae83e63046a94a7b5f3a44bf3a169f66e689164856ecee02547131c73931",
+      "executable": "ripgrep-16.0.0-x86_64-pc-windows-msvc/rg.exe",
+      "notes": "Официальный GitHub Release BurntSushi/ripgrep (16.0.0), файл ripgrep-16.0.0-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: ripgrep-16.0.0-x86_64-pc-windows-msvc/rg.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "rnote-win-x64-0-14-2",
+      "app_id": "rnote",
+      "title": "Rnote 0.14.2 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "0.14.2",
+      "source": {
+        "type": "github_release",
+        "repo": "flxzt/rnote",
+        "tag": "v0.14.2",
+        "asset_name": "rnote-win-installer-0.14.2-x86_64.exe"
+      },
+      "size_bytes": 75917508,
+      "sha256": "fc91a686a7cd1f85040b0d7b06343386bbda0101bcf6bec15a22bc8c31fd26cd",
+      "notes": "Официальный GitHub Release flxzt/rnote (v0.14.2), файл rnote-win-installer-0.14.2-x86_64.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "rscoop-win-x64-1-12-0",
+      "app_id": "rscoop",
+      "title": "Rscoop 1.12.0 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "1.12.0",
+      "source": {
+        "type": "github_release",
+        "repo": "AmarBego/Rscoop",
+        "tag": "v1.12.0",
+        "asset_name": "rscoop_1.12.0_x64_en-US.msi"
+      },
+      "size_bytes": 9834496,
+      "sha256": "0a46af941c251ddf63dedc0e7ff345e38f359f2f76f48c26f51c50e2c7e8c8d5",
+      "notes": "Официальный GitHub Release AmarBego/Rscoop (v1.12.0), файл rscoop_1.12.0_x64_en-US.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "ruff-win-x64-0-17-8",
+      "app_id": "ruff",
+      "title": "Ruff 0.17.8 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.17.8",
+      "source": {
+        "type": "github_release",
+        "repo": "astral-sh/ruff",
+        "tag": "0.17.8",
+        "asset_name": "ruff-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 10436119,
+      "sha256": "ed862f3aa59beac013c20006dc283b2b8db9ffe2eae04d2fbe36e2ada9c2bed0",
+      "executable": "ruff.exe",
+      "notes": "Официальный GitHub Release astral-sh/ruff (0.17.8), файл ruff-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: ruff.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "ruffle-win-x64-0-8-0",
+      "app_id": "ruffle",
+      "title": "Ruffle 0.8.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.8.0",
+      "source": {
+        "type": "github_release",
+        "repo": "ruffle-rs/ruffle",
+        "tag": "v0.8.0",
+        "asset_name": "ruffle-0.8.0-windows-x86_64.zip"
+      },
+      "size_bytes": 21818922,
+      "sha256": "7833834077b76700dd69e01c0dbd8e7fce735235da555a59f9e83f27793bcf82",
+      "executable": "ruffle.exe",
+      "notes": "Официальный GitHub Release ruffle-rs/ruffle (v0.8.0), файл ruffle-0.8.0-windows-x86_64.zip. Файл запуска внутри архива: ruffle.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "rustdesk-win-x64-1-5-5",
+      "app_id": "rustdesk",
+      "title": "RustDesk 1.5.5 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "1.5.5",
+      "source": {
+        "type": "github_release",
+        "repo": "rustdesk/rustdesk",
+        "tag": "1.5.5",
+        "asset_name": "rustdesk-1.5.5-x86_64.msi"
+      },
+      "size_bytes": 26865664,
+      "sha256": "ce62a2b8a9071c295eb7a8661854005caeca502a27d99fee377ebc5e775efa8b",
+      "notes": "Официальный GitHub Release rustdesk/rustdesk (1.5.5), файл rustdesk-1.5.5-x86_64.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "rustpaper-win-x64-0-15-1",
+      "app_id": "rustpaper",
+      "title": "RustPaper 0.15.1 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.15.1",
+      "source": {
+        "type": "github_release",
+        "repo": "kagian2/rustpaper",
+        "tag": "v0.15.1",
+        "asset_name": "RustPaper-0.15.1-windows-x64.zip"
+      },
+      "size_bytes": 3107230,
+      "sha256": "25dbbc8d62208b98ffc9a820b86e906ed9e801b79393fef2ef60e569a8d484a6",
+      "executable": "RustPaper/rustpaper.exe",
+      "notes": "Официальный GitHub Release kagian2/rustpaper (v0.15.1), файл RustPaper-0.15.1-windows-x64.zip. Файл запуска внутри архива: RustPaper/rustpaper.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "rustscan-win-x64-4-0-1",
+      "app_id": "rustscan",
+      "title": "RustScan 4.0.1 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "4.0.1",
+      "source": {
+        "type": "github_release",
+        "repo": "RustScan/RustScan",
+        "tag": "4.0.1",
+        "asset_name": "x86_64-windows-rustscan.zip"
+      },
+      "size_bytes": 2675974,
+      "sha256": "1ed964316435aeb04b2ff18f29bacc819762103ee2b2e88ded048cbc103201af",
+      "executable": "rustscan.exe",
+      "notes": "Официальный GitHub Release RustScan/RustScan (4.0.1), файл x86_64-windows-rustscan.zip. Файл запуска внутри архива: rustscan.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "rustwtm-win-x64-0-46-7",
+      "app_id": "rustwtm",
+      "title": "RustWTM 0.46.7 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "0.46.7",
+      "source": {
+        "type": "github_release",
+        "repo": "RustWTM/RustWTM",
+        "tag": "v0.46.7",
+        "asset_name": "RustWTM-0.46.7-x64.msi"
+      },
+      "size_bytes": 42340352,
+      "sha256": "b4e68dfc4fa4eb211dc1f13b04d89c5f5ea2e2119a6a542201a0db783fde1b4e",
+      "notes": "Официальный GitHub Release RustWTM/RustWTM (v0.46.7), файл RustWTM-0.46.7-x64.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "rustyfiles-win-x64-1-3-4",
+      "app_id": "rustyfiles",
+      "title": "RustyFiles 1.3.4 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "1.3.4",
+      "source": {
+        "type": "github_release",
+        "repo": "gelenmedya/rustyfiles",
+        "tag": "v1.3.4",
+        "asset_name": "rustyfiles-win-Setup.exe"
+      },
+      "size_bytes": 55019417,
+      "sha256": "7b60e9d93cbb65c26e411093ea98f3334214f4dd8e1dba09cc8efd677b7600e9",
+      "notes": "Официальный GitHub Release gelenmedya/rustyfiles (v1.3.4), файл rustyfiles-win-Setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "seelen-ui-win-x64-2-9-0",
+      "app_id": "seelen-ui",
+      "title": "Seelen UI 2.9.0 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "2.9.0",
+      "source": {
+        "type": "github_release",
+        "repo": "eythaann/Seelen-UI",
+        "tag": "v2.9.0",
+        "asset_name": "Seelen.UI_2.9.0_x64-setup.exe"
+      },
+      "size_bytes": 47607056,
+      "sha256": "64a190d7be44426a95b900c524a15d71044957160a245300c9ee98e2ad2be906",
+      "notes": "Официальный GitHub Release eythaann/Seelen-UI (v2.9.0), файл Seelen.UI_2.9.0_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "sfsu-win-x64-1-18-3",
+      "app_id": "sfsu",
+      "title": "sfsu 1.18.3 (Windows x64, Portable EXE)",
+      "kind": "portable_exe",
+      "architecture": "x64",
+      "version": "1.18.3",
+      "source": {
+        "type": "github_release",
+        "repo": "winpax/sfsu",
+        "tag": "v1.18.3",
+        "asset_name": "sfsu-x86_64.exe"
+      },
+      "size_bytes": 19996672,
+      "sha256": "e6b7ca755a11c4bd36e3a7e77cc0c4c9e7aff1cca21262b56213f3e28c20174a",
+      "notes": "Официальный GitHub Release winpax/sfsu (v1.18.3), файл sfsu-x86_64.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "skills-manager-win-x64-1-51-0",
+      "app_id": "skills-manager",
+      "title": "Skills Manager 1.51.0 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "1.51.0",
+      "source": {
+        "type": "github_release",
+        "repo": "xingkongliang/skills-manager",
+        "tag": "v1.51.0",
+        "asset_name": "skills-manager_1.51.0_x64_en-US.msi"
+      },
+      "size_bytes": 16973824,
+      "sha256": "284f6080dcf355fe2c0a8103ffd523d8a09ae47abc07dbb7e39796b1e93f38e4",
+      "notes": "Официальный GitHub Release xingkongliang/skills-manager (v1.51.0), файл skills-manager_1.51.0_x64_en-US.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "sniffnet-win-x64-1-6-0",
+      "app_id": "sniffnet",
+      "title": "Sniffnet 1.6.0 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "1.6.0",
+      "source": {
+        "type": "github_release",
+        "repo": "GyulyVGC/sniffnet",
+        "tag": "v1.6.0",
+        "asset_name": "Sniffnet_Windows_x64.msi"
+      },
+      "size_bytes": 18268160,
+      "sha256": "37da7e813f75a9881a3a7133d60b7e634ac0c97edf7df66e9fc94022ad4f2f00",
+      "notes": "Официальный GitHub Release GyulyVGC/sniffnet (v1.6.0), файл Sniffnet_Windows_x64.msi. Выбран MSI для x64; варианты x86 и arm64 не включены. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "starship-win-x64-1-28-1",
+      "app_id": "starship",
+      "title": "Starship 1.28.1 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "1.28.1",
+      "source": {
+        "type": "github_release",
+        "repo": "starship/starship",
+        "tag": "v1.28.1",
+        "asset_name": "starship-x86_64-pc-windows-msvc.msi"
+      },
+      "size_bytes": 6692864,
+      "sha256": "32ac4690fceee61cb7d8e66232d6f8d8cc11fde13e26443fc291729cff371bc9",
+      "notes": "Официальный GitHub Release starship/starship (v1.28.1), файл starship-x86_64-pc-windows-msvc.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "tabiew-win-x64-0-16-0",
+      "app_id": "tabiew",
+      "title": "Tabiew 0.16.0 (Windows x64, Portable EXE)",
+      "kind": "portable_exe",
+      "architecture": "x64",
+      "version": "0.16.0",
+      "source": {
+        "type": "github_release",
+        "repo": "shshemi/tabiew",
+        "tag": "v0.16.0",
+        "asset_name": "tw-x86_64-pc-windows-msvc.exe"
+      },
+      "size_bytes": 69689856,
+      "sha256": "1b6d6db9f0a6befa3a785fa1d01b44fe00f2c3c15f7eb6c17916ba8721f4f172",
+      "notes": "Официальный GitHub Release shshemi/tabiew (v0.16.0), файл tw-x86_64-pc-windows-msvc.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "taurus-ai-shell-win-x64-0-4-1",
+      "app_id": "taurus-ai-shell",
+      "title": "Taurus AI Shell 0.4.1 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "0.4.1",
+      "source": {
+        "type": "github_release",
+        "repo": "Lukeus/taurus",
+        "tag": "v0.4.1",
+        "asset_name": "Taurus_0.4.1_x64_en-US.msi"
+      },
+      "size_bytes": 60096512,
+      "sha256": "55e59fe702ef83d9a44ff4349c6cd39d0e078f3efc6d39ecf35f63da2bd767a3",
+      "notes": "Официальный GitHub Release Lukeus/taurus (v0.4.1), файл Taurus_0.4.1_x64_en-US.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "teka-win-x64-0-57-1",
+      "app_id": "teka",
+      "title": "Teka 0.57.1 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "0.57.1",
+      "source": {
+        "type": "github_release",
+        "repo": "BaeronGreg/teka",
+        "tag": "v0.57.1",
+        "asset_name": "TekaSetup.exe"
+      },
+      "size_bytes": 31979008,
+      "sha256": "e5819904685a1026633f70017b8c394bed370cc61cb28e952770958df5a3b47b",
+      "notes": "Официальный GitHub Release BaeronGreg/teka (v0.57.1), файл TekaSetup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "termlet-win-x64-0-3-10",
+      "app_id": "termlet",
+      "title": "Termlet 0.3.10 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.3.10",
+      "source": {
+        "type": "github_release",
+        "repo": "termlet/termlet",
+        "tag": "v0.3.10",
+        "asset_name": "termlet-0.3.10-win-x64-portable.zip"
+      },
+      "size_bytes": 34990096,
+      "sha256": "cf07b41fa498d9c0113e22e4db00f5990ae01a9b5ec12555e7f122b998f6105d",
+      "executable": "Termlet/Termlet.exe",
+      "notes": "Официальный GitHub Release termlet/termlet (v0.3.10), файл termlet-0.3.10-win-x64-portable.zip. Файл запуска внутри архива: Termlet/Termlet.exe. В архиве также OpenConsole.exe и bin/termlet.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "trek-win-x64-0-4-83",
+      "app_id": "trek",
+      "title": "Trek 0.4.83 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "0.4.83",
+      "source": {
+        "type": "github_release",
+        "repo": "dokyit/Trek",
+        "tag": "v0.4.83",
+        "asset_name": "Trek-Setup-x86_64.exe"
+      },
+      "size_bytes": 46019886,
+      "sha256": "f42f08dd311916a60b77c0c709ef401c60a498e03d496233acb0bf792df882e2",
+      "notes": "Официальный GitHub Release dokyit/Trek (v0.4.83), файл Trek-Setup-x86_64.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "typos-win-x64-1-53-0",
+      "app_id": "typos",
+      "title": "typos 1.53.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "1.53.0",
+      "source": {
+        "type": "github_release",
+        "repo": "crate-ci/typos",
+        "tag": "v1.53.0",
+        "asset_name": "typos-v1.53.0-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 3277960,
+      "sha256": "275d91f4f695cd26a1f296154e4073ff1efbbe7ebbdd6d041ed5cd5dd96ebf1b",
+      "executable": "typos.exe",
+      "notes": "Официальный GitHub Release crate-ci/typos (v1.53.0), файл typos-v1.53.0-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: typos.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "typst-win-x64-0-15-1",
+      "app_id": "typst",
+      "title": "Typst 0.15.1 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.15.1",
+      "source": {
+        "type": "github_release",
+        "repo": "typst/typst",
+        "tag": "v0.15.1",
+        "asset_name": "typst-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 22463684,
+      "sha256": "19ce3551153c2fe7ee9fa2f95208310c8f4d3209fedb699e0333faf8913f6736",
+      "executable": "typst-x86_64-pc-windows-msvc/typst.exe",
+      "notes": "Официальный GitHub Release typst/typst (v0.15.1), файл typst-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: typst-x86_64-pc-windows-msvc/typst.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "uv-win-x64-0-14-0",
+      "app_id": "uv",
+      "title": "uv 0.14.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.14.0",
+      "source": {
+        "type": "github_release",
+        "repo": "astral-sh/uv",
+        "tag": "0.14.0",
+        "asset_name": "uv-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 15809813,
+      "sha256": "4599e5fcab7f4eb1c1524c2ead0a95f825971b5d32015cdc22477193b4b7e27f",
+      "executable": "uv.exe",
+      "notes": "Официальный GitHub Release astral-sh/uv (0.14.0), файл uv-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: uv.exe. В архиве также uvx.exe и uvw.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "vtracer-win-x64-1-1-0",
+      "app_id": "vtracer",
+      "title": "VTracer 1.1.0 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "1.1.0",
+      "source": {
+        "type": "github_release",
+        "repo": "visioncortex/vtracer",
+        "tag": "1.1.0",
+        "asset_name": "VTracer_1.1.0_x64-setup.exe"
+      },
+      "size_bytes": 22714698,
+      "sha256": "cd639f658c7a8f173299ec4f47bacb2de1c34f2bb8e26bb0a11c5abb0b3a209c",
+      "notes": "Официальный GitHub Release visioncortex/vtracer (1.1.0), файл VTracer_1.1.0_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "waku-win-x64-0-1-20",
+      "app_id": "waku",
+      "title": "Waku 0.1.20 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "0.1.20",
+      "source": {
+        "type": "github_release",
+        "repo": "egoist/waku",
+        "tag": "v0.1.20",
+        "asset_name": "Waku-0.1.20-x86_64-Setup.exe"
+      },
+      "size_bytes": 25255921,
+      "sha256": "71931591c67e56714429e19a38b6c30be2afa76aa38a485add8c75407aeff2b6",
+      "notes": "Официальный GitHub Release egoist/waku (v0.1.20), файл Waku-0.1.20-x86_64-Setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "watchexec-win-x64-2-9-1",
+      "app_id": "watchexec",
+      "title": "watchexec 2.9.1 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "2.9.1",
+      "source": {
+        "type": "github_release",
+        "repo": "watchexec/watchexec",
+        "tag": "v2.9.1",
+        "asset_name": "watchexec-2.9.1-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 4019253,
+      "sha256": "859e5fc095ee7d1aa7d0880576d63d91396b665aac570f1a9658cb401b44eb22",
+      "executable": "watchexec-2.9.1-x86_64-pc-windows-msvc/watchexec.exe",
+      "notes": "Официальный GitHub Release watchexec/watchexec (v2.9.1), файл watchexec-2.9.1-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: watchexec-2.9.1-x86_64-pc-windows-msvc/watchexec.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "wealthfolio-win-x64-3-14-1",
+      "app_id": "wealthfolio",
+      "title": "Wealthfolio 3.14.1 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "3.14.1",
+      "source": {
+        "type": "github_release",
+        "repo": "wealthfolio/wealthfolio",
+        "tag": "v3.14.1",
+        "asset_name": "Wealthfolio_3.14.1_x64_en-US.msi"
+      },
+      "size_bytes": 68718592,
+      "sha256": "a0407c716f29045f765bf62a89cd0b5cd42c8cd8ab1bf8b58ade43dcbcdbeadb",
+      "notes": "Официальный GitHub Release wealthfolio/wealthfolio (v3.14.1), файл Wealthfolio_3.14.1_x64_en-US.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
     },
     {
       "id": "wenlan-win-x64-0-24-5",
@@ -946,6 +1873,111 @@
       "notes": "Официальный GitHub Release wenlan-app/wenlan (v0.24.5), файл Wenlan_0.24.5_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
     },
     {
+      "id": "winproc-tui-win-x64-1-8-0",
+      "app_id": "winproc-tui",
+      "title": "winproc-tui 1.8.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "1.8.0",
+      "source": {
+        "type": "github_release",
+        "repo": "TX230/winproc-tui",
+        "tag": "v1.8.0",
+        "asset_name": "winproc-tui-1.8.0-windows-x64.zip"
+      },
+      "size_bytes": 5802017,
+      "sha256": "ae527bff30013e06f6416939e0419c2d08ecfc35094dfcfd6fa17f6169a08e1f",
+      "executable": "winproc-tui.exe",
+      "notes": "Официальный GitHub Release TX230/winproc-tui (v1.8.0), файл winproc-tui-1.8.0-windows-x64.zip. Файл запуска внутри архива: winproc-tui.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "worktrunk-win-x64-0-85-1",
+      "app_id": "worktrunk",
+      "title": "Worktrunk 0.85.1 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.85.1",
+      "source": {
+        "type": "github_release",
+        "repo": "max-sixty/worktrunk",
+        "tag": "v0.85.1",
+        "asset_name": "worktrunk-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 18384203,
+      "sha256": "eca646c420de77942c64680aeb66a361ef70304530bf853ae573f7ba5a46c893",
+      "executable": "wt.exe",
+      "notes": "Официальный GitHub Release max-sixty/worktrunk (v0.85.1), файл worktrunk-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: wt.exe. В архиве также git-wt.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "yaak-win-x64-2026-9-1",
+      "app_id": "yaak",
+      "title": "Yaak 2026.9.1 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "2026.9.1",
+      "source": {
+        "type": "github_release",
+        "repo": "mountain-loop/yaak",
+        "tag": "v2026.9.1",
+        "asset_name": "Yaak_2026.9.1_x64-setup.exe"
+      },
+      "size_bytes": 46732096,
+      "sha256": "823084c8833add90c5ffd35bf38f49d2b9867f054920b2f22e00662b88a05750",
+      "notes": "Официальный GitHub Release mountain-loop/yaak (v2026.9.1), файл Yaak_2026.9.1_x64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "yazi-win-x64-26-9-1",
+      "app_id": "yazi",
+      "title": "Yazi 26.9.1 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "26.9.1",
+      "source": {
+        "type": "github_release",
+        "repo": "sxyazi/yazi",
+        "tag": "v26.9.1",
+        "asset_name": "yazi-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 17126329,
+      "sha256": "7c033e5f2de6355fd03d865319053fc97db780275974ed17653c057f5d0f8d21",
+      "executable": "yazi-x86_64-pc-windows-msvc/yazi.exe",
+      "notes": "Официальный GitHub Release sxyazi/yazi (v26.9.1), файл yazi-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: yazi-x86_64-pc-windows-msvc/yazi.exe. В архиве также есть ya.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "zed-win-x64-1-33-0",
+      "app_id": "zed",
+      "title": "Zed 1.33.0 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "1.33.0",
+      "source": {
+        "type": "github_release",
+        "repo": "zed-industries/zed",
+        "tag": "v1.33.0",
+        "asset_name": "Zed-x86_64.exe"
+      },
+      "size_bytes": 71222488,
+      "sha256": "24dc5959b4b39de3e547176bd09c0fb8a2705e0cc66625f56eff54d775f395d5",
+      "notes": "Официальный GitHub Release zed-industries/zed (v1.33.0), файл Zed-x86_64.exe. Официальный EXE-установщик (Inno Setup). Архив zed-remote-server-windows-x86_64.zip — сервер удалённой разработки, а не редактор, поэтому не включён. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "zellij-win-x64-0-46-2",
+      "app_id": "zellij",
+      "title": "Zellij 0.46.2 (Windows x64, MSI-установщик)",
+      "kind": "msi",
+      "architecture": "x64",
+      "version": "0.46.2",
+      "source": {
+        "type": "github_release",
+        "repo": "zellij-org/zellij",
+        "tag": "v0.46.2",
+        "asset_name": "zellij-x86_64-pc-windows-msvc-installer.msi"
+      },
+      "size_bytes": 32915456,
+      "sha256": "9d91babb0b14fd7f8038967a70657fa4513250275340a6bf086f6e35215a76f8",
+      "notes": "Официальный GitHub Release zellij-org/zellij (v0.46.2), файл zellij-x86_64-pc-windows-msvc-installer.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
       "id": "zeroclaw-win-x64-0-9-1",
       "app_id": "zeroclaw",
       "title": "ZeroClaw 0.9.1 (Windows x64, MSI-установщик)",
@@ -961,6 +1993,61 @@
       "size_bytes": 31813632,
       "sha256": "1f39d4fe9d9dcec95c063be1c889ed0796c72acd86c3389bd841c03b61915e7c",
       "notes": "Официальный GitHub Release zeroclaw-labs/zeroclaw (v0.9.1), файл ZeroClaw-windows-x64.msi. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "zeron-win-x64-0-3-39",
+      "app_id": "zeron",
+      "title": "Zeron 0.3.39 (Windows x64, EXE-установщик)",
+      "kind": "exe",
+      "architecture": "x64",
+      "version": "0.3.39",
+      "source": {
+        "type": "github_release",
+        "repo": "zeronsh/zeron",
+        "tag": "v0.3.39",
+        "asset_name": "zeron-0.3.39-windows-x86_64-setup.exe"
+      },
+      "size_bytes": 61702203,
+      "sha256": "e5738729dccdd75ecda68b3b313564785a6bb27cbdc7f786e6108fa13f01a59c",
+      "notes": "Официальный GitHub Release zeronsh/zeron (v0.3.39), файл zeron-0.3.39-windows-x86_64-setup.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовая версия индекса)."
+    },
+    {
+      "id": "zizmor-win-x64-1-33-1",
+      "app_id": "zizmor",
+      "title": "zizmor 1.33.1 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "1.33.1",
+      "source": {
+        "type": "github_release",
+        "repo": "zizmorcore/zizmor",
+        "tag": "v1.33.1",
+        "asset_name": "zizmor-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 9282813,
+      "sha256": "f02ebeedf651da468b4de19d31f0609050af74e11be41dc46d82e355cf44f68b",
+      "executable": "zizmor.exe",
+      "notes": "Официальный GitHub Release zizmorcore/zizmor (v1.33.1), файл zizmor-x86_64-pc-windows-msvc.zip. Файл запуска внутри архива: zizmor.exe. SHA-256 из digest GitHub; ручная установка не проверялась (тестовый индекс)."
+    },
+    {
+      "id": "zoxide-win-x64-0-11-0",
+      "app_id": "zoxide",
+      "title": "zoxide 0.11.0 (Windows x64, Portable ZIP)",
+      "kind": "portable_zip",
+      "architecture": "x64",
+      "version": "0.11.0",
+      "source": {
+        "type": "github_release",
+        "repo": "ajeetdsouza/zoxide",
+        "tag": "v0.11.0",
+        "asset_name": "zoxide-0.11.0-x86_64-pc-windows-msvc.zip"
+      },
+      "size_bytes": 578744,
+      "sha256": "cfc6e70f4daa794502023f90eb810756e678e90c7c98d8b95e55c26daa25c6e8",
+      "executable": "zoxide.exe",
+      "release_notes": "zoxide 0.11.0: добавлены GitHub artifact attestations; база хранится в db.txt; исправления совместимости (см. официальный релиз).",
+      "license": "MIT",
+      "notes": "Официальный GitHub Release ajeetdsouza/zoxide v0.11.0, ассет x86_64-pc-windows-msvc.zip. digest GitHub sha256:cfc6e70f… совпал с SHA-256 скачанного файла; внутри zoxide.exe (Authenticode: не подписан) и документация. Проверено 2026-12-27."
     }
   ]
 }

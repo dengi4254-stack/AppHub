@@ -260,7 +260,7 @@ export interface JournalEntry {
 
 // --- Этап 3: пакеты и безопасная загрузка ---
 
-export type PackageKind = 'portable_zip' | 'exe' | 'msi' | 'msix' | 'other';
+export type PackageKind = 'portable_zip' | 'portable_exe' | 'exe' | 'msi' | 'msix' | 'other';
 export type PackageArchitecture = 'x64' | 'arm64' | 'x86';
 
 export type PackageSource =

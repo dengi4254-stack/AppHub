@@ -25,6 +25,7 @@ export const INSTALL_STATUS_TONE: Record<InstallStatus, string> = {
 
 export const INSTALL_KIND_LABELS: Record<string, string> = {
   portable_zip: 'Portable ZIP',
+  portable_exe: 'Portable EXE',
   exe: 'EXE-установщик',
   msi: 'MSI-установщик',
 };
@@ -33,8 +34,13 @@ export function installKindLabel(kind: string): string {
   return INSTALL_KIND_LABELS[kind] ?? kind;
 }
 
+/** Portable-пакеты устанавливаются в папку App Hub без запуска установщика. */
+export function isPortableKind(kind: string): boolean {
+  return kind === 'portable_zip' || kind === 'portable_exe';
+}
+
 export function isSupportedInstallKind(kind: string): boolean {
-  return kind === 'portable_zip' || kind === 'exe' || kind === 'msi';
+  return kind === 'portable_zip' || kind === 'portable_exe' || kind === 'exe' || kind === 'msi';
 }
 
 export function isActiveInstall(status: InstallStatus): boolean {

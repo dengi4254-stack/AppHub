@@ -125,6 +125,7 @@ describe('прогресс и хеши', () => {
 describe('подписи пакетов', () => {
   it('названия типов пакетов', () => {
     expect(packageKindLabel('portable_zip')).toBe('Portable ZIP');
+    expect(packageKindLabel('portable_exe')).toBe('Portable EXE');
     expect(packageKindLabel('exe')).toBe('EXE-установщик');
     expect(packageKindLabel('msi')).toBe('MSI-установщик');
     expect(packageKindLabel('msix')).toBe('MSIX-пакет');

@@ -516,7 +516,7 @@ impl QueueService {
         };
         if !matches!(
             package.kind,
-            PackageKind::PortableZip | PackageKind::Exe | PackageKind::Msi
+            PackageKind::PortableZip | PackageKind::PortableExe | PackageKind::Exe | PackageKind::Msi
         ) {
             return Err(format!(
                 "Пакеты типа «{}» пока не поддерживаются очередью установки.",
@@ -556,7 +556,7 @@ impl QueueService {
                 }
                 match updates::compare_versions(&app.version, &package.version) {
                     Some(std::cmp::Ordering::Less) => {
-                        if package.kind == PackageKind::PortableZip
+                        if package.kind.is_portable()
                             && app
                                 .install_dir
                                 .as_deref()
@@ -979,7 +979,7 @@ fn evaluate_item(
         .installed_id
         .as_deref()
         .and_then(|id| installed.iter().find(|app| app.id == id));
-    eval.planned_location = Some(if package.kind == PackageKind::PortableZip {
+    eval.planned_location = Some(if package.kind.is_portable() {
         installed_entry
             .and_then(|app| app.install_dir.clone())
             .unwrap_or_else(|| {
@@ -1021,7 +1021,7 @@ fn evaluate_item(
 
     if !matches!(
         package.kind,
-        PackageKind::PortableZip | PackageKind::Exe | PackageKind::Msi
+        PackageKind::PortableZip | PackageKind::PortableExe | PackageKind::Exe | PackageKind::Msi
     ) {
         eval.blocking_reason = Some(format!(
             "Тип пакета «{}» не поддерживается очередью.",
@@ -1110,7 +1110,7 @@ fn evaluate_item(
                     return Ok(eval);
                 }
             }
-            if package.kind == PackageKind::PortableZip
+            if package.kind.is_portable()
                 && app
                     .install_dir
                     .as_deref()

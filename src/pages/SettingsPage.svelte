@@ -402,7 +402,7 @@
         <div class="limits">
           <div class="limit">
             <span class="tag">2</span>
-            <div><b>Пакеты в индексе</b><span>В <code class="code">catalog/packages.json</code> две проверенные записи: zoxide 0.11.0 и FilesMate Polish454 (Portable ZIP из официальных GitHub Releases, SHA-256 сверен со скачанным файлом). keel не включён: официальный репозиторий из карточки каталога недоступен (404). Остальные записи каталога — без проверенных пакетов; движки проверены на тестовых пакетах и ручной установке zoxide.</span></div>
+            <div><b>Пакеты в индексе</b><span>В <code class="code">catalog/packages.json</code> 117 записей: 2 проверенных Portable ZIP (zoxide, FilesMate) и 115 пакетов из официальных GitHub Releases с SHA-256 из digest GitHub (установщики EXE/MSI, Portable ZIP и Portable EXE). Ручная установка новых 115 пакетов не проверялась — это тестовый индекс; часть приложений без официальных релизов и кандидаты без подтверждения не включены.</span></div>
           </div>
           <div class="limit">
             <span class="tag warn">локально</span>

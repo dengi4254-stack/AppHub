@@ -2,6 +2,7 @@
   import Icon from './Icon.svelte';
   import { formatBytesRu, reviewFlagLabel } from '../lib/catalog';
   import { packageKindLabel } from '../lib/downloads';
+  import { isPortableKind } from '../lib/installs';
   import { isActiveQueueStatus, QUEUE_ACTION_LABELS, QUEUE_STATUS_LABELS, QUEUE_STATUS_TONE } from '../lib/queue';
   import type { DownloadTask, QueueItemView } from '../lib/types';
 
@@ -95,7 +96,7 @@
     <div class="q-meta">
       {#if view.planned_location}
         <span class="tag plain" title={view.planned_location}>
-          Место: {view.kind === 'portable_zip' ? view.planned_location : 'выбирает установщик (обычно Program Files)'}
+          Место: {isPortableKind(view.kind) ? view.planned_location : 'выбирает установщик (обычно Program Files)'}
         </span>
       {/if}
       {#if view.size_bytes}

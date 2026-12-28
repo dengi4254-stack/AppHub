@@ -152,7 +152,7 @@
           {#if !installSupported}
             <p class="tiny">
               Установка пакетов типа «{packageKindLabel(pkg.kind)}» пока не поддерживается:
-              доступны Portable ZIP, EXE и MSI.
+              доступны Portable ZIP, Portable EXE, EXE и MSI.
             </p>
           {:else if latestInstall && latestInstall.status === 'planned'}
             {#key latestInstall.id}
@@ -189,7 +189,9 @@
                   ? 'Подготовка…'
                   : pkg.kind === 'portable_zip'
                     ? 'Распаковать (Portable ZIP)…'
-                    : 'Установить…'}
+                    : pkg.kind === 'portable_exe'
+                      ? 'Установить (Portable EXE)…'
+                      : 'Установить…'}
               </button>
               <span class="tiny">
                 Сначала откроется план установки: проверка файла, предупреждения и явное подтверждение.

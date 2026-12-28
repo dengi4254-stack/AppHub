@@ -351,10 +351,10 @@ impl InstallService {
         };
         if !matches!(
             package.kind,
-            PackageKind::PortableZip | PackageKind::Exe | PackageKind::Msi
+            PackageKind::PortableZip | PackageKind::PortableExe | PackageKind::Exe | PackageKind::Msi
         ) {
             return Err(format!(
-                "Установка пакетов типа «{}» пока не поддерживается: на Этапе 4 поддерживаются Portable ZIP, EXE и MSI.",
+                "Установка пакетов типа «{}» пока не поддерживается: поддерживаются Portable ZIP, Portable EXE, EXE и MSI.",
                 package.kind.label_ru()
             ));
         }
@@ -447,7 +447,7 @@ impl InstallService {
                         ));
                     }
                 }
-                if package.kind == PackageKind::PortableZip {
+                if package.kind.is_portable() {
                     let dir = app
                         .install_dir
                         .as_deref()
@@ -528,6 +528,10 @@ impl InstallService {
                 "Архив будет распакован в папку установки; права администратора не требуются, установщик не запускается, приложение автоматически не стартует."
                     .to_string(),
             ),
+            PackageKind::PortableExe => warnings.push(
+                "Официальный .exe-файл будет скопирован в папку установки под своим исходным именем; права администратора не требуются, установщик не запускается, приложение автоматически не стартует."
+                    .to_string(),
+            ),
             PackageKind::Msi => warnings.push(
                 "Откроется штатный установщик Windows (msiexec.exe /i) в обычном режиме: App Hub не подавляет окна и не вводит ответы. Установщик может запросить права администратора (UAC) и изменить систему."
                     .to_string(),
@@ -549,7 +553,7 @@ impl InstallService {
         let id = self.next_id("inst");
         let package_json = serde_json::to_string(&package)
             .map_err(|error| format!("Не удалось сохранить описание пакета: {error}"))?;
-        let target_dir = if package.kind == PackageKind::PortableZip {
+        let target_dir = if package.kind.is_portable() {
             match &installed_for_update {
                 Some(app) => app.install_dir.clone(),
                 None => Some(
@@ -666,7 +670,7 @@ impl InstallService {
             if custom_target {
                 return Err("При обновлении папка установки не меняется.".to_string());
             }
-            if package.kind == PackageKind::PortableZip {
+            if package.kind.is_portable() {
                 let app = {
                     let db = self.lock_db()?;
                     get_installed_app(db.conn(), update_id)?
@@ -687,19 +691,19 @@ impl InstallService {
             } else {
                 None
             }
-        } else if package.kind == PackageKind::PortableZip {
+        } else if package.kind.is_portable() {
             let default = default_target_dir(&self.apps_root, &package.app_id, &package.id);
             let target = validate_portable_target(&self.apps_root, options.target_dir.as_deref(), &default)?;
             Some(target.display().to_string())
         } else {
             if custom_target {
-                return Err("Папка установки указывается только для Portable ZIP.".to_string());
+                return Err("Папка установки указывается только для Portable-пакетов.".to_string());
             }
             None
         };
 
         let now = clock::now_iso();
-        let status = if package.kind == PackageKind::PortableZip {
+        let status = if package.kind.is_portable() {
             InstallStatus::Extracting
         } else {
             InstallStatus::Launching
@@ -934,7 +938,7 @@ async fn run_install(
     backup_config: bool,
 ) -> Result<InstallSuccess, InstallError> {
     let result = match package.kind {
-        PackageKind::PortableZip => {
+        PackageKind::PortableZip | PackageKind::PortableExe => {
             install_portable(&service, &install_id, &package, backup_config).await
         }
         PackageKind::Exe | PackageKind::Msi => {
@@ -974,6 +978,9 @@ async fn install_portable(
             backup_config,
         )
         .await;
+    }
+    if package.kind == PackageKind::PortableExe {
+        return install_portable_exe_new(service, install_id, package, &task, &target, &source).await;
     }
     service.journal(
         &format!("Установка начата: {}", package.title),
@@ -1079,6 +1086,241 @@ async fn install_portable(
     })
 }
 
+/// Имя исполняемого файла Portable EXE: берётся из официального имени
+/// ассета/ссылки и проверяется как один `.exe`-файл без каталогов.
+fn portable_exe_file_name(package: &PackageSpec) -> Result<String, InstallError> {
+    let name = package.source.file_name_hint().ok_or_else(|| {
+        InstallError::Failed(
+            "Не удалось определить имя .exe-файла из официального источника.".to_string(),
+        )
+    })?;
+    let valid = name.chars().count() <= 200
+        && !name.contains(['/', '\\', ':'])
+        && !name.chars().any(char::is_control)
+        && name.to_ascii_lowercase().ends_with(".exe");
+    if !valid {
+        return Err(InstallError::Failed(
+            "Официальный файл Portable EXE должен быть одним .exe-файлом без каталогов."
+                .to_string(),
+        ));
+    }
+    Ok(name)
+}
+
+async fn install_portable_exe_new(
+    service: &Arc<InstallService>,
+    install_id: &str,
+    package: &PackageSpec,
+    task: &InstallTask,
+    target: &Path,
+    source: &Path,
+) -> Result<InstallSuccess, InstallError> {
+    let file_name = portable_exe_file_name(package)?;
+    service.journal(
+        &format!("Установка начата: {}", package.title),
+        &format!(
+            "Portable EXE копируется в {} · файл {} · SHA-256 {}",
+            target.display(),
+            source.display(),
+            task.file_sha256.clone().unwrap_or_default()
+        ),
+    );
+    let dest = target.join(&file_name);
+    tokio::fs::create_dir_all(target).await.map_err(|error| {
+        InstallError::Failed(format!(
+            "Не удалось создать папку установки {}: {error}",
+            target.display()
+        ))
+    })?;
+    if let Err(error) = tokio::fs::copy(source, &dest).await {
+        let _ = tokio::fs::remove_dir_all(target).await;
+        return Err(InstallError::Failed(format!(
+            "Не удалось скопировать файл {} в папку установки: {error}",
+            source.display()
+        )));
+    }
+    if !dest.is_file() {
+        let _ = tokio::fs::remove_dir_all(target).await;
+        return Err(InstallError::Failed(
+            "Скопированный .exe-файл не найден в папке установки — установка отменена."
+                .to_string(),
+        ));
+    }
+    let size = tokio::fs::metadata(&dest)
+        .await
+        .map(|meta| meta.len())
+        .unwrap_or(0);
+    let app_title = service.app_name(&package.app_id, &package.title);
+    let installed = InstalledApp {
+        id: format!("{install_id}:portable"),
+        app_id: package.app_id.clone(),
+        package_id: package.id.clone(),
+        install_id: install_id.to_string(),
+        title: app_title,
+        version: package.version.clone(),
+        kind: package.kind.code().to_string(),
+        install_dir: Some(target.display().to_string()),
+        executable_path: Some(dest.display().to_string()),
+        uninstall_kind: "portable_dir".to_string(),
+        registry_key: None,
+        uninstall_string: None,
+        publisher: None,
+        size_bytes: Some(size),
+        installed_at: clock::now_iso(),
+        status: "installed".to_string(),
+    };
+    let result = format!(
+        "Portable EXE скопирован в {}: файл {file_name}, размер {size} байт.",
+        target.display(),
+    );
+    Ok(InstallSuccess {
+        status: InstallStatus::Completed,
+        result,
+        executable_path: Some(dest.display().to_string()),
+        exit_code: None,
+        detected: Vec::new(),
+        installed: vec![installed],
+        backup_dir: None,
+    })
+}
+
+async fn install_portable_exe_update(
+    service: &Arc<InstallService>,
+    install_id: &str,
+    package: &PackageSpec,
+    task: &InstallTask,
+    update_installed_id: String,
+) -> Result<InstallSuccess, InstallError> {
+    let target = PathBuf::from(
+        task.target_dir
+            .clone()
+            .ok_or_else(|| InstallError::Failed("Не указана папка установки Portable EXE.".to_string()))?,
+    );
+    let update_app = {
+        let db = service.lock_db().map_err(InstallError::Failed)?;
+        get_installed_app(db.conn(), &update_installed_id).map_err(InstallError::Failed)?
+    }
+    .ok_or_else(|| {
+        InstallError::Failed("Запись обновляемой программы не найдена в реестре App Hub.".to_string())
+    })?;
+    let source = PathBuf::from(&task.source_file);
+    let file_name = portable_exe_file_name(package)?;
+    service.journal(
+        &format!("Обновление начато: {}", package.title),
+        &format!(
+            "Portable EXE {} → {} · копирование рядом с {} · файл {} · SHA-256 {}",
+            update_app.version,
+            package.version,
+            target.display(),
+            source.display(),
+            task.file_sha256.clone().unwrap_or_default()
+        ),
+    );
+    if !target.is_dir() {
+        return Err(InstallError::Failed(
+            "Папка установки обновляемой программы не найдена — обновление отменено, старая версия не изменялась."
+                .to_string(),
+        ));
+    }
+    let target_name = target
+        .file_name()
+        .and_then(|name| name.to_str())
+        .ok_or_else(|| InstallError::Failed("Некорректное имя папки установки.".to_string()))?
+        .to_string();
+    let parent = target
+        .parent()
+        .ok_or_else(|| InstallError::Failed("У папки установки нет родительского каталога.".to_string()))?
+        .to_path_buf();
+    let stage = parent.join(format!("{target_name}.update-{install_id}"));
+    let old = parent.join(format!("{target_name}.old-{install_id}"));
+    if stage.exists() || old.exists() {
+        return Err(InstallError::Failed(
+            "Временная папка обновления уже существует — обновление отменено.".to_string(),
+        ));
+    }
+    if let Err(error) = std::fs::create_dir_all(&stage) {
+        return Err(InstallError::Failed(format!(
+            "Не удалось создать временную папку обновления: {error}. Обновление отменено, установленная версия сохранена."
+        )));
+    }
+    let staged_exe = stage.join(&file_name);
+    if let Err(error) = std::fs::copy(&source, &staged_exe) {
+        let _ = std::fs::remove_dir_all(&stage);
+        return Err(InstallError::Failed(format!(
+            "Не удалось подготовить новый .exe-файл: {error}. Обновление отменено, установленная версия сохранена."
+        )));
+    }
+    if !staged_exe.is_file() {
+        let _ = std::fs::remove_dir_all(&stage);
+        return Err(InstallError::Failed(
+            "Новый .exe-файл не найден в staging-папке — обновление отменено, установленная версия сохранена."
+                .to_string(),
+        ));
+    }
+    let size = std::fs::metadata(&staged_exe).map(|meta| meta.len()).unwrap_or(0);
+
+    if let Err(error) = std::fs::rename(&target, &old) {
+        let _ = std::fs::remove_dir_all(&stage);
+        return Err(InstallError::Failed(format!(
+            "Не удалось подготовить замену папки установки (возможно, файлы используются запущенной программой): {error}. Обновление отменено."
+        )));
+    }
+    if let Err(error) = std::fs::rename(&stage, &target) {
+        let rollback = std::fs::rename(&old, &target);
+        let _ = std::fs::remove_dir_all(&stage);
+        return Err(InstallError::Failed(format!(
+            "Не удалось заменить папку установки: {error}. {}",
+            if rollback.is_ok() {
+                "Старая версия восстановлена."
+            } else {
+                "Не удалось автоматически вернуть старую папку — проверьте папку установки вручную."
+            }
+        )));
+    }
+    let old_note = match std::fs::remove_dir_all(&old) {
+        Ok(()) => String::new(),
+        Err(error) => format!(
+            " Старую версию не удалось удалить автоматически ({}): {error}; удалите её вручную.",
+            old.display()
+        ),
+    };
+
+    let executable_path = target.join(&file_name).display().to_string();
+    let app_title = service.app_name(&package.app_id, &package.title);
+    let installed = InstalledApp {
+        id: update_installed_id,
+        app_id: package.app_id.clone(),
+        package_id: package.id.clone(),
+        install_id: install_id.to_string(),
+        title: app_title,
+        version: package.version.clone(),
+        kind: package.kind.code().to_string(),
+        install_dir: Some(target.display().to_string()),
+        executable_path: Some(executable_path.clone()),
+        uninstall_kind: "portable_dir".to_string(),
+        registry_key: None,
+        uninstall_string: None,
+        publisher: None,
+        size_bytes: Some(size),
+        installed_at: clock::now_iso(),
+        status: "installed".to_string(),
+    };
+    let result = format!(
+        "Portable EXE обновлён до версии {} в {}: файл {file_name}, размер {size} байт.{old_note}",
+        package.version,
+        target.display(),
+    );
+    Ok(InstallSuccess {
+        status: InstallStatus::Completed,
+        result,
+        executable_path: Some(executable_path),
+        exit_code: None,
+        detected: Vec::new(),
+        installed: vec![installed],
+        backup_dir: None,
+    })
+}
+
 /// Обновление Portable-приложения: распаковка в staging-папку рядом со старой,
 /// необязательная резервная копия объявленных путей конфигурации (только с
 /// согласия пользователя), замена папки с откатом при ошибке переименования.
@@ -1090,6 +1332,10 @@ async fn install_portable_update(
     update_installed_id: String,
     backup_config: bool,
 ) -> Result<InstallSuccess, InstallError> {
+    if package.kind == PackageKind::PortableExe {
+        return install_portable_exe_update(service, install_id, package, task, update_installed_id)
+            .await;
+    }
     let target = PathBuf::from(
         task.target_dir
             .clone()
@@ -2867,6 +3113,112 @@ mod tests {
     }
 
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn portable_exe_installs_launches_updates_and_uninstalls() {
+        let mut pkg = package("tabiew", "tabiew-win-x64-0-16-0", PackageKind::PortableExe, "exe");
+        pkg.source = PackageSource::Direct {
+            url: "https://downloads.example.org/tw-x86_64-pc-windows-msvc.exe".to_string(),
+            hosts: vec!["downloads.example.org".to_string()],
+        };
+        let ctx = TestContext::new("portable-exe", vec![pkg]);
+        let exe_file = ctx.root.join("tw-download.exe");
+        fs::write(&exe_file, b"MZ fake portable exe v1").unwrap();
+        let sha = sha_of(&exe_file);
+        let dl = ctx.add_download(
+            "tabiew-win-x64-0-16-0",
+            &exe_file,
+            DownloadStatus::Verified,
+            SignatureStatus::Trusted,
+            Some(&sha),
+        );
+
+        let plan = ctx.service.prepare("tabiew-win-x64-0-16-0", Some(&dl)).unwrap();
+        let target = PathBuf::from(plan.target_dir.clone().unwrap());
+        assert_eq!(target, default_target_dir(&ctx.apps_root, "tabiew", "tabiew-win-x64-0-16-0"));
+        assert!(plan
+            .warnings
+            .iter()
+            .any(|text| text.contains("Официальный .exe-файл будет скопирован")));
+        assert!(!plan.requires_risk_acceptance);
+
+        let started = ctx.service.confirm(&plan.id, ConfirmOptions::default()).unwrap();
+        assert_eq!(started.status, InstallStatus::Extracting);
+        let done = wait_install(&ctx.service, &plan.id).await;
+        assert_eq!(done.status, InstallStatus::Completed, "{:?}", done.error);
+        assert!(done.detected.is_empty());
+        let result = done.result.clone().unwrap();
+        assert!(result.contains("Portable EXE скопирован"), "{result}");
+        let installed_file = target.join("tw-x86_64-pc-windows-msvc.exe");
+        assert_eq!(fs::read(&installed_file).unwrap(), b"MZ fake portable exe v1");
+        assert_eq!(
+            done.executable_path.as_deref(),
+            Some(installed_file.display().to_string().as_str())
+        );
+
+        let installed = ctx.service.list_installed().unwrap();
+        assert_eq!(installed.len(), 1);
+        let app = &installed[0];
+        assert_eq!(app.kind, "portable_exe");
+        assert_eq!(app.uninstall_kind, "portable_dir");
+        assert_eq!(app.install_dir.as_deref(), Some(target.display().to_string().as_str()));
+        assert_eq!(app.executable_path.as_deref(), Some(installed_file.display().to_string().as_str()));
+        assert_eq!(app.size_bytes, Some(b"MZ fake portable exe v1".len() as u64));
+        assert!(ctx.launcher.calls().is_empty(), "Portable EXE не запускает установщик");
+
+        // Запуск установленного Portable EXE из App Hub.
+        ctx.service.launch_installed(&app.id).unwrap();
+        let calls = ctx.launcher.calls();
+        assert_eq!(calls.len(), 1);
+        assert_eq!(calls[0].0.program, installed_file);
+        assert_eq!(calls[0].0.args, "");
+        assert!(!calls[0].1, "запуск без ожидания завершения приложения");
+
+        // Обновление Portable EXE: замена файла в папке установки с сохранением записи.
+        {
+            let mut index = ctx.packages.write().unwrap();
+            let mut updated = index.manifest.as_ref().unwrap().packages[0].clone();
+            updated.version = "2.0.0".to_string();
+            *index = PackageIndex::from_specs_for_test(vec![updated]);
+        }
+        let exe_v2 = ctx.root.join("tw-download-v2.exe");
+        fs::write(&exe_v2, b"MZ fake portable exe v2!").unwrap();
+        let sha_v2 = sha_of(&exe_v2);
+        let dl2 = ctx.add_download(
+            "tabiew-win-x64-0-16-0",
+            &exe_v2,
+            DownloadStatus::Verified,
+            SignatureStatus::Trusted,
+            Some(&sha_v2),
+        );
+        let update_plan = ctx
+            .service
+            .prepare_update("tabiew-win-x64-0-16-0", Some(&dl2), &app.id)
+            .unwrap();
+        assert_eq!(update_plan.update_installed_id.as_deref(), Some(app.id.as_str()));
+        let update_started = ctx
+            .service
+            .confirm(&update_plan.id, ConfirmOptions::default())
+            .unwrap();
+        assert_eq!(update_started.status, InstallStatus::Extracting);
+        let update_done = wait_install(&ctx.service, &update_plan.id).await;
+        assert_eq!(update_done.status, InstallStatus::Completed, "{:?}", update_done.error);
+        assert!(update_done.result.clone().unwrap().contains("Portable EXE обновлён до версии 2.0.0"));
+        assert_eq!(fs::read(&installed_file).unwrap(), b"MZ fake portable exe v2!");
+        let installed = ctx.service.list_installed().unwrap();
+        assert_eq!(installed.len(), 1);
+        assert_eq!(installed[0].id, app.id);
+        assert_eq!(installed[0].version, "2.0.0");
+
+        // Удаление: папка установки удаляется только после явного подтверждения.
+        assert!(ctx.service.uninstall_app(&app.id, false).is_err());
+        assert!(target.is_dir());
+        let message = ctx.service.uninstall_app(&app.id, true).unwrap();
+        assert!(message.contains("удалена"), "{message}");
+        assert!(!target.exists());
+        assert!(ctx.service.list_installed().unwrap().is_empty());
+        ctx.cleanup();
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
     async fn portable_custom_target_dir_is_validated() {
         let mut pkg = package("keel", "keel-portable", PackageKind::PortableZip, "zip");
         pkg.executable = Some("App.exe".to_string());
@@ -3042,7 +3394,7 @@ mod tests {
                 },
             )
             .unwrap_err();
-        assert!(error.contains("только для Portable ZIP"), "{error}");
+        assert!(error.contains("только для Portable-пакетов"), "{error}");
         assert_eq!(ctx.launcher.calls().len(), 0);
 
         let started = ctx.service.confirm(&plan.id, ConfirmOptions::default()).unwrap();

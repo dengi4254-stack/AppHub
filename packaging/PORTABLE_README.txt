@@ -10,7 +10,9 @@ App Hub — портативная сборка x64 (прототип, черн�
 %LOCALAPPDATA%\local.apphub.desktop; переопределения: APP_HUB_DB_PATH, APP_HUB_DOWNLOAD_DIR, APP_HUB_APPS_DIR.
 
 Сборка не подписана Authenticode (ожидается предупреждение SmartScreen). В индексе пакетов
-catalog/packages.json две проверенные записи: zoxide 0.11.0 и FilesMate Polish454 (Portable ZIP из
-официальных GitHub Releases). Проверка обновлений App Hub работает в режиме «только уведомление»
-по подписанному манифесту в GitHub Releases; автоматической загрузки и установки нет.
+catalog/packages.json 117 записей: две проверенные вручную (zoxide 0.11.0 и FilesMate Polish454,
+Portable ZIP) и 115 тестовых пакетов из официальных GitHub Releases (Portable ZIP, Portable EXE,
+EXE-установщики, MSI; SHA-256 из digest GitHub, ручная установка не проверялась). Проверка
+обновлений App Hub работает в режиме «только уведомление» по подписанному манифесту в GitHub
+Releases; автоматической загрузки и установки нет.
 Подробности — в release-notes.md и README.md.

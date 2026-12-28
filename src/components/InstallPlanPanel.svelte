@@ -2,7 +2,7 @@
   import Icon from './Icon.svelte';
   import { app } from '../lib/appState.svelte';
   import { formatHashShort, SIGNATURE_LABELS } from '../lib/downloads';
-  import { installKindLabel } from '../lib/installs';
+  import { installKindLabel, isPortableKind } from '../lib/installs';
   import type { InstallTask } from '../lib/types';
 
   let { plan }: { plan: InstallTask } = $props();
@@ -38,7 +38,7 @@
       await app.confirmInstall(plan.id, {
         acceptRisks,
         acceptSpecial,
-        targetDir: plan.kind === 'portable_zip' ? targetDir : null,
+        targetDir: isPortableKind(plan.kind) ? targetDir : null,
       });
     } catch (caught) {
       error = caught instanceof Error ? caught.message : String(caught);
@@ -70,7 +70,7 @@
   <dl class="kv plan-kv">
     <dt>Тип</dt>
     <dd>{installKindLabel(plan.kind)} · версия {plan.version}</dd>
-    {#if plan.kind === 'portable_zip'}
+    {#if isPortableKind(plan.kind)}
       <dt>Папка установки</dt>
       <dd>
         <input
@@ -78,7 +78,7 @@
           type="text"
           bind:value={targetDir}
           spellcheck="false"
-          aria-label="Папка установки Portable ZIP"
+          aria-label="Папка установки Portable-пакета"
         />
       </dd>
     {/if}
@@ -134,7 +134,9 @@
         ? 'Запуск…'
         : plan.kind === 'portable_zip'
           ? 'Подтвердить и распаковать'
-          : 'Подтвердить и запустить установщик'}
+          : plan.kind === 'portable_exe'
+            ? 'Подтвердить и скопировать'
+            : 'Подтвердить и запустить установщик'}
     </button>
     <button class="btn ghost" type="button" disabled={busy} onclick={cancel}>Отменить план</button>
     <span class="tiny">

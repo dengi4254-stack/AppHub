@@ -756,7 +756,33 @@ async function appInfoFor(appId: string, fallback: string): Promise<{ name: stri
   }
 }
 
-const INSTALLABLE_KINDS = ['portable_zip', 'exe', 'msi'];
+const INSTALLABLE_KINDS = ['portable_zip', 'portable_exe', 'exe', 'msi'];
+
+function isPortableKind(kind: string): boolean {
+  return kind === 'portable_zip' || kind === 'portable_exe';
+}
+
+function portableExeFileName(pkg: PackageSpec): string {
+  if (pkg.source.type === 'github_release') return pkg.source.asset_name.trim();
+  try {
+    return decodeURIComponent(new URL(pkg.source.url).pathname.split('/').pop() ?? '');
+  } catch {
+    return '';
+  }
+}
+
+function portableExecutablePath(pkg: PackageSpec | undefined, target: string): string | null {
+  if (!pkg) return null;
+  if (pkg.kind === 'portable_zip') {
+    const rel = pkg.executable?.trim();
+    return rel ? `${target}/${rel}` : null;
+  }
+  if (pkg.kind === 'portable_exe') {
+    const name = portableExeFileName(pkg);
+    return name ? `${target}/${name}` : null;
+  }
+  return null;
+}
 
 export async function browserPrepareInstall(
   packageId: string,
@@ -767,7 +793,7 @@ export async function browserPrepareInstall(
   if (!pkg) throw new Error(`Пакет «${packageId}» не найден в индексе пакетов.`);
   if (!INSTALLABLE_KINDS.includes(pkg.kind)) {
     throw new Error(
-      'Установка пакетов этого типа пока не поддерживается: доступны Portable ZIP, EXE и MSI.',
+      'Установка пакетов этого типа пока не поддерживается: доступны Portable ZIP, Portable EXE, EXE и MSI.',
     );
   }
   const download =
@@ -823,6 +849,10 @@ export async function browserPrepareInstall(
     warnings.push(
       'Архив будет распакован в папку установки; права администратора не требуются, установщик не запускается, приложение автоматически не стартует.',
     );
+  } else if (pkg.kind === 'portable_exe') {
+    warnings.push(
+      'Официальный .exe-файл будет скопирован в папку установки под своим исходным именем; права администратора не требуются, установщик не запускается, приложение автоматически не стартует.',
+    );
   } else if (pkg.kind === 'msi') {
     warnings.push(
       'Откроется штатный установщик Windows (msiexec.exe /i) в обычном режиме: App Hub не подавляет окна и не вводит ответы. Установщик может запросить права администратора (UAC) и изменить систему.',
@@ -851,10 +881,9 @@ export async function browserPrepareInstall(
     source_file: download.file_path ?? `(предпросмотр) downloads/${pkg.id}`,
     file_sha256: download.actual_sha256,
     status: 'planned',
-    target_dir:
-      pkg.kind === 'portable_zip'
-        ? `(предпросмотр) apps/${pkg.app_id}/${pkg.id}`
-        : null,
+    target_dir: isPortableKind(pkg.kind)
+      ? `(предпросмотр) apps/${pkg.app_id}/${pkg.id}`
+      : null,
     executable_path: null,
     installer_exit_code: null,
     result: null,
@@ -905,12 +934,11 @@ export async function browserConfirmInstall(
     );
   }
   const customTarget = options.targetDir?.trim() ?? '';
-  if (task.kind !== 'portable_zip' && customTarget) {
-    throw new Error('Папка установки указывается только для Portable ZIP.');
+  if (!isPortableKind(task.kind) && customTarget) {
+    throw new Error('Папка установки указывается только для Portable-пакетов.');
   }
-  const targetDir =
-    task.kind === 'portable_zip' ? customTarget || task.target_dir || '' : null;
-  const status: InstallStatus = task.kind === 'portable_zip' ? 'extracting' : 'launching';
+  const targetDir = isPortableKind(task.kind) ? customTarget || task.target_dir || '' : null;
+  const status: InstallStatus = isPortableKind(task.kind) ? 'extracting' : 'launching';
   const now = new Date().toISOString();
   const started = updateInstall(installId, {
     status,
@@ -926,7 +954,7 @@ export async function browserConfirmInstall(
   );
   void task;
 
-  if (task.kind === 'portable_zip') {
+  if (isPortableKind(task.kind)) {
     scheduleInstall(installId, 1100, () => {
       void finishBrowserPortable(installId).catch(() => undefined);
     });
@@ -945,9 +973,11 @@ async function finishBrowserPortable(installId: string): Promise<void> {
   const pkg = packages.find((item) => item.id === task.package_id);
   const info = await appInfoFor(task.app_id, task.title);
   const target = task.target_dir ?? `(предпросмотр) apps/${task.app_id}/${task.package_id}`;
-  const exeRel = pkg?.executable?.trim();
-  const executablePath = exeRel ? `${target}/${exeRel}` : null;
-  const result = `Portable ZIP распакован в ${target} (имитация предпросмотра; файлов: 2).`;
+  const executablePath = portableExecutablePath(pkg, target);
+  const result =
+    task.kind === 'portable_exe'
+      ? `Portable EXE скопирован в ${target} (имитация предпросмотра; файл: ${pkg ? portableExeFileName(pkg) : '—'}).`
+      : `Portable ZIP распакован в ${target} (имитация предпросмотра; файлов: 2).`;
   pushJournalEntry(
     'install',
     `Установлено: ${task.title}`,
@@ -1247,7 +1277,7 @@ async function buildBrowserQueueState(): Promise<QueueState> {
       );
     }
     const plannedLocation = pkg
-      ? pkg.kind === 'portable_zip'
+      ? isPortableKind(pkg.kind)
         ? item.action === 'update' && installed?.install_dir
           ? installed.install_dir
           : `(предпросмотр) apps/${pkg.app_id}/${pkg.id}`
@@ -1633,16 +1663,15 @@ async function completeBrowserQueueItem(
   installSeq = installSeqNow;
   const installId = `inst-preview-${Date.now()}-${installSeqNow}`;
   const now = new Date().toISOString();
-  const portable = pkg.kind === 'portable_zip';
-  const exeRel = pkg.executable?.trim();
+  const portable = isPortableKind(pkg.kind);
   const existing = item.action === 'update' && item.installed_id
     ? simInstalled.find((app) => app.id === item.installed_id)
     : undefined;
   const target = portable
     ? (item.action === 'update' && existing?.install_dir) || `(предпросмотр) apps/${pkg.app_id}/${pkg.id}`
     : null;
-  const executablePath = portable && exeRel ? `${target}/${exeRel}` : null;
-  const unverified = portable && !exeRel;
+  const executablePath = portable && target ? portableExecutablePath(pkg, target) : null;
+  const unverified = portable && !executablePath;
   const backupRequested = backupSet.has(item.id) && (pkg.config_paths ?? []).length > 0;
   let detected: SystemProgram[] = [];
   let installed: InstalledApp;
@@ -1707,7 +1736,9 @@ async function completeBrowserQueueItem(
     simInstalled.unshift(installed);
   }
   const result = portable
-    ? `Portable ZIP ${item.action === 'update' ? `обновлён до версии ${pkg.version}` : 'распакован'} в ${target} (имитация очереди предпросмотра; файлов: 2).${unverified ? ' Файл запуска (executable) не указан — запуск из App Hub недоступен.' : ''}${backupRequested ? ` Резервная копия конфигурации (имитация): ${(pkg.config_paths ?? []).join(', ')}.` : ''}`
+    ? pkg.kind === 'portable_exe'
+      ? `Portable EXE ${item.action === 'update' ? `обновлён до версии ${pkg.version}` : 'скопирован'} в ${target} (имитация очереди предпросмотра; файл: ${pkg ? portableExeFileName(pkg) : '—'}).`
+      : `Portable ZIP ${item.action === 'update' ? `обновлён до версии ${pkg.version}` : 'распакован'} в ${target} (имитация очереди предпросмотра; файлов: 2).${unverified ? ' Файл запуска (executable) не указан — запуск из App Hub недоступен.' : ''}${backupRequested ? ` Резервная копия конфигурации (имитация): ${(pkg.config_paths ?? []).join(', ')}.` : ''}`
     : `Установщик завершился с кодом 0 (имитация очереди предпросмотра). В реестре Windows обнаружено новых программ: 1 (${info.name} (имитация установки)).`;
   const task: InstallTask = {
     id: installId,

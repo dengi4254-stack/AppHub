@@ -1,9 +1,10 @@
 //! Индекс пакетов (`catalog/packages.json`): описания установочных файлов и
 //! правила их безопасного получения.
 //!
-//! В поставке индекс содержит две проверенные записи (`zoxide`, `FilesMate`);
-//! записи добавляются только после проверки официальных источников
-//! (SHA-256 и официальный релиз). Движок загрузки тестируется на фикстурах.
+//! В поставке индекс наполнен из официальных GitHub Releases каталога;
+//! ручная установка проверена только для `zoxide` и `FilesMate`, остальные
+//! записи помечены в `notes` как тестовый индекс. Записи добавляются только
+//! после проверки официальных источников (SHA-256 и официальный релиз).
 //!
 //! Поддерживаются два источника:
 //! - `direct` — официальная прямая HTTPS-ссылка; в `hosts` перечислены домены
@@ -33,6 +34,7 @@ pub const GITHUB_ALLOWED_HOSTS: [&str; 4] = [
 #[serde(rename_all = "snake_case")]
 pub enum PackageKind {
     PortableZip,
+    PortableExe,
     Exe,
     Msi,
     Msix,
@@ -43,6 +45,7 @@ impl PackageKind {
     pub fn code(self) -> &'static str {
         match self {
             PackageKind::PortableZip => "portable_zip",
+            PackageKind::PortableExe => "portable_exe",
             PackageKind::Exe => "exe",
             PackageKind::Msi => "msi",
             PackageKind::Msix => "msix",
@@ -53,6 +56,7 @@ impl PackageKind {
     pub fn from_code(code: &str) -> Option<Self> {
         match code {
             "portable_zip" => Some(PackageKind::PortableZip),
+            "portable_exe" => Some(PackageKind::PortableExe),
             "exe" => Some(PackageKind::Exe),
             "msi" => Some(PackageKind::Msi),
             "msix" => Some(PackageKind::Msix),
@@ -61,11 +65,16 @@ impl PackageKind {
         }
     }
 
+    /// Portable-пакет устанавливается в папку App Hub без запуска установщика.
+    pub fn is_portable(self) -> bool {
+        matches!(self, PackageKind::PortableZip | PackageKind::PortableExe)
+    }
+
     /// Расширение файла для сохранения загрузки.
     pub fn extension(self) -> &'static str {
         match self {
             PackageKind::PortableZip => "zip",
-            PackageKind::Exe => "exe",
+            PackageKind::PortableExe | PackageKind::Exe => "exe",
             PackageKind::Msi => "msi",
             PackageKind::Msix => "msix",
             PackageKind::Other => "bin",
@@ -75,6 +84,7 @@ impl PackageKind {
     pub fn label_ru(self) -> &'static str {
         match self {
             PackageKind::PortableZip => "Portable ZIP",
+            PackageKind::PortableExe => "Portable EXE",
             PackageKind::Exe => "EXE-установщик",
             PackageKind::Msi => "MSI-установщик",
             PackageKind::Msix => "MSIX-пакет",
@@ -150,6 +160,25 @@ impl PackageSource {
 
     pub fn is_github_release(&self) -> bool {
         matches!(self, PackageSource::GitHubRelease { .. })
+    }
+
+    /// Имя файла из официального источника (для `portable_exe` — имя
+    /// исполняемого файла, которое будет сохранено в папке установки).
+    pub fn file_name_hint(&self) -> Option<String> {
+        let raw = match self {
+            PackageSource::Direct { url, .. } => url
+                .split(['?', '#'])
+                .next()
+                .map(|path| path.rsplit('/').next().unwrap_or(""))
+                .unwrap_or(""),
+            PackageSource::GitHubRelease { asset_name, .. } => asset_name.trim(),
+        };
+        let name = raw.trim();
+        if name.is_empty() || name == "." || name == ".." {
+            None
+        } else {
+            Some(name.to_string())
+        }
     }
 }
 
@@ -493,6 +522,20 @@ pub fn validate_spec(spec: &PackageSpec) -> Result<(), String> {
             }
         }
     }
+
+    if spec.kind == PackageKind::PortableExe {
+        let name = spec.source.file_name_hint().unwrap_or_default();
+        let valid = name.chars().count() <= 200
+            && !name.contains(['/', '\\', ':'])
+            && !name.chars().any(char::is_control)
+            && name.to_ascii_lowercase().ends_with(".exe");
+        if !valid {
+            return Err(format!(
+                "пакет «{}»: для portable_exe официальный файл должен быть одним .exe-файлом без каталогов.",
+                spec.id
+            ));
+        }
+    }
     Ok(())
 }
 
@@ -667,9 +710,55 @@ mod tests {
     fn real_packages_manifest_is_valid() {
         let manifest = parse_manifest(include_str!("../../catalog/packages.json"))
             .expect("поставляемый catalog/packages.json должен проходить валидацию");
-        assert!(manifest.packages.len() >= 56, "{}", manifest.packages.len());
+        assert!(manifest.packages.len() >= 117, "{}", manifest.packages.len());
         assert!(manifest.packages.iter().any(|p| p.app_id == "seelen-ui"));
+        assert!(manifest.packages.iter().any(|p| p.kind == PackageKind::PortableExe));
+        assert!(manifest.packages.iter().any(|p| p.kind == PackageKind::PortableExe && p.app_id == "tabiew"));
         assert!(manifest.packages.iter().all(|p| p.kind != PackageKind::PortableZip || p.executable.is_some()));
+        assert!(manifest.packages.iter().all(|p| p.kind != PackageKind::PortableExe || p.executable.is_none()));
+    }
+
+    #[test]
+    fn validates_portable_exe_packages() {
+        let mut spec = github_spec();
+        spec.kind = PackageKind::PortableExe;
+        spec.source = PackageSource::GitHubRelease {
+            repo: "owner/sample".into(),
+            tag: Some("v1.2.3".into()),
+            asset_name: "sample-x86_64-pc-windows-msvc.exe".into(),
+        };
+        assert!(validate_spec(&spec).is_ok(), "{:?}", validate_spec(&spec));
+        assert_eq!(spec.kind.code(), "portable_exe");
+        assert_eq!(PackageKind::from_code("portable_exe"), Some(PackageKind::PortableExe));
+        assert!(spec.kind.is_portable());
+        assert_eq!(spec.kind.extension(), "exe");
+        assert_eq!(spec.kind.label_ru(), "Portable EXE");
+        assert_eq!(
+            spec.source.file_name_hint().as_deref(),
+            Some("sample-x86_64-pc-windows-msvc.exe")
+        );
+
+        // Для portable_exe недопустимы поля executable/config_paths.
+        spec.executable = Some("sample.exe".into());
+        assert!(validate_spec(&spec).unwrap_err().contains("только для portable_zip"));
+        spec.executable = None;
+        spec.config_paths = vec!["data".into()];
+        assert!(validate_spec(&spec).unwrap_err().contains("только для portable_zip"));
+        spec.config_paths.clear();
+
+        // Источник обязан быть одним .exe-файлом.
+        spec.source = PackageSource::GitHubRelease {
+            repo: "owner/sample".into(),
+            tag: None,
+            asset_name: "sample.zip".into(),
+        };
+        assert!(validate_spec(&spec).unwrap_err().contains("portable_exe"));
+        spec.source = PackageSource::GitHubRelease {
+            repo: "owner/sample".into(),
+            tag: None,
+            asset_name: "sample.exe".into(),
+        };
+        assert!(validate_spec(&spec).is_ok());
     }
 
     #[test]

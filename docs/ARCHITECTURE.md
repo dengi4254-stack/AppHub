@@ -1,7 +1,7 @@
 # Архитектура App Hub — прототип Этапа 7 (проверенные пакеты, CI и уведомление об обновлении App Hub)
 
-**Дата:** 2026-12-27  
-**Статус:** прототип 0.1.1 / черновик 0.9.0-draft: ядро каталога (SQLite, поиск, совместимость, журнал), безопасная загрузка пакетов, установка после явного подтверждения (Portable ZIP, EXE/MSI, учёт, запуск, удаление, инвентаризация реестра), проверка обновлений по локальному индексу, очередь пакетных операций, проверка обновления самого App Hub по подписанному манифесту (режим «только уведомление»). В индексе `catalog/packages.json` — две проверенные записи (`zoxide 0.11.0`, `FilesMate Polish454`). Добавлены CI-workflow `.github/workflows/build-windows.yml` (MSVC; проверен в CI, релизы `v0.1.0`/`v0.1.1`), `docs/RELEASE.md`, `docs/UPDATE_DESIGN.md`, `docs/STAGE7_REPORT.md`; `tauri-plugin-opener` заменён ограниченной командой `open_external_url`. Проверено на Windows 10 22H2 x64 (19045), включая живую проверку обновления App Hub; Windows 11 не проверялась (решение владельца).  
+**Дата:** 2026-12-28  
+**Статус:** прототип 0.1.3 / черновик 0.9.0-draft: ядро каталога (SQLite, поиск, совместимость, журнал), безопасная загрузка пакетов, установка после явного подтверждения (Portable ZIP, Portable EXE, EXE/MSI, учёт, запуск, удаление, инвентаризация реестра), проверка обновлений по локальному индексу, очередь пакетных операций, проверка обновления самого App Hub по подписанному манифесту (режим «только уведомление»). В индексе `catalog/packages.json` — 117 записей: две проверенные вручную (`zoxide 0.11.0`, `FilesMate Polish454`) и 115 пакетов из официальных GitHub Releases (SHA-256 из `digest` GitHub; ручная установка не проверялась): 50 Portable ZIP, 7 Portable EXE, 3 EXE-установщика, MSI `Sniffnet` (плюс ранее добавленные 54 EXE/MSI). Добавлены CI-workflow `.github/workflows/build-windows.yml` (MSVC; проверен в CI, релизы `v0.1.0`–`v0.1.3`), `docs/RELEASE.md`, `docs/UPDATE_DESIGN.md`, `docs/STAGE7_REPORT.md`, `docs/STAGE8_REPORT.md`, `docs/CANDIDATE_VERIFICATION.md`; `tauri-plugin-opener` заменён ограниченной командой `open_external_url`. Проверено на Windows 10 22H2 x64 (19045), включая живую проверку обновления App Hub; Windows 11 не проверялась (решение владельца).  
 **Связанные документы:** `TECHNICAL_SPEC_RUST_WINDOWS_APP_HUB.md`, `SECURITY.md`, `docs/THREAT_MODEL.md`, `docs/INSTALLER_BEHAVIOR.md`, `docs/UPDATE_DESIGN.md`, `docs/RELEASE.md`, `docs/TEST_PLAN.md`, `docs/STAGE1_REPORT.md` … `docs/STAGE7_REPORT.md`, `CHANGELOG.md`.
 
 ## 1. Цели и границы Этапа 5
@@ -21,7 +21,7 @@
 Что уже было ранее:
 
 - **ядро каталога (Этап 2):** SQLite с версионируемыми миграциями, импорт `catalog/apps.json`, поиск/фильтры/фасеты в Rust, оценка совместимости, журнал в SQLite, тема в SQLite;
-- **индекс пакетов** `catalog/packages.json` (схема `0.1.0-draft`): описания установочных файлов с источником `direct` (официальная HTTPS-ссылка + белый список доменов) или `github_release` (репозиторий, необязательный тег, точное имя файла релиза); для `portable_zip` — необязательный относительный путь запуска `executable`; в поставке — две проверенные записи (`zoxide`, `FilesMate`);
+- **индекс пакетов** `catalog/packages.json` (схема `0.1.0-draft`): описания установочных файлов с источником `direct` (официальная HTTPS-ссылка + белый список доменов) или `github_release` (репозиторий, необязательный тег, точное имя файла релиза); типы `portable_zip` (с необязательным относительным путём запуска `executable`), `portable_exe` (одиночный официальный `.exe` копируется в папку App Hub под исходным именем из ассета/ссылки), `exe`, `msi`; в поставке — 117 записей (2 проверенных вручную + 115 из официальных GitHub Releases);
 - **безопасная загрузка (Этап 3):** HTTPS-политика и белый список доменов, проверка каждого перенаправления, API GitHub Releases, потоковая запись с лимитами, SHA-256 и карантин, WinVerifyTrust, отмена/повтор, история в SQLite, события `downloads://changed`;
 - **установка после подтверждения (Этап 4, `src-tauri/src/installs/`):**
   - **план установки** (`prepare`) — только для завершённой загрузки `verified`/`unverified_checksum`; файл перепроверяется по SHA-256, `invalid`-подпись блокирует установку, собираются предупреждения и требования подтверждений; ничего не запускается и не изменяется;
@@ -239,14 +239,14 @@
 }
 ```
 
-- `kind`: `portable_zip` | `exe` | `msi` | `msix` | `other`; для установки на Этапе 4 поддерживаются `portable_zip`, `exe`, `msi` (для остальных план не создаётся с пояснением). `architecture`: `x64` | `arm64` | `x86`.
+- `kind`: `portable_zip` | `portable_exe` | `exe` | `msi` | `msix` | `other`; поддерживаются `portable_zip`, `portable_exe`, `exe`, `msi` (для остальных план не создаётся с пояснением). `portable_exe` требует, чтобы официальный файл источника был одним `.exe`-файлом без каталогов (имя сохраняется в папке установки), и не допускает поля `executable`/`config_paths`. `architecture`: `x64` | `arm64` | `x86`.
 - `direct`: `url` обязан быть HTTPS с доменом из `hosts`; `hosts` — полные доменные имена без IP/localhost; редиректы разрешены только на эти домены.
 - `github_release`: `repo` в формате `owner/name`, `tag` (необязателен), `asset_name` — точное имя файла (без `/`, `\`, `..`); разрешённые домены встроенные: `github.com`, `api.github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`.
 - `sha256` (необязателен) — 64 hex; для GitHub при отсутствии берётся `digest` релиза (`sha256:…`), если он опубликован.
 - `executable` (необязателен, только `portable_zip`): относительный путь к файлу запуска внутри архива; запрещены абсолютные пути, буква диска, `..`, пустые сегменты.
 - `release_notes` (необязателен, ≤ 4000 символов) — заметки к версии для экрана обновления; `license` (необязателен, непустая строка ≤ 200 символов) — лицензия пакета/версии для предупреждения при отличии от каталога; `config_paths` (необязателен, только `portable_zip`, ≤ 32 относительных путей внутри папки установки без `..`, абсолютных путей, диска, ADS и пустых сегментов) — пути пользовательской конфигурации, предлагаемые для резервной копии при обновлении только с явного согласия.
 - Валидация: уникальные `id` (slug), схема `0.1.0-draft`, `size_bytes > 0`, `title`/`version` непустые, `notes` ≤ 2000 символов.
-- Поставляемый `catalog/packages.json` содержит две проверенные записи: `zoxide-win-x64-0-11-0` (GitHub Release `ajeetdsouza/zoxide v0.11.0`) и `filesmate-polish454-portable-x64` (GitHub Release `DieDust/FilesMate` с тегом `v0.1.0-test-beta.20261227.polish454`); SHA-256 обеих записей сверен со скачанными файлами. `keel` не включён (репозиторий из карточки каталога отвечает 404).
+- Поставляемый `catalog/packages.json` содержит 117 записей: две проверенные вручную (`zoxide-win-x64-0-11-0` — GitHub Release `ajeetdsouza/zoxide v0.11.0`, SHA-256 сверен со скачанным файлом; `filesmate-polish454-portable-x64` — GitHub Release `DieDust/FilesMate` с тегом `v0.1.0-test-beta.20261227.polish454`), 115 пакетов из официальных GitHub Releases каталога (SHA-256 из `digest` GitHub; для Portable ZIP путь запуска взят из центрального каталога официального архива, для одиночных EXE файл скачан и сверен с `digest`, PE-заголовок подтверждает x64) и `keel` не включён (репозиторий из карточки каталога отвечает 404).
 - Поиск файла: `APP_HUB_PACKAGES_PATH` → рядом с `apps.json` (включая `APP_HUB_CATALOG_PATH`) → `../catalog/packages.json` (debug) → ресурсы сборки. Ошибка загрузки/валидации не роняет приложение: индекс пуст, `info.error` показывается в UI.
 
 ### 3.5. Безопасная загрузка: правила и состояния
@@ -387,14 +387,14 @@
 ## 6. Сборка, запуск и проверки
 
 - Frontend: `npm install`, `npm run dev` (1420), `npm run preview` (4173), `npm run check`, `npm test`, `npm run build`.
-- Rust: `cargo test --lib` — 139 тестов (см. `docs/STAGE7_REPORT.md` и `CHANGELOG.md`; включая `app_update`, `updates`, `queue`, `installs::*`, `packages`, security-тесты policy/менеджера установки).
+- Rust: `cargo test --lib` — 142 теста (см. `docs/STAGE8_REPORT.md` и `CHANGELOG.md`; включая `app_update`, `updates`, `queue`, `installs::*` с тестом `portable_exe_installs_launches_updates_and_uninstalls`, `packages`, security-тесты policy/менеджера установки).
 - Релиз: `scripts\dev\build-release.ps1` (NSIS + portable ZIP + checksums в `release/`); требуется сеть для первой загрузки Tauri официальных NSIS 3.13 и `nsis_tauri_utils`; сертификат подписи не требуется (артефакты будут неподписанными).
 - Скрипты `scripts/dev/`: `env.ps1`, `prepare-toolchain.ps1`, `check.ps1`, `test-rust.ps1`, `preview.ps1`, `build-tauri.ps1`, `run-app.ps1`.
 - Tauri debug-сборка в этом окружении — GNU-тулчейн в `C:\apphub-tools` + `subst Q:` (см. `docs/STAGE1_REPORT.md`); штатный путь — MSVC и `npm run tauri build`.
 
 ## 7. Известные ограничения и следующие шаги
 
-- В индексе только две проверенные записи (`zoxide`, `FilesMate`): реальная установка/запуск/удаление проверялись только для `zoxide` (Portable ZIP); `FilesMate` проверен как ассет; реальные EXE/MSI-установщики не запускались.
+- В индексе 117 записей: вручную проверены только `zoxide` (установка/запуск/удаление) и `FilesMate` (установлен и проверен пользователем); 115 новых пакетов (Portable ZIP, Portable EXE, EXE/MSI) — тестовый индекс из официальных GitHub Releases, их ручная установка/запуск/удаление не выполнялись (для одиночных EXE сверен SHA-256 и PE-заголовок; для Portable ZIP проверен список файлов архива). Реальные EXE/MSI-установщики не запускались. 286 записей `candidate_name` не включены в индекс; отчёт о поиске их официальных репозиториев — `docs/CANDIDATE_VERIFICATION.md`.
 - Проверка обновлений установленных программ — только по локальному индексу пакетов; сетевой проверки последних релизов (GitHub Releases API/сайты), автоматического получения changelog и автообновления нет; release notes и лицензия берутся из описания пакета. Обновление самого App Hub — только уведомление по подписанному манифесту (без загрузки/установки); живая проверка через GitHub Releases выполнена (`v0.1.0` → `v0.1.1`, `v0.1.1` → актуально).
 - Authenticode проверяется WinVerifyTrust без проверки отзыва по сети и без извлечения имени издателя; неподписанный файл не блокируется, но требует подтверждения рисков; `invalid` блокирует установку.
 - Нет автоматических точек восстановления и отката изменений системы; штатный установщик EXE/MSI может изменить систему, его поведение и UAC контролируются самим установщиком; откат EXE/MSI-обновления не выполняется.

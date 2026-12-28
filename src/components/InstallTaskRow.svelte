@@ -30,7 +30,8 @@
   {#if active}
     <div class="inst-line">
       {#if task.status === 'extracting'}
-        Распаковка Portable ZIP в <code class="code">{task.target_dir ?? '—'}</code>…
+        {task.kind === 'portable_exe' ? 'Копирование Portable EXE в' : 'Распаковка Portable ZIP в'}
+        <code class="code">{task.target_dir ?? '—'}</code>…
       {:else}
         Ожидается завершение установщика в его окне{task.kind === 'msi' ? ' (msiexec.exe /i)' : ''}… App
         Hub не подавляет окна и UAC.

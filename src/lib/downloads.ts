@@ -4,6 +4,7 @@ import type { DownloadStatus, DownloadTask, PackageSpec, SignatureStatus } from 
 
 export const PACKAGE_KIND_LABELS: Record<string, string> = {
   portable_zip: 'Portable ZIP',
+  portable_exe: 'Portable EXE',
   exe: 'EXE-установщик',
   msi: 'MSI-установщик',
   msix: 'MSIX-пакет',

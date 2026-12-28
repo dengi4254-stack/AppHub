@@ -5,6 +5,7 @@
   import { app } from '../lib/appState.svelte';
   import { formatBytesRu, formatDateTime, reviewFlagLabel } from '../lib/catalog';
   import { isActiveDownload, packageKindLabel } from '../lib/downloads';
+  import { isPortableKind } from '../lib/installs';
   import type { DownloadTask, QueueItemView } from '../lib/types';
 
   let confirmBusy = $state(false);
@@ -35,8 +36,8 @@
   const packageTypes = $derived(
     [...new Set(pendingItems.map((item) => packageKindLabel(item.kind)))].join(', ') || '—',
   );
-  const hasExternalInstaller = $derived(pendingItems.some((item) => item.kind !== 'portable_zip'));
-  const hasPortable = $derived(pendingItems.some((item) => item.kind === 'portable_zip'));
+  const hasExternalInstaller = $derived(pendingItems.some((item) => !isPortableKind(item.kind)));
+  const hasPortable = $derived(pendingItems.some((item) => isPortableKind(item.kind)));
   const riskDone = $derived((summary?.risk_item_ids.length ?? 0) === 0 || acceptRisks);
   const specialDone = $derived(
     (summary?.special_items ?? []).every((entry) => specialChecked[entry.id] === true),
@@ -323,7 +324,7 @@
             <ul>
               {#each pendingItems as entry (entry.id)}
                 <li>
-                  {entry.title}: {#if entry.kind === 'portable_zip'}
+                  {entry.title}: {#if isPortableKind(entry.kind)}
                     <code class="code">{entry.planned_location ?? 'папка App Hub'}</code>
                   {:else}
                     выбирает установщик (обычно Program Files)
@@ -339,9 +340,9 @@
               {#if hasExternalInstaller}
                 EXE/MSI-установщики могут запросить права администратора (обычный системный запрос
                 UAC) и изменить систему; App Hub не подавляет окна и не вводит ответы и сам права не
-                повышает.{#if hasPortable} Portable ZIP распаковывается без прав администратора.{/if}
+                повышает.{#if hasPortable} Portable-пакеты устанавливаются без прав администратора.{/if}
               {:else}
-                Portable ZIP распаковывается в папку App Hub без прав администратора; установщик не
+                Portable-пакеты устанавливаются в папку App Hub без прав администратора; установщик не
                 запускается.
               {/if}
             </span>
@@ -354,7 +355,7 @@
                 EXE/MSI-установщики могут потребовать перезагрузку Windows (коды 3010/1641); пункты
                 выполняются последовательно по одному.
               {:else}
-                Portable ZIP перезагрузку не требует.
+                Portable-пакеты перезагрузку не требуют.
               {/if}
             </span>
           </div>
@@ -437,7 +438,7 @@
           {:else}
             <span class="tiny">
               После подтверждения пункты выполняются последовательно: загрузка (если файла ещё нет) →
-              проверка SHA-256 и подписи → распаковка Portable ZIP или запуск установщика EXE/MSI.
+              проверка SHA-256 и подписи → установка Portable ZIP/EXE или запуск установщика EXE/MSI.
               Запущенный установщик не подавляется и не отменяется принудительно.
             </span>
           {/if}

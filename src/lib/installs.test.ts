@@ -7,6 +7,7 @@ import {
   installedLocationLabel,
   installedStatusLabel,
   isActiveInstall,
+  isPortableKind,
   isSupportedInstallKind,
   isTerminalInstall,
   pluralRu,
@@ -71,8 +72,13 @@ describe('подписи установки', () => {
   });
 
   it('поддерживаемые типы пакетов для установки', () => {
-    expect(Object.keys(INSTALL_KIND_LABELS)).toEqual(['portable_zip', 'exe', 'msi']);
+    expect(Object.keys(INSTALL_KIND_LABELS)).toEqual(['portable_zip', 'portable_exe', 'exe', 'msi']);
     expect(isSupportedInstallKind('portable_zip')).toBe(true);
+    expect(isSupportedInstallKind('portable_exe')).toBe(true);
+    expect(isPortableKind('portable_zip')).toBe(true);
+    expect(isPortableKind('portable_exe')).toBe(true);
+    expect(isPortableKind('exe')).toBe(false);
+    expect(installKindLabel('portable_exe')).toBe('Portable EXE');
     expect(isSupportedInstallKind('exe')).toBe(true);
     expect(isSupportedInstallKind('msi')).toBe(true);
     expect(isSupportedInstallKind('msix')).toBe(false);

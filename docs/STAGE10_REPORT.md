@@ -36,7 +36,12 @@
 
 ## 4. CI и релиз `v0.1.5`
 
-- Заполняется после пуша тега `v0.1.5`, публикации релиза и скачивания установщика.
+- CI по тегу `v0.1.5` (run `52261392871`): **успех** (windows-x64 9m5s, publish-draft-release); тесты Rust (включая 144 `cargo test --lib`), фронтенд-проверки (51 Vitest, `svelte-check`) и сборка прошли.
+- Релиз `v0.1.5` опубликован `Latest` (2026-12-28T09:07:59Z), 6 ассетов:
+  - `AppHub-Setup-x64.exe` — 3 801 271 байт, SHA-256 `2d17f5b5630fad9c42c0c08d56b3f12a43b6075528e189024a75b8a2101c8956`; скачан в `C:\Users\Жека\Downloads\AppHub-Setup-x64.exe`, SHA-256 совпал с `checksums.txt`;
+  - `AppHub-Portable-x64.zip` — 5 252 355 байт, SHA-256 `6109ab13d79eafd4b01c233166ec24f39d00138cc1fc8ad5a88b7edd2819dcc0`;
+  - `checksums.txt`, `latest.json` (2298 байт, LF, `version: 0.1.5`), `latest.json.sig` (416 байт, `trusted comment: … version:0.1.5`), `release-notes.md`.
+- Живая проверка интерфейса в установленном Tauri-приложении (что поиск `keel`/`warp` пуст, а в каталоге 116 записей) не выполнялась — проверено автотестами и сборкой; см. раздел 3.
 
 ## 5. Следующие шаги
 

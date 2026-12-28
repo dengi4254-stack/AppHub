@@ -10,6 +10,7 @@
 - Frontend: `browserBackend.ts` (обзор и поиск в браузерном предпросмотре фильтруются по пакетам), счётчики в `CatalogPage.svelte`, `OverviewPage.svelte`, `CategoriesPage.svelte`, `App.svelte`, пояснение в `SettingsPage.svelte` («116 из 513 записей»).
 - Тесты: Rust **144 passed** (новые `real_manifest_installable_app_ids_cover_only_packaged_apps`, `visibility_filter_hides_apps_without_packages`); Vitest 51; `svelte-check` 0/0; `npm run build` успешно.
 - Версия поднята до `0.1.5`; обновлены `README.md`, `release-notes.md`, `docs/ARCHITECTURE.md`, `docs/TEST_PLAN.md`, добавлен `docs/STAGE10_REPORT.md`. `catalog/apps.json` не изменялся.
+- Релиз `v0.1.5` (`Latest`, 2026-12-28): CI run `52261392871` — успех; `AppHub-Setup-x64.exe` 3 801 271 байт SHA-256 `2d17f5b5630fad9c42c0c08d56b3f12a43b6075528e189024a75b8a2101c8956`; `AppHub-Portable-x64.zip` 5 252 355 байт SHA-256 `6109ab13d79eafd4b01c233166ec24f39d00138cc1fc8ad5a88b7edd2819dcc0`; `latest.json` (2298 байт, LF, `version: 0.1.5`); установщик скачан в `Downloads`, SHA-256 совпал.
 
 ## [0.9.4-draft] — 2026-12-28 — Описания из официальных источников и исправленное превью в карточке
 

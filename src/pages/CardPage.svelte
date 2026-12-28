@@ -24,6 +24,7 @@
     stackOrUnknown,
     VERIFICATION_LABELS,
   } from '../lib/catalog';
+  import { appDescription } from '../lib/descriptions';
   import { isTerminalQueueStatus } from '../lib/queue';
   import { buildCatalogHash } from '../lib/router';
   import type { CatalogItem, Edition2Verification, OsSupport } from '../lib/types';
@@ -86,6 +87,14 @@
   const releasesLink = $derived(item ? getReleasesLink(item) : null);
   const hasReviewFlags = $derived((item?.review_flags.length ?? 0) > 0);
   const hasAuditFlags = $derived((item?.audit_flags.length ?? 0) > 0);
+  const sourceDescription = $derived(item ? appDescription(item.id) : null);
+  const sourceDescriptionText = $derived.by(() => {
+    const desc = sourceDescription;
+    if (!desc) return '';
+    const text = (desc.text ?? '').trim();
+    const short = (desc.short ?? '').trim();
+    return text && text !== short ? text : '';
+  });
   const previewUrl = $derived.by(() => {
     for (const raw of [item?.repository, item?.releases]) {
       if (!raw) continue;
@@ -220,6 +229,37 @@
         {/if}
       </div>
     </section>
+
+    {#if sourceDescription && (sourceDescription.short || sourceDescription.text)}
+      <section class="panel app-desc" aria-label="Описание из источника">
+        <div class="panel-h">
+          <span>Описание из источника</span>
+          <small>{sourceDescription.source_label ?? 'Официальный источник'}</small>
+        </div>
+        <div class="panel-body">
+          {#if sourceDescription.short}
+            <p class="app-desc-short">{sourceDescription.short}</p>
+          {/if}
+          {#if sourceDescriptionText}
+            <p class="app-desc-text">{sourceDescriptionText}</p>
+          {/if}
+          {#if sourceDescription.source_url}
+            <p class="tiny">
+              Источник:
+              <button
+                class="linkbtn"
+                type="button"
+                title={sourceDescription.source_url}
+                onclick={() => open(sourceDescription.source_url ?? '')}
+              >
+                {shortUrl(sourceDescription.source_url)}
+              </button>
+              — текст приведён из источника без перевода и смысловой правки.
+            </p>
+          {/if}
+        </div>
+      </section>
+    {/if}
 
     {#if previewUrl}
       <section class="card-preview-wrap" aria-label="Превью на GitHub">
@@ -820,23 +860,62 @@
     margin-bottom: 10px;
   }
 
+  .app-desc {
+    margin-bottom: 14px;
+  }
+
+  .app-desc .panel-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .app-desc-short {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--ink);
+    white-space: pre-line;
+  }
+
+  .app-desc-text {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    white-space: pre-line;
+  }
+
+  .app-desc .tiny {
+    margin: 0;
+  }
+
   .card-preview-wrap {
     margin: 0 0 16px;
     border: 1px solid var(--line);
     border-radius: 16px;
     overflow: hidden;
     background: var(--panel);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .card-preview {
     display: block;
-    width: 100%;
-    max-height: 340px;
-    object-fit: cover;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 240px;
+    object-fit: contain;
+    background: #ffffff;
   }
 
   .card-preview-wrap .tiny {
     display: block;
+    align-self: stretch;
+    text-align: center;
     padding: 6px 12px;
   }
 

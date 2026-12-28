@@ -2,6 +2,13 @@
 
 Все заметные изменения проекта App Hub. Формат — по мотивам Keep a Changelog; версии соответствуют этапам/черновикам схемы.
 
+## [0.9.4-draft] — 2026-12-28 — Описания из официальных источников и исправленное превью в карточке
+
+- `catalog/descriptions.json` (390 записей): для 143 приложений с GitHub-репозиторием — `description` репозитория из GitHub API и очищенный фрагмент README (без перевода и смысловой правки), с `source_kind`/`source_label`/`source_url`; для 247 кандидатов — описание найденного официального репозитория GitHub (по итогам `docs/CANDIDATE_VERIFICATION.md`). Записи без источника остаются без блока описания (используется краткое описание каталога или честная пометка).
+- `src/lib/descriptions.ts` + `src/lib/descriptions.test.ts`: загрузка описаний из JSON без сетевых запросов; тесты (Vitest 8 файлов, 51 тест).
+- `src/pages/CardPage.svelte`: новый блок «Описание из источника» (краткое описание GitHub, фрагмент README, ссылка на источник) вверху карточки; превью репозитория GitHub теперь отображается целиком и по центру (`object-fit: contain`, `max-height: 240px`, `width: auto`) вместо растягивания на всю ширину с обрезкой.
+- Версия поднята до `0.1.4`; обновлены `README.md`, `release-notes.md`, `docs/ARCHITECTURE.md`, `docs/TEST_PLAN.md`, добавлен `docs/STAGE9_REPORT.md`. `catalog/apps.json` не изменялся.
+
 ## [0.9.3-draft] — 2026-12-28 — Индекс 117 пакетов, Portable EXE и подтверждение 286 кандидатов
 
 - `catalog/packages.json`: **117 записей** — 2 проверенных вручную Portable ZIP (`zoxide`, `FilesMate`) + 115 пакетов из официальных GitHub Releases каталога (SHA-256 из `digest` GitHub; ручная установка не проверялась): 52 Portable ZIP (включая 50 новых: `procs`, `yazi`, `dust`, `czkawka-krokiet`, `fd`, `dua`, `ripgrep`, `kanata`, `ludusavi`, `typst`, `gyroflow`, `ruffle`, `atac`, `duckdb`, `qsv`, `rustpaper`, `magpie`, `bat`, `eza`, `ouch`, `winproc-tui`, `gping`, `rustscan`, `bore`, `termlet`, `rage`, `feroxbuster`, `zizmor`, `helix`, `typos`, `ast-grep`, `jujutsu`, `difftastic`, `just`, `gitoxide`, `worktrunk`, `mise`, `uv`, `deno`, `ruff`, `hyperfine`, `watchexec`, `mprocs`/`dekit`, `oxipng`, `goose`, `aichat`, `llmfit`, `llmserve`, `opencode`, `cliproxy-rs`), 7 Portable EXE (`tabiew`, `nomino`, `miniserve`, `sfsu`, `ox`, клиент `pueue` и демон `pueued`), 32 EXE-установщика (включая новые `rapidraw`, `bongocat`, `zed`) и 26 MSI (включая `sniffnet`). Для всех Portable ZIP путь запуска взят из центрального каталога официального архива (HTTPS Range); для 10 одиночных EXE скачанный файл сверен с `digest` GitHub и PE-заголовком; 3 архива дополнительно сверены полным SHA-256. Не включены: `rustic` (`.tar.gz`), `ripgrep-all` (нет Windows-ассета), `pake` (MSI сторонних приложений), 8 репозиториев с 404.

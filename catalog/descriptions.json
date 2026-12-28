@@ -1,0 +1,2491 @@
+{
+  "schema_version": "0.1.0-draft",
+  "generated_at": "2026-12-28T03:19:17Z",
+  "source_date": "2026-12-28",
+  "notes": "Описания взяты из официальных источников (GitHub API: описание репозитория и README); текст не переводился и не редактировался по смыслу — только удалена разметка, изображения/бейджи, рекламные блоки и выполнено сокращение фрагмента. Для кандидатов — описание найденного репозитория GitHub (кандидат не проверен App Hub).",
+  "apps": {
+    "winrust": {
+      "short": "Windows shell replacement in Rust: taskbar, file manager, NTFS search, task manager, disk cleaner. One installer exe.",
+      "text": "On the WinRust desktop, right-click empty space and enable Use WinRust theme for icon menus to match the top level of icon context menus to the active look. This is off by default and takes effect the next time you open a menu. Shell commands and extension submenus keep their native behavior; extensions that draw their own items still draw them.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/HuhDept/WinRust"
+    },
+    "seelen-ui": {
+      "short": "The Fully Customizable Desktop Environment for Windows 10/11.",
+      "text": "Seelen UI is a full desktop environment replacement for Windows — not a theme pack, not a skin, but a complete rethink of how your desktop looks and works. Every element you interact with daily — the taskbar, the dock, the app launcher, the window manager, the notification flyouts, the virtual desktops — can be replaced, restyled, and extended to exactly match your vision and workflow.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/eythaann/Seelen-UI"
+    },
+    "rustwtm": {
+      "short": "Windows task manager and resource governor written in Rust. Monitor processes, manage resource usage, and keep your PC responsive.",
+      "text": "Free, open source and written in Rust. No ads and no usage telemetry.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/RustWTM/RustWTM"
+    },
+    "core": {
+      "short": "A small, fast keyboard launcher for Windows, written in Rust: apps, calculator, conversions, quicklinks, shell commands, media controls and a volume mixer in one native window.",
+      "text": "Core is a keyboard-first launcher for Windows 10 (version 1809 or later) and Windows 11 (x64). Press Alt+Space to find an app, do a calculation, or run a shell command. Type! to browse tools such as the media player, volume mixer, and clipboard history.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/pleiades-org/Core"
+    },
+    "pixelperch": {
+      "short": "A Dynamic Island and a glass dock (taskbar replacement) for Windows 11 and Windows 10, on x64 and ARM64: music, calendar, file shelf, clipboard and more. One small file, written in Rust.",
+      "text": "Windows lets an app read notifications only if the app belongs to a package, and takes a package only if it trusts the certificate that signed it. PixelPerch carries a tiny package with its own certificate. Adding the certificate to this PC's \"Trusted People\" needs an administrator's Yes. The key behind the certificate signed this one package and was then destroyed, so nothing else can be signed with it. Uninstalling takes both away again.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/Rover1218/PixelPerch"
+    },
+    "glazewm": {
+      "short": "GlazeWM is a tiling window manager for macOS and Windows inspired by i3wm.",
+      "text": "GlazeWM lets you easily organize windows and adjust their layout on the fly by using keyboard-driven commands.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/glzr-io/glazewm"
+    },
+    "argus": {
+      "short": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
+      "text": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория",
+      "source_url": "https://github.com/Ray-lea/Argus"
+    },
+    "rexplorer": {
+      "short": "A fast Rust + Win32 file manager that replaces Windows Explorer's folder windows",
+      "text": "Everything shown is a shell item: names, columns, icons, sorting, context menus, file operations, rename, live updates and drag and drop all come from the shell. rexplorer draws; the shell does the work.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/CodingDiego/rexplorer"
+    },
+    "moly": {
+      "short": "Moly AI: A local + cloud AI LLM multi-platform GUI app in pure Rust",
+      "text": "Moly is an AI LLM client written in Rust, that demonstrates the power of the Makepad UI toolkit and Project Robius, a framework for multi-platform application development in Rust.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/moly-ai/moly-ai"
+    },
+    "mullvad-vpn": {
+      "short": "The Mullvad VPN client app for desktop and mobile",
+      "text": "Welcome to the Mullvad VPN client app source code repository. This is the VPN client software for the Mullvad VPN service. For more information about the service, please visit our website, mullvad.net (Also accessible via Tor on our onion service).",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/mullvad/mullvadvpn-app"
+    },
+    "rustdesk": {
+      "short": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
+      "text": "We need your help to translate this README, RustDesk UI and RustDesk Doc to your native language",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/rustdesk/rustdesk"
+    },
+    "sniffnet": {
+      "short": "Comfortably monitor your network traffic 🕵️‍♂️",
+      "text": "Comfortably monitor your network traffic 🕵️‍♂️",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория",
+      "source_url": "https://github.com/GyulyVGC/sniffnet"
+    },
+    "easytier": {
+      "short": "A simple, decentralized mesh VPN with WireGuard support.",
+      "text": "EasyTier supports quick networking using shared public nodes. When you don't have a public IP, you can use the free shared nodes provided by the EasyTier community. Nodes will automatically attempt NAT traversal and establish P2P connections. When P2P fails, data will be relayed through shared nodes.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/EasyTier/EasyTier"
+    },
+    "clash-verge-rev": {
+      "short": "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience",
+      "text": "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория",
+      "source_url": "https://github.com/clash-verge-rev/clash-verge-rev"
+    },
+    "yazi": {
+      "short": "💥 Blazing fast terminal file manager written in Rust, based on async I/O.",
+      "text": "Yazi (means \"duck\") is a terminal file manager written in Rust, based on non-blocking async I/O. It aims to provide an efficient, user-friendly, and customizable file management experience.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/sxyazi/yazi"
+    },
+    "czkawka-krokiet": {
+      "short": "Multi functional app to find duplicates, empty folders, similar images etc.",
+      "text": "Krokiet ((IPA: [ˈkrɔcɛt]), \"croquette\" in Polish) new generation GUI frontend, a free, open source and multiplatform app that helps you take control of your disk space. It offers a set of tools, from finding duplicates, similar media and empty folders to a disk usage map and a fast file search, so you can see what fills your disk and clean it up.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/qarmin/czkawka"
+    },
+    "bottom": {
+      "short": "Yet another cross-platform graphical process/system monitor.",
+      "text": "A customizable cross-platform graphical process/system monitor for the terminal. Supports Linux, macOS, and Windows. Inspired by gtop, gotop, and htop.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/ClementTsang/bottom"
+    },
+    "procs": {
+      "short": "A modern replacement for ps written in Rust",
+      "text": "procs is a replacement for ps written in Rust.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/dalance/procs"
+    },
+    "dust": {
+      "short": "A more intuitive version of du in rust",
+      "text": "The different colors on the bars: These represent the combined tree hierarchy & disk usage. The shades of grey are used to indicate which parent folder a subfolder belongs to. For instance, look at the above screenshot..steam is a folder taking 44% of the space. From the.steam bar is a light grey line that goes up. All these folders are inside.steam so if you delete.steam all that stuff will be gone too.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/bootandy/dust"
+    },
+    "dua": {
+      "short": "View disk space usage and delete unwanted data, fast.",
+      "text": "dua (-> Disk Usage Analyzer) is a tool to conveniently learn about the usage of disk space of a given directory. It's parallel by default and will max out your SSD, providing relevant information as fast as possible. Optionally delete superfluous data, and do so more quickly than rm.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/Byron/dua-cli"
+    },
+    "fclones": {
+      "short": "Efficient Duplicate File Finder",
+      "text": "fclones is a command line utility that identifies groups of identical files and gets rid of the file copies you no longer need. It comes with plenty of configuration options for controlling the search scope and offers many ways of removing duplicates. For maximum flexibility, it integrates well with other Unix utilities like find and it speaks JSON, so you have a lot of control over the search and cleanup process.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/pkolaczk/fclones"
+    },
+    "ripgrep": {
+      "short": "ripgrep recursively searches directories for a regex pattern while respecting your gitignore",
+      "text": "ripgrep is a line-oriented search tool that recursively searches the current directory for a regex pattern. By default, ripgrep will respect gitignore rules and automatically skip hidden files/directories and binary files. (To disable all automatic filtering by default, use rg -uuu.) ripgrep has first class support on Windows, macOS and Linux, with binary downloads available for every release. ripgrep is similar to other popular search tools like The Silver Searcher, ack and grep.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/BurntSushi/ripgrep"
+    },
+    "fd": {
+      "short": "A simple, fast and user-friendly alternative to 'find'",
+      "text": "fd is a program to find entries in your filesystem. It is a simple, fast and user-friendly alternative to find. While it does not aim to support all of find's powerful functionality, it provides sensible (opinionated) defaults for a majority of use cases.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/sharkdp/fd"
+    },
+    "zoxide": {
+      "short": "A smarter cd command. Supports all major shells.",
+      "text": "zoxide is a smarter cd command, inspired by z and autojump.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/ajeetdsouza/zoxide"
+    },
+    "nushell": {
+      "short": "A new type of shell",
+      "text": "The Nushell book is the primary source of Nushell documentation. You can find a full list of Nu commands in the book, and we have many examples of using Nu in our cookbook.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/nushell/nushell"
+    },
+    "wezterm": {
+      "short": "A GPU-accelerated cross-platform terminal emulator and multiplexer written by @wez and implemented in Rust",
+      "text": "If you use and like WezTerm, please consider sponsoring it: your support helps to cover the fees required to maintain the project and to validate the time spent working on it!",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/wezterm/wezterm"
+    },
+    "alacritty": {
+      "short": "A cross-platform, OpenGL terminal emulator.",
+      "text": "Alacritty is a modern terminal emulator that comes with sensible defaults, but allows for extensive configuration. By integrating with other applications, rather than reimplementing their functionality, it manages to provide a flexible set of features with high performance. The supported platforms currently consist of BSD, Linux, macOS and Windows.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/alacritty/alacritty"
+    },
+    "rio": {
+      "short": "A hardware-accelerated GPU terminal emulator focusing to run in desktops and browsers.",
+      "text": "Rio is a modern terminal built to run everywhere.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/raphamorim/rio"
+    },
+    "zellij": {
+      "short": "A terminal workspace with batteries included",
+      "text": "Zellij is a workspace aimed at developers, ops-oriented people and anyone who loves the terminal. Similar programs are sometimes called \"Terminal Multiplexers\".",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/zellij-org/zellij"
+    },
+    "atuin": {
+      "short": "✨ Shell history and AI agent sessions, searchable, resumable and synced across machines",
+      "text": "The installer runs atuin setup. Choose what to record and whether to import existing history. If you enable shell history, restart your shell.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/atuinsh/atuin"
+    },
+    "starship": {
+      "short": "☄🌌️  The minimal, blazing-fast, and infinitely customizable prompt for any shell!",
+      "text": "If you are fluent in a non-English language, we greatly appreciate any help keeping our docs translated and up-to-date in other languages. If you would like to help, translations can be contributed on the Starship Crowdin.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/starship/starship"
+    },
+    "espanso": {
+      "short": "A Privacy-first, Cross-platform Text Expander written in Rust",
+      "text": "espanso is a free, open-source software project created by Federico Terzi and now maintained by a small team.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/espanso/espanso"
+    },
+    "kanata": {
+      "short": "Improve keyboard comfort and usability with advanced customization",
+      "text": "What kanata allows you to do is take this alternate layer concept that Shift keys have and apply it to any key. You can then customize what those layers do to suit your exact needs and workflows.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/jtroo/kanata"
+    },
+    "ludusavi": {
+      "short": "Backup tool for PC game saves",
+      "text": "Ludusavi is a tool for backing up your PC video game save data, written in Rust. It is cross-platform and supports multiple game stores.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/mtkennerly/ludusavi"
+    },
+    "rustic": {
+      "short": "rustic - fast, encrypted, and deduplicated backups powered by Rust",
+      "text": "The restic project is older and more mature than rustic, slow with new developments and conservative with changes. rustic was created by a heavy restic contributor who was at some point annoyed about that slow speed. So, rustic is of course very much inspired by restic but is a complete new implementation aiming to be the better restic with respect to features and development speed.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/rustic-rs/rustic"
+    },
+    "typst": {
+      "short": "A markup-based typesetting system that is powerful and easy to learn.",
+      "text": "Typst is a new markup-based typesetting system that is designed to be as powerful as LaTeX while being much easier to learn and use. Typst has",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/typst/typst"
+    },
+    "rnote": {
+      "short": "Sketch and take handwritten notes.",
+      "text": "Rnote is an open-source vector-based drawing app for sketching, handwritten notes and to annotate documents and pictures. It is targeted at students, teachers and those who own a drawing tablet and provides features like Pdf and picture import and export, an infinite canvas and an adaptive UI for big and small screens.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/flxzt/rnote"
+    },
+    "lockbook": {
+      "short": "Encrypted notebook",
+      "text": "Lockbook is in open beta. Join our community, share your feedback, and help achieve our vision of open-source privacy without compromises.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/lockbook/lockbook"
+    },
+    "rapidraw": {
+      "short": "A beautiful, non-destructive, and GPU-accelerated RAW image editor built with performance in mind.",
+      "text": "A beautiful, non-destructive, and GPU-accelerated RAW image editor built with performance in mind.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/CyberTimon/RapidRAW"
+    },
+    "gyroflow": {
+      "short": "Video stabilization using gyroscope data",
+      "text": "Gyroflow is an application that can stabilize your video by using motion data from a gyroscope and optionally an accelerometer. Modern cameras record that data internally (GoPro, Sony, Insta360 etc), and this application stabilizes the captured footage precisely by using them. It can also use gyro data from an external source (eg. from Betaflight blackbox).",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/gyroflow/gyroflow"
+    },
+    "opencut": {
+      "short": "The open-source CapCut alternative",
+      "text": "You can still find the previous version at opencut-app/opencut-classic, which is the one to reach for today. opencut.app still runs the classic version. The rewrite will live at new.opencut.app until it's ready to take over.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/OpenCut-app/OpenCut"
+    },
+    "ruffle": {
+      "short": "A Flash Player emulator written in Rust",
+      "text": "Ruffle is an Adobe Flash Player emulator written in the Rust programming language. Ruffle targets both the desktop and the web using WebAssembly.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/ruffle-rs/ruffle"
+    },
+    "halloy": {
+      "short": "IRC application written in Rust",
+      "text": "Halloy is an open-source IRC client for macOS, Windows, and Linux, focused on being simple and fast.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/squidowl/halloy"
+    },
+    "yaak": {
+      "short": "The most intuitive desktop API client. Organize and execute REST, GraphQL, WebSockets, Server Sent Events, and gRPC 🦬",
+      "text": "Yaak is an offline-first API client designed to stay out of your way while giving you everything you need when you need it. Built with Tauri, Rust, and React, it’s fast, lightweight, and private. No telemetry, no VC funding, and no cloud lock-in.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/mountain-loop/yaak"
+    },
+    "atac": {
+      "short": "A simple API client (postman like) in your terminal",
+      "text": "A simple API client (postman like) in your terminal",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория",
+      "source_url": "https://github.com/Julien-cpsn/ATAC"
+    },
+    "qsv": {
+      "short": "Blazing-fast, Neuro-symbolic Data-Wrangling toolkit",
+      "text": "Hi-ho \"Quicksilver\" away! original logo details Base AI-reimagined logo Event logo archive |qsv is a neuro-symbolic data-wrangling toolkit for querying, slicing, sorting, analyzing, filtering, enriching, transforming, validating, geocoding, formatting, converting, visualizing, FAIRifying, chatting, joining & documenting tabular data (CSV/TSV/SSV, JSONL, parquet, spreadsheets, etc). Commands are simple, composable & \"blazing fast\".",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/dathere/qsv"
+    },
+    "tabiew": {
+      "short": "A lightweight TUI application to view and query tabular data files, such as CSV, TSV, and parquet.",
+      "text": "Tabiew is a lightweight TUI application that allows users to view and query tabular data files, such as CSV, Parquet, Arrow, and...",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/shshemi/tabiew"
+    },
+    "duckdb": {
+      "short": "DuckDB is a high-performance analytical database system",
+      "text": "DuckDB is a high-performance analytical database system. It is designed to be fast, reliable, portable, and easy to use. DuckDB runs in-process inside your application, so there is no separate server to manage and no external dependencies. It can also read remote files, query other databases, and connect to other DuckDB instances when needed. It provides a rich SQL dialect with support far beyond basic SQL: arbitrary and nested correlated subqueries, window functions, collations, and complex types (arrays, structs, maps). Its friendly SQL extensions add syntax that makes queries shorter and easier to write.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/duckdb/duckdb"
+    },
+    "dbx": {
+      "short": "A lightweight Database GUI in your browser. It supports connecting to Postgres, MySQL, and SQLite.",
+      "text": "Outerbase Studio is a lightweight, browser-based GUI for managing SQL databases, designed for simplicity and versatility. Initially built for LibSQL and SQLite, it now supports a broad range of databases, including",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/outerbase/studio"
+    },
+    "smooth": {
+      "short": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
+      "text": "Smooth takes the place of the taskbar, the Start menu, Alt+Tab and the quick settings. It is one native program written in Rust, drawn by the compositor that Windows itself uses. No browser engine, no background service, no account.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/fursonek/smooth"
+    },
+    "filesmate": {
+      "short": "Windows 11 file manager built with Rust and GPUI. Split panes, NTFS search, full-text search and remote transfers. · Windows 11 开源文件管理器，支持独立分栏、文件名与全文搜索、快速预览、收纳和远程传输。",
+      "text": "FilesMate has no built-in AI. It provides local file tools through MCP. No external AI client is configured unless you choose one.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/DieDust/FilesMate"
+    },
+    "edenexplorer": {
+      "short": "🚀 Blazing-fast, fully open-source Windows 11 file explorer built in Rust. A modern, lightweight, high-performance replacement for File Explorer.",
+      "text": "EdenExplorer supports external Lua plugins through a separate eden-plugin-host process. Plugins are intended for integrations such as Everything Search ( without coupling external tools to EdenExplorer's main UI or Rust internals.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/mtucciarone/EdenExplorer"
+    },
+    "teka": {
+      "short": "Teka File Manager — a fast two-pane file manager for Windows in Rust: tabs, folder tree, search, sync, FTP/SFTP/WebDAV, cloud storage, scripting. UI in 6 languages.",
+      "text": "Available: en, pl, de, es, fr (Ukrainian is the source). To add a language, copy en.txt, replace en: with the language code, translate those lines, add the language to LANGS and its Windows language ID to systemlang in teka/src/i18n.rs. The test languagesmatchenglish checks that every language has all lines and the same {} placeholders. Corrections of the translations are welcome.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/BaeronGreg/teka"
+    },
+    "rustpaper": {
+      "short": "A fast, GPU-friendly live wallpaper and Windows customization engine, written in Rust. An open replacement for Lively Wallpaper and Wallpaper Engine.",
+      "text": "Live wallpapers for Windows that stay off your GPU. A 5 MB program, written in Rust, that dresses up the taskbar and your windows too.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/kagian2/rustpaper"
+    },
+    "bongocat": {
+      "short": "🐱 BongoCat — A cross-platform interactive desktop pet that brings fun to your desktop!",
+      "text": "BongoCat is a desktop companion for Windows and macOS. A Live2D cat lives on your screen, its eyes and paws follow your mouse, and it reacts to every key, mouse button and gamepad button you press. Bring your own models, move the window wherever you like, and it stays out of your way until you want it again.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/ayangweb/BongoCat"
+    },
+    "ecopaste": {
+      "short": "🎉跨平台的剪贴板管理工具 | Cross-platform clipboard management tool",
+      "text": "EcoPaste supports macOS 13 Ventura or later (Apple Silicon and Intel), Windows 10/11 (x64 and ARM64), and Linux (x64 and ARM64; GTK 4.14 or later; see the Linux notes below).",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/ayangweb/EcoPaste"
+    },
+    "magpie": {
+      "short": "A general-purpose window upscaler for Windows 10/11.",
+      "text": "Magpie is a lightweight window upscaling tool that comes equipped with a variety of efficient scaling algorithms and filters.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/Blinue/Magpie"
+    },
+    "arke": {
+      "short": "A fast, beautiful file explorer for Windows that never makes you wait. Built with Rust and GPUI.",
+      "text": "‡ A Windows share on a laptop over Wi-Fi (about 20 MB/s). Arke copies several files at once and asks for SMB compression, which helps text most; already compressed files gain less.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/Koimsurai/Arke"
+    },
+    "rustyfiles": {
+      "short": "A fast file manager for Windows and macOS that never freezes: tabs, dual panes, archives as folders, Quick Look-style previews. A File Explorer and Finder alternative written in Rust.",
+      "text": "Sigma File Manager starts in 346 ms; it can't be told which folder to open, so it has no row of its own. Measured on one machine (Ryzen 7 9800X3D, 32 GB, NVMe SSD, Windows 11): rustyfiles 1.1.5, Files 4.3 and Arke 0.12 on 2026-12-08; File Explorer (except the empty folder), Explorer++ and Double Commander on 2026-12-02. Memory is the private working set of the window's own process (Task Manager's figure); for apps with several processes it counts only that one.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/gelenmedya/rustyfiles"
+    },
+    "spacedrive": {
+      "short": "Spacedrive is an open source cross-platform file explorer, powered by a virtual distributed filesystem written in Rust.",
+      "text": "Spacedrive 2.0 Beta is planned for December 5, 2026. > > Beta commits to Spacedrive's data model and to preserving your library as > it evolves. The release makes self-owned storage practical across > your devices. It brings portable source indexes, private remote access, mounts, history, > and one API for people and software. beta.1 supports macOS and Linux; > Windows builds stay in the nightly. > > Nightly CLI and daemon builds are available now from the > nightly release. > They are unsigned, move with every push to main, and can break, so keep > backups of any library you point them at. See > Install a nightly. The beta will appear on the > releases page when > it ships.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/spacedriveapp/spacedrive"
+    },
+    "broot": {
+      "short": "A new way to see and navigate directory trees",
+      "text": "Broot is a better way to navigate directories, find files, and launch commands.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/Canop/broot"
+    },
+    "bat": {
+      "short": "A cat(1) clone with wings.",
+      "text": "The line numbers and Git modification markers in the output of bat can make it hard to copy the contents of a file. To prevent this, you can call bat with the -p/--plain option or simply pipe the output into xclip",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/sharkdp/bat"
+    },
+    "eza": {
+      "short": "A modern alternative to ls",
+      "text": "eza is a modern alternative for the venerable file-listing command-line program ls that ships with Unix and Linux operating systems, giving it more features and better defaults. It uses colours to distinguish file types and metadata. It knows about symlinks, extended attributes, and Git. And it’s small, fast, and just one single binary.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/eza-community/eza"
+    },
+    "ouch": {
+      "short": "Painless compression and decompression in the terminal",
+      "text": "Benchmark results are available here. Performance of compressing and decompressing Rust source code is measured and compared with Hyperfine. The values presented are the average (wall clock) elapsed time.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/ouch-org/ouch"
+    },
+    "nomino": {
+      "short": "Batch rename utility for developers",
+      "text": "On Windows, \\\\ must be used to separate path components in file paths because \\ is a special character in regular expressions.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/yaa110/nomino"
+    },
+    "ripgrep-all": {
+      "short": "rga: ripgrep, but also search in PDFs, E-Books, Office documents, zip, tar.gz, etc.",
+      "text": "rga is a line-oriented search tool that allows you to look for a regex in a multitude of file types. rga wraps the awesome [ripgrep] and enables it to search in pdf, docx, sqlite, jpg, movie subtitles (mkv, mp4), etc.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/phiresky/ripgrep-all"
+    },
+    "winproc-tui": {
+      "short": "A lightweight, blazing-fast process monitoring tool for Windows, featuring live system-wide and per-process resource metrics (including .NET runtime metrics), time-series analysis, and recording—built with Rust and Ratatui.",
+      "text": "winproc-tui is a fast, lightweight terminal process monitor for Windows 11, built with Rust and Ratatui.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/TX230/winproc-tui"
+    },
+    "bandwhich": {
+      "short": "Terminal bandwidth utilization tool",
+      "text": "This is a CLI utility for displaying current network utilization by process, connection and remote IP/hostname",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/imsnif/bandwhich"
+    },
+    "scaphandre": {
+      "short": "⚡ Energy consumption metrology agent. Let \"scaph\" dive and bring back the metrics that will help you make your systems and applications more sustainable !",
+      "text": "Scaphandre [skafɑ̃dʁ] is a metrology agent dedicated to electric power and energy consumption metrics. The goal of the project is to permit to any company or individual to measure the power consumption of its tech services and get this data in a convenient form, sending it through any monitoring or data analysis toolchain.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/hubblo-org/scaphandre"
+    },
+    "trippy": {
+      "short": "A network diagnostic tool",
+      "text": "Trippy combines the functionality of traceroute and ping and is designed to assist with the analysis of networking issues.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/fujiapple852/trippy"
+    },
+    "gping": {
+      "short": "Ping, but with a graph",
+      "text": "Ping, but with a graph",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория",
+      "source_url": "https://github.com/orf/gping"
+    },
+    "rustscan": {
+      "short": "🤖 The Modern Port Scanner 🤖",
+      "text": "Some antivirus programs flag RustScan as a \"hacktool\", \"riskware\" or \"potentially unwanted\" program because it is a port scanner. See Antivirus warnings for how to check your download and report a false positive.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/bee-san/RustScan"
+    },
+    "miniserve": {
+      "short": "🌟 For when you really just want to serve some files over HTTP right now!",
+      "text": "miniserve is a small, self-contained cross-platform CLI tool that allows you to just grab the binary and serve some file(s) via HTTP. Sometimes this is just a more practical and quick way than doing things properly.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/svenstaro/miniserve"
+    },
+    "rathole": {
+      "short": "A lightweight and high-performance reverse proxy for NAT traversal, written in Rust. An alternative to frp and ngrok.",
+      "text": "rathole, like frp and ngrok, can help to expose the service on the device behind the NAT to the Internet, via a server with a public IP.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/rathole-org/rathole"
+    },
+    "bore": {
+      "short": "🕳 bore is a simple CLI tool for making tunnels to localhost",
+      "text": "We also publish versioned Docker images for each release. The image is built for an AMD 64-bit architecture. They're tagged with the specific version and allow you to run the statically-linked bore binary from a minimal \"scratch\" container.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/ekzhang/bore"
+    },
+    "termlet": {
+      "short": "轻巧的 SSH 终端，AI 也能安全上手 · The lightweight SSH client your AI can safely use",
+      "text": "轻巧的 SSH 终端，AI 也能安全上手 · The lightweight SSH client your AI can safely use",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория",
+      "source_url": "https://github.com/termlet/termlet"
+    },
+    "lan-mouse": {
+      "short": "mouse & keyboard sharing via LAN",
+      "text": "Lan Mouse is a cross-platform mouse and keyboard sharing software similar to universal-control on Apple devices. It allows for using multiple PCs via a single set of mouse and keyboard. This is also known as a Software KVM switch.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/feschber/lan-mouse"
+    },
+    "flying-carpet": {
+      "short": "Cross-platform AirDrop. File transfer between Android, iOS, Linux, macOS, and Windows over ad hoc WiFi. No network infrastructure required, just two devices with WiFi chips (and optionally Bluetooth) in close range.",
+      "text": "Version 10 is a breaking change: devices running version 10 cannot transfer with version 9 or earlier — you'll get a version-mismatch message instead. Update Flying Carpet on every device you transfer between.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/spieglt/FlyingCarpet"
+    },
+    "rage": {
+      "short": "A simple, secure and modern file encryption tool (and Rust library) with small explicit keys, no config options, and UNIX-style composability.",
+      "text": "rage is a simple, modern, and secure file encryption tool, using the age format. It features small explicit keys, post-quantum support, no config options, and UNIX-style composability.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/str4d/rage"
+    },
+    "rpgp": {
+      "short": "OpenPGP implemented in pure Rust, permissively licensed",
+      "text": "rPGP is a pure Rust implementation of OpenPGP as specified in [RFC9580]. It supports the commonly used v4 formats, as well as the latest v6 key formats and AEAD encryption mechanisms. (All formats specified in the historical RFCs [RFC4880] and [RFC6637], including v3 keys and signatures, are supported as well.)",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/rpgp/rpgp"
+    },
+    "feroxbuster": {
+      "short": "A fast, simple, recursive content discovery tool written in Rust.",
+      "text": "Documentation has moved! &mdash; Instead of having a 1300 line README.md (sorry...), feroxbuster's documentation has moved to GitHub Pages. The move to hosting documentation on Pages should make it a LOT easier to find the information you're looking for, whatever that may be. Please check it out for anything you need beyond a quick-start. > > View the full documentation →",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/epi052/feroxbuster"
+    },
+    "zizmor": {
+      "short": "Static analysis for GitHub Actions (and more)",
+      "text": "zizmor is a static analysis tool for CI/CD systems.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/zizmorcore/zizmor"
+    },
+    "typos": {
+      "short": "Source code spell checker",
+      "text": "Does the file show up in typos --files? If not, check your config with typos --dump-config -. The [files] table controls how we walk files. If you are using files.extend-exclude, are you running into #593? If you are using files.ignore-vcs = true, is the file in your.gitignore but git tracks it anyways? Prefer allowing the file explicitly (see #909).",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/crate-ci/typos"
+    },
+    "zed": {
+      "short": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.",
+      "text": "If you’d like to financially support the project, you can do so via GitHub Sponsors. Sponsorships go directly to Zed Industries and are used as general company revenue. There are no perks or entitlements associated with sponsorship.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/zed-industries/zed"
+    },
+    "lapce": {
+      "short": "Lightning-fast and Powerful Code Editor written in Rust",
+      "text": "Lapce (IPA: /læps/) is written in pure Rust, with a UI in Floem. It is designed with Rope Science from the Xi-Editor, enabling lightning-fast computation, and leverages wgpu for rendering. More information about the features of Lapce can be found on the main website and user documentation can be found on GitBook.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/lapce/lapce"
+    },
+    "helix": {
+      "short": "A post-modern modal text editor.",
+      "text": "Discuss the project on the community Matrix Space (make sure to join #helix-editor:matrix.org if you're on a client that doesn't support Matrix Spaces yet).",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/helix-editor/helix"
+    },
+    "fresh": {
+      "short": "Terminal based IDE & text editor: easy, powerful and fast",
+      "text": "Fresh brings the intuitive UX of VS Code and Sublime Text to the terminal. Standard keybindings, full mouse support, menus, and a command palette — everything works the way you'd expect, right out of the box. No modes, no memorizing shortcuts.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/sinelaw/fresh"
+    },
+    "ox": {
+      "short": "The simple but flexible text editor",
+      "text": "Ox is a text editor that can be used to write everything from text to code.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/curlpipe/ox"
+    },
+    "ast-grep": {
+      "short": "⚡A CLI tool for code structural search, lint and rewriting. Written in Rust",
+      "text": "ast-grep is an abstract syntax tree based tool to search code by pattern code. Think of it as your old-friend grep, but matching AST nodes instead of text. You can write patterns as if you are writing ordinary code. It will match all code that has the same syntactical structure. You can use $ sign + upper case letters as a wildcard, e.g. $MATCH, to match any single AST node. Think of it as regular expression dot., except it is not textual.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/ast-grep/ast-grep"
+    },
+    "gitui": {
+      "short": "Blazing 💥 fast terminal-ui for git written in rust 🦀",
+      "text": "GitUI provides you with the user experience and comfort of a git GUI but right in your terminal while being portable, fast, free and opensource.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/gitui-org/gitui"
+    },
+    "jujutsu": {
+      "short": "A Git-compatible VCS that is both simple and powerful",
+      "text": "Jujutsu is a powerful version control system for software projects. You use it to get a copy of your code, track changes to the code, and finally publish those changes for others to see and use. It is designed from the ground up to be easy to use—whether you're new or experienced, working on brand new projects alone, or large scale software projects with large histories and teams.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/jj-vcs/jj"
+    },
+    "difftastic": {
+      "short": "a structural diff that understands syntax 🟥🟩",
+      "text": "Merging. AST merging is a hard problem that difftastic does not address. You might be interested in the mergiraf tool (\"merge giraffe\"), which does do AST merging.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/Wilfred/difftastic"
+    },
+    "gitoxide": {
+      "short": "A tasteful, lean, fast & safe pure Rust implementation of Git",
+      "text": "gitoxide is an implementation of git written in Rust for developing future-proof applications which strive for correctness and performance while providing a pleasant and unsurprising developer experience.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide"
+    },
+    "worktrunk": {
+      "short": "Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows",
+      "text": "December 2026: Worktrunk was released at the start of the year, and has quickly become the most popular git worktree manager. It's built with love (there's no slop!). Please let me know any frictions at all; I'm intensely focused on continuing to make Worktrunk excellent, and the biggest help is folks posting problems they perceive.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/max-sixty/worktrunk"
+    },
+    "just": {
+      "short": "🤖 Just a command runner",
+      "text": "just is a great, more robust alternative to npm scripts. If you want to include just in the dependencies of a Node.js application, just-install will install a local, platform-specific binary as part of the npm install command. This removes the need for every developer to install just independently using one of the processes mentioned above. After installation, the just command will work in npm scripts or with npx. It's great for teams who want to make the setup process for their project as easy as possible.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/casey/just"
+    },
+    "mise": {
+      "short": "dev tools, env vars, task runner",
+      "text": "Each part works without the others, so you can start with a single tool or task. A project that already has.nvmrc,.python-version, or another idiomatic version file can keep it: mise reads those files once you enable them.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/jdx/mise"
+    },
+    "uv": {
+      "short": "An extremely fast Python package and project manager, written in Rust.",
+      "text": "An extremely fast Python package and project manager, written in Rust.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/astral-sh/uv"
+    },
+    "ruff": {
+      "short": "An extremely fast Python linter and code formatter, written in Rust.",
+      "text": "Ruff aims to be orders of magnitude faster than alternative tools while integrating more functionality behind a single, common interface.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/astral-sh/ruff"
+    },
+    "deno": {
+      "short": "A modern runtime for JavaScript and TypeScript.",
+      "text": "Deno (/ˈdiːnoʊ/, pronounced dee-no) is a JavaScript, TypeScript, and WebAssembly runtime with secure defaults and a great developer experience. It's built on V8, Rust, and Tokio.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/denoland/deno"
+    },
+    "tokei": {
+      "short": "Count your code, quickly.",
+      "text": "Tokei is a program that displays statistics about your code. Tokei will show the number of files, total lines within those files and code, comments, and blanks grouped by language.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/XAMPPRocky/tokei"
+    },
+    "hyperfine": {
+      "short": "A command-line benchmarking tool",
+      "text": "Bencher is a continuous benchmarking tool that supports hyperfine to track benchmarks and catch performance regressions in CI.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/sharkdp/hyperfine"
+    },
+    "watchexec": {
+      "short": "Executes commands in response to file modifications",
+      "text": "watchexec is a simple, standalone tool that watches a path and runs a command whenever it detects modifications.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/watchexec/watchexec"
+    },
+    "pueue": {
+      "short": ":stars: Manage your shell commands.",
+      "text": "Pueue is a command-line task management tool for sequential and parallel execution of long-running tasks.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/Nukesor/pueue"
+    },
+    "mprocs": {
+      "short": "Process manager for dev and prod",
+      "text": "dekit is a process manager. It runs your project's tasks, such as servers, databases and workers, in development and in production.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/pvolok/dekit"
+    },
+    "sfsu": {
+      "short": "(WIP) A modern, and very very fast, implementation of Scoop",
+      "text": "Firstly, I want to create a Rust library to help interacting with Scoop from code. This library would allow for things like installing packages, running updates, etc. It will likely start by providing a function to get the Scoop install path, but hopefully over time it will grow into a fully fledged library, which is used internally by sfsu to interact with Scoop.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/winpax/sfsu"
+    },
+    "rscoop": {
+      "short": "Scoop GUI, modern, efficient and capable",
+      "text": "rScoop is a native Windows GUI for the Scoop package manager. It does not try to replace Scoop; it gives the CLI a faster, easier interface for everyday work.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/AmarBego/Rscoop"
+    },
+    "pake": {
+      "short": "Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.",
+      "text": "This repo is the free open-source Pake CLI, and pnpm install -g pake-cli installs only the CLI. The Pake desktop app has more features, is easier to use, and is a separate download.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/tw93/Pake"
+    },
+    "neovide": {
+      "short": "No Nonsense Neovim Client in Rust",
+      "text": "Neovide is maintained in spare time, so please be patient when asking for support. Depending on your question",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/neovide/neovide"
+    },
+    "turso-libsql": {
+      "short": "libSQL is a fork of SQLite that is both Open Source, and Open Contributions.",
+      "text": "libSQL is an open source, open contribution fork of SQLite, created and maintained by Turso.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/tursodatabase/libsql"
+    },
+    "vtracer": {
+      "short": "Raster to Vector Graphics Converter",
+      "text": "visioncortex VTracer is an open source software to convert raster images (like jpg & png) into vector graphics (svg). It can vectorize graphics and photographs and trace the curves to output compact vector files.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/visioncortex/vtracer"
+    },
+    "oxipng": {
+      "short": "Multithreaded PNG optimizer written in Rust",
+      "text": "Oxipng is a multithreaded lossless PNG/APNG compression optimizer. It can be used via a command-line interface or as a library in other Rust programs. It is fast and highly effective.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/oxipng/oxipng"
+    },
+    "wealthfolio": {
+      "short": "A beautiful, private, local-first personal finance tracker. Investments, net worth, spending, and simulations.",
+      "text": "Wealthfolio is an open-source, private portfolio tracker — investments, net worth, spending, and simulations. All your data is stored locally on your device: no cloud database, no account required, free forever.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/wealthfolio/wealthfolio"
+    },
+    "pomotroid": {
+      "short": ":tomato: Simple and visually-pleasing Pomodoro timer",
+      "text": "Pomotroid is a simple and configurable Pomodoro timer. It aims to provide a visually-pleasing and reliable way to track productivity using the Pomodoro Technique.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/Splode/pomotroid"
+    },
+    "kalker": {
+      "short": "Scientific calculator with math syntax that supports user-defined variables and functions, complex numbers, and estimation of derivatives and integrals",
+      "text": "Kalker is a calculator program/website that supports user-defined variables, functions, differentiation, and integration. It runs on Windows, macOS, Linux, Android, and in web browsers (with WebAssembly).",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/PaddiM8/kalker"
+    },
+    "fend": {
+      "short": "Arbitrary-precision unit-aware calculator",
+      "text": "fend is an arbitrary-precision unit-aware calculator.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/printfn/fend"
+    },
+    "bartib": {
+      "short": "A simple timetracker for the command line. It saves a log of all tracked activities as a plaintext file and allows you to create flexible reports.",
+      "text": "Bartib is an easy to use time tracking tool for the command line. It saves a log of all tracked activities as a plaintext file and allows you to create flexible reports.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/nikolassv/bartib"
+    },
+    "cc-switch": {
+      "short": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io",
+      "text": "Kimi K3.1 Pro is Moonshot AI's most capable 3T-class open-weight model to date, with a 1-million-token context window. Built on Kimi K3 with substantially larger post-training compute, it delivers consistent gains across coding, agentic workflows, 3D creation, and reasoning. CC Switch makes it easy to configure and switch to Kimi K3.1 Pro across agentic tools.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/farion1231/cc-switch"
+    },
+    "trek": {
+      "short": "Trek ADE: a free, open-source desktop app that runs Claude Code, Codex, OpenCode, Cursor, Copilot and any ACP agent, plus API and local models, side by side from one inbox. macOS, Windows and Linux. Native Rust + GPUI. Every agent. One trail.",
+      "text": "Trek ADE is a free native desktop app that runs your coding agents from one inbox: Claude Code, Codex, OpenCode, Cursor, Copilot, API and local models. It runs on macOS, Windows and Linux (a preview), with an iPhone companion and a remote for an Android phone’s browser.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/dokyit/Trek"
+    },
+    "waku": {
+      "short": "⚡ A native app for all your coding agents.",
+      "text": "Waku is a fast, native desktop app for working with local coding agents. It is built in Rust with GPUI and keeps projects, sessions, transcripts on your machine.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/egoist/waku"
+    },
+    "skills-manager": {
+      "short": "A lightweight desktop app to manage, sync, and organize AI agent skills across 50+ coding tools — Claude Code, Codex, Cursor, Copilot, Gemini CLI, and more.",
+      "text": "The library page offers a one-time setup: pick the agents that should be able to do it, and the app installs the manage-skills skill and deploys it to exactly those. Afterwards it is an ordinary library skill — adding or removing an agent is the + on its own card. No PATH setup is involved: the app publishes a copy of its CLI where agents look for it.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/xingkongliang/skills-manager"
+    },
+    "zeron": {
+      "short": "A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.",
+      "text": "A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория",
+      "source_url": "https://github.com/zeronsh/zeron"
+    },
+    "openagentd": {
+      "short": "Open-source desktop app for a local coding agent. Watch every tool call, diff, and terminal command. Bring your own models; sessions stay on your machine.",
+      "text": "OpenAgentd is an open-source coding agent that runs on your own computer and shows its work. Give it a folder and a task. It plans, reads, edits and runs your tests while you watch every tool call, every diff and what each turn cost. Use the models you already pay for, with your own keys, a ChatGPT sign-in, or a GitHub Copilot or Grok Build subscription. Follow along from your phone.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/lthoangg/OpenAgentd"
+    },
+    "goose": {
+      "short": "an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM",
+      "text": "oi-kit provides the reusable Rust components for building agents. goose is a complete agent built with oi-kit: use its desktop app or CLI, or make it the agent backend for your own application over ACP.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/aaif-goose/goose"
+    },
+    "pengyr": {
+      "short": "Local-first AI agent harness with 15 tools - QT6 desktop GUI, CLI, and web. High-performance Rust port.",
+      "text": "PengyR is an LLM agent that runs on your own machine. It defaults to a local server — Ollama's OpenAI-compatible port — and also speaks to llama.cpp, vLLM, LM Studio, or any hosted OpenAI-compatible API (OpenAI, Groq, OpenRouter). It gives the model 16 built-in tools to operate on your filesystem, inspect images, run code, search the web, and more — all with your approval.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/patw/PengyR"
+    },
+    "taurus-ai-shell": {
+      "short": "An agent harness that runs against any model provider, starting with local Ollama. Rust core, Tauri desktop app and CLI over one shared harness.",
+      "text": "One core, three frontends, one state directory. The desktop app, the taurus CLI and taurus acp inside your editor are the same agent. Host::runturn is the only place a turn gets assembled and run. A frontend holds no agent logic, just the way it asks you for permission and shows what happens. That means",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/Lukeus/taurus"
+    },
+    "pok-agent": {
+      "short": "POK-Agent: a Windows computer-use AI agent. A large model plans (System 2) and a small fast model acts on screen (System 1: JEV or local Laya). Repeated tasks become muscle memory, so the big model is called less every time. Local-first, voice and vision, Rust + Tauri, open source.",
+      "text": "POK-Agent is an autonomous general computer and coding harness built primarily for local models, with cloud bring-your-own-model (BYOM) support. The Rust-first Windows runtime has a shared CLI and Tauri dashboard, typed tools, risk-based approval, SQLite FTS5 memory, restricted coding subagents, and a deterministic model exam. Code, crates, and files use the short name pok-ai (for example pok-ai.toml), and app data lives under %LOCALAPPDATA%\\POK-Ai.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/Acekorneya/POK-Agent"
+    },
+    "ollama-gui": {
+      "short": "Ollama multi desktop GUI for agentic development (Linux, Windows and macOS).",
+      "text": "A local-first desktop GUI for Ollama, built with Tauri v2, React 19, TypeScript, and Tailwind. Chat with local models, run an agentic tool loop, connect MCP servers, edit files and run commands in a workspace, browse and test the web, ground answers in your own documents, and work with multi-format files — all running on your machine.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/janipasanen/ollamaGUI"
+    },
+    "jan": {
+      "short": "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer.",
+      "text": "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория",
+      "source_url": "https://github.com/janhq/jan"
+    },
+    "localmod": {
+      "short": "Use Ai Agents & Models locally on your computer",
+      "text": "LocalMOD is designed to feel like a normal app, but still give power users and developers deeper control when they need it.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/softodesign/localmod"
+    },
+    "openyoke": {
+      "short": "A private, local-first desktop app for chatting with open-source AI models via Ollama — with branching conversations you explore as a visual graph. No cloud, no accounts. macOS · Windows · Linux.",
+      "text": "OpenYoke is an open-source Ollama desktop GUI and private ChatGPT alternative. Run open models locally via Ollama — no accounts, nothing leaves your machine — or bring your own API key to chat with Claude, GPT, and Gemini when you want a frontier model. Manage models, chat with streaming responses, and branch any conversation into a tree you can navigate like a canvas.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/saicv8/openyoke"
+    },
+    "monolith": {
+      "short": "Local-first desktop AI agent client. BYOK multi-provider chat (OpenAI- and Anthropic-compatible), multi-agent collaboration, embedded local-model runtime, encrypted local credentials. Tauri 2 + React 19 + Rust.",
+      "text": "Local-first desktop AI agent client. BYOK multi-provider chat (OpenAI- and Anthropic-compatible), multi-agent collaboration, embedded local-model runtime, encrypted local credentials. Tauri 2 + React 19 + Rust.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория",
+      "source_url": "https://github.com/amine123max/Monolith"
+    },
+    "jarvis": {
+      "short": "JARvis brings secure, powerful agentic capabilities directly to your desktop. Unlike cloud-dependent AI tools, JARvis operates 100% locally on your machine",
+      "text": "JARvis is a local-first desktop AI agent platform built with Rust, Tauri v2, React, TypeScript, SQLite, and streaming LLM providers. The app is designed to run private local agents through Ollama while also supporting OpenAI-compatible premium model providers for higher capability workflows.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/Amanux7/Jarvis-Multiagent"
+    },
+    "llmfit": {
+      "short": "Hundreds of models & providers. One command to find what runs on your hardware.",
+      "text": "llmfit provides a multi-architecture Docker image (ghcr.io/alexsjones/llmfit) supporting both interactive CLI/TUI and headless Web UI / API server modes.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/AlexsJones/llmfit"
+    },
+    "llmserve": {
+      "short": "A simple TUI for serving local LLM models. Pick a model, pick a backend, serve it",
+      "text": "If you're like me, you've got dozens of GGUF and MLX models scattered across LM Studio, HuggingFace cache, and random directories — and you want to quickly spin one up with whichever inference engine happens to be installed. llmserve is the front door for that. It finds your models, finds your backends, and gets out of the way.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/AlexsJones/llmserve"
+    },
+    "aichat": {
+      "short": "All-in-one LLM CLI tool featuring Shell Assistant, Chat-REPL, RAG, AI Tools & Agents, with access to OpenAI, Claude, Gemini, Ollama, Groq, and more.",
+      "text": "AIChat is an all-in-one LLM CLI tool featuring Shell Assistant, CMD & REPL Mode, RAG, AI Tools & Agents, and More.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/sigoden/aichat"
+    },
+    "screenpipe": {
+      "short": "YC (S26) | Screenpipe finds the work worth automating | Continuously record computer work locally, discover recurring workflows, and hand the result to any agent you already use.",
+      "text": "screenpipe is a source-available application that records screen and audio locally and turns that history into searchable context, reviewed workflows and instructions for AI agents. Teams use it to find recurring work worth automating, check the source evidence, decide what runs, and hand the workflow to any agent or automation tool. Capture history is stored locally by default; optional cloud and team features can send data off-device. It is also a source-available alternative to Rewind.ai (now Limitless), Microsoft Recall, Granola, and Otter.ai for anyone looking for a rewind alternative, recall alternative, or a private local screen recorder with AI that they can audit.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/screenpipe/screenpipe"
+    },
+    "deepwiki-rs-litho": {
+      "short": "Turn code into clarity. Generate accurate technical docs and AI-ready context in minutes—perfectly structured for human teams and intelligent agents.",
+      "text": "💪🏻 High-performance AI-driven intelligent document generator (DeepWiki-like) built with Rust 📚 Automatically generates high quality Repo-Wiki for any codebase",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/sopaco/deepwiki-rs"
+    },
+    "wenlan": {
+      "short": "One brain for you, your team, and your agents. Like an LLM wiki, it turns notes and memories into pages that cite their sources, and it syncs rules and skills to your agents.",
+      "text": "Wenlan is a shared brain for you, your team and your AI agents. It is a free, open-source alternative to Notion and Obsidian, with the best of both: pages you can share with a team, kept as Markdown files on your computer.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/wenlan-app/wenlan"
+    },
+    "cliproxy-rs": {
+      "short": "Use DeepSeek, GLM, Kimi, OpenRouter and more in Codex CLI and Claude Code: one local endpoint, API translation, failover. Single Rust binary, CLIProxyAPI-compatible.",
+      "text": "cliproxy-rs is a Rust rewrite of CLIProxyAPI. It reads the same config.yaml and credential formats and implements the client routes and v8 Management API. Parity with CLIProxyAPI v8.0.35 is partial; PARITY.md has the counts and the upstream changes since then. CLIProxyAPI's README lists cliproxy-rs under More choices, its list of ports and projects inspired by it (read on 18 November 2026).",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/vayungodara/cliproxy-rs"
+    },
+    "zeroclaw": {
+      "short": "Fast, small, and fully autonomous AI personal assistant infrastructure, any OS, any platform — deploy anywhere, swap anything 🦀",
+      "text": "ZeroClaw is an agent runtime — a single Rust binary you configure and run. It talks to LLM providers (Anthropic, OpenAI, Ollama, and 20 others), reaches the world through 30+ channels (Discord, Telegram, Matrix, email, voice, webhooks, your own CLI), and acts through tools (shell, browser, HTTP, hardware, custom MCP servers). Everything runs on your machine, with your keys, in your workspace.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/zeroclaw-labs/zeroclaw"
+    },
+    "ollama": {
+      "short": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+      "text": "SwiftChat, Enchanted, Maid, Ollama App, Reins, and ConfiChat listed above also support mobile platforms.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/ollama/ollama"
+    },
+    "opencode": {
+      "short": "The open source coding agent.",
+      "text": "Also included is a general subagent for complex searches and multistep tasks. This is used internally and can be invoked using @general in messages.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/anomalyco/opencode"
+    },
+    "llama-cpp": {
+      "short": "LLM inference in C/C++",
+      "text": "The main goal of llama.cpp is to enable LLM (and MLLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware - locally and in the cloud.",
+      "source_kind": "github",
+      "source_label": "GitHub: описание репозитория и фрагмент README",
+      "source_url": "https://github.com/ggml-org/llama.cpp"
+    },
+    "warp": {
+      "short": "Warp is an agentic development environment, born out of the terminal.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/warpdotdev/warp"
+    },
+    "mcfly": {
+      "short": "Fly through your shell history. Great Scott!",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/cantino/mcfly"
+    },
+    "tealdeer": {
+      "short": "A very fast implementation of tldr in Rust.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/tealdeer-rs/tealdeer"
+    },
+    "pebrel": {
+      "short": "A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Kuddev/pebrel"
+    },
+    "psmux": {
+      "short": "Tmux on Windows Powershell - tmux for PowerShell, Windows Terminal, cmd.exe. Includes psmux, pmux, and tmux commands. This is native High-Performance Tmux designed for Windows in Rust 🦀",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/psmux/psmux"
+    },
+    "brush": {
+      "short": "🐚bash/POSIX-compatible shell implemented in Rust 🦀",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/reubeno/brush"
+    },
+    "sheprd": {
+      "short": "Native client for Herdr on macOS, Linux, and Windows, built with Rust and GPUI. View terminal sessions, workspaces, Git worktrees, and agent activity through your local Herdr daemon.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/sheprd-labs/sheprd"
+    },
+    "tty7": {
+      "short": "The terminal that outlives its window. Shells survive quitting the app, agents can drive other agents, and remote machines work the same way. Pure Rust, GPU-rendered.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/l0ng-ai/tty7"
+    },
+    "omnyssh": {
+      "short": "Fast, open-source SSH client and server manager for macOS, Windows and Linux. Desktop GUI and terminal TUI with a live metrics dashboard, tabbed terminal, SFTP file manager, port forwarding, one-click SSH keys and snippets. Built in Rust.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/timhartmann7/omnyssh"
+    },
+    "intellishell": {
+      "short": "This is a handler running on top of the Bash shell that implements real-time command history completion from a drop-down list.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/Lifailon/intellishell"
+    },
+    "shellrs": {
+      "short": "ShellRS is a powerful shell implemented in Rust. It supports advance command execution, piping, redirection, and this enhanced shell properly handle opening applications, executing commands with elevated privileges.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/JeninSutradhar/ShellRS"
+    },
+    "oryxis": {
+      "short": "Rust SSH Client & Terminal Emulator with an encrypted vault, SFTP, port forwarding, cloud discovery, and P2P sync. Windows, macOS, Linux.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/wilsonglasser/oryxis"
+    },
+    "rssh": {
+      "short": "An SSH tool dedicated to addressing all pain points · (macOS/Windows/Linux/Android/iOS/ohos(mobile&pc))",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/rssh-org/rssh"
+    },
+    "myxterm": {
+      "short": "Free, open-source SSH client and connection manager for macOS, Windows and Linux: SSH, SFTP, FTP, S3, RDP (also through a gateway and on several monitors), VNC, Telnet and serial in tabs, with tunnels, host monitor, containers and imports from MobaXterm, PuTTY and SecureCRT. No account, no telemetry. MyXterm 1.0 is the stable release.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/adramelech/MyXterm"
+    },
+    "hatoba": {
+      "short": "Open-source desktop SSH client with an AI assistant and end-to-end encrypted sync through your own Cloudflare account or server",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/scarletkc/Hatoba"
+    },
+    "thinkterm": {
+      "short": "A modern terminal with a built-in multiplexer: close it and your sessions keep running. Run shells and tons of AI agents across your machines, then pick them up from desktop, browser, TUI and more. Written in Rust with no UI framework: interface drawn straight on the GPU. No Electron, GPUI or webview.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/RoversX/ThinkTerm"
+    },
+    "reach": {
+      "short": "A modern, cross-platform SSH client and remote server management tool. Tabbed terminals, SFTP file browser, port forwarding, system monitoring, AI assistant, encrypted vault, Ansible & OpenTofu automation, serial console. Free and open-source PuTTY/MobaXterm/Termius alternative for Windows, macOS, Linux & Android. Built with Rust + Tauri.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/alexandrosnt/Reach"
+    },
+    "switchshuttle": {
+      "short": "SwitchShuttle is a cross-platform system tray application that allows users to run predefined commands in various terminal applications. It supports macOS, Windows, and Linux, offering a simple and customizable way to manage and execute your frequently used commands.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/s00d/switchshuttle"
+    },
+    "tern": {
+      "short": "⌥ Terminal with the workspace wired in. Built by Stencil Labs.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/stencil-hq/tern"
+    },
+    "trinidad-head": {
+      "short": "A terminal written from scratch in Rust for Windows and macOS: glass windows with a neon glow, a color per window, and AI-agent friendly.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/nicedreamzapp/trinidad-head"
+    },
+    "clash-verge": {
+      "short": "A Clash GUI based on tauri. Supports Windows, macOS and Linux.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/zzzgydi/clash-verge"
+    },
+    "rustnet": {
+      "short": "See which apps are talking to the internet, where your traffic goes, and when connections break, all from your terminal.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/domcyrus/rustnet"
+    },
+    "simple-http-server": {
+      "short": "Simple http server in Rust (Windows/Mac/Linux)",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/TheWaWaR/simple-http-server"
+    },
+    "kftray": {
+      "short": "kubectl port-forward manager and reverse tunnel (ngrok-like) for exposing local  services publicly, with TLS termination, HTTP traffic inspection, UDP forwarding,  multi-hop proxy routing through k8s clusters, stateful config via filesystem or  git - GUI and TUI available",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/hcavarsan/kftray"
+    },
+    "nostr-vpn": {
+      "short": "Open-source Tailscale alternative and private mesh VPN for humans and agents. Local keys, signed enrollment, no provider account or control server.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/mmalmi/nostr-vpn"
+    },
+    "siteone-crawler": {
+      "short": "SiteOne Crawler is a cross-platform website crawler and analyzer for SEO, security, accessibility, and performance optimization—ideal for developers, DevOps, QA engineers, and consultants. Supports Windows, macOS, and Linux (x64 and arm64).",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/janreges/siteone-crawler"
+    },
+    "zephyr": {
+      "short": "Zephyr: A modern, lightweight, and secure Mihomo / Clash Meta GUI client built with Tauri and Rust.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Juwan-Hwang/Zephyr"
+    },
+    "http": {
+      "short": "Host These Things Please - a basic http server for hosting a folder fast and simply",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/thecoshman/http"
+    },
+    "crossbow": {
+      "short": "Proxy Client",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Richard-Zhang1019/Crossbow"
+    },
+    "tunnet": {
+      "short": "A modern, cross-platform proxy client based on Tauri and sing-box.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/shafreeck/Tunnet"
+    },
+    "sping": {
+      "short": "A modern, cross-platform ping with real-time diagnostics, network context, quality scoring, and multi-target monitoring.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/LambdaBytes/sping"
+    },
+    "whilo-trace": {
+      "short": "Open-source alternative to PingPlotter and WinMTR: per-hop packet loss and latency for several hosts at once, live timelines, 30 days of history or more, the route on a world map and a report for your ISP. Windows, Linux, macOS.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Whilo-Labs/whilo-trace"
+    },
+    "clash-of-rust": {
+      "short": "原生界面的 mihomo 代理客户端（Rust + Slint），支持 Windows、macOS、Linux 和 Android。关窗即释放界面内存，支持应用分流与网络检测 | Native mihomo proxy client for Windows, macOS, Linux and Android. Frees UI memory when closed, with per-app routing and network checks",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Fu021/Clash-of-Rust"
+    },
+    "moonproxy-desktop": {
+      "short": "MoonProxy Desktop - Cross-platform FRP desktop client (frpc GUI) for macOS and Windows. NAT traversal / intranet penetration made simple. Open-source (MIT). Built with Tauri v2 + Vue 3 + Rust.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/MoonProxyHQ/moonproxy-desktop"
+    },
+    "unifly": {
+      "short": "🌐 UniFi network management CLI and TUI for humans and agents",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/hyperb1iss/unifly"
+    },
+    "neohtop": {
+      "short": "💪🏻 Blazing-fast system monitoring for your desktop (built with Rust, Tauri & Svelte)",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Abdenasser/neohtop"
+    },
+    "disktree": {
+      "short": "A treemap for finding and removing what fills your disk, for Omarchy. Rust + GPUI.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/tobi/disktree"
+    },
+    "pik": {
+      "short": "Process Interactive Kill",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/jacek-kurlit/pik"
+    },
+    "diskwatch": {
+      "short": "Read-only disk diagnostics in your terminal. Inspect activity, capacity, health and busy files.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/matthart1983/diskwatch"
+    },
+    "ddh": {
+      "short": "A fast duplicate file finder",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/darakian/ddh"
+    },
+    "orbit": {
+      "short": "Package manager and build system for VHDL, Verilog, and SystemVerilog",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/chaseruskin/orbit"
+    },
+    "rigtop": {
+      "short": "System monitor for workstations, laptops and NAS — terminal UI and native GUI, many hosts over SSH. A btop alternative.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/akivajp/rigtop"
+    },
+    "ssd-sentinel": {
+      "short": "Free, open-source SSD & HDD health monitoring, SMART diagnostics, disk benchmarking and NTFS file recovery for Windows. An alternative to CrystalDiskInfo and Hard Disk Sentinel.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/yuefdev/ssd-sentinel"
+    },
+    "cleaner": {
+      "short": "Fastest disk space usage analyzer / cleaner like ncdu for Windows, Mac, Linux, Freebsd x64 and ARM",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/vyrti/cleaner"
+    },
+    "winappmigrator": {
+      "short": "Move installed Windows programs to a new PC, even from a dead drive or an old Windows 7/8/10 PC, when the installer is gone. Packs files, registry, services and runtimes into one hash-checked installer.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/RandyNorthrup/WinAppMigrator"
+    },
+    "ebb": {
+      "short": "Open-source disk cleaner for macOS, Windows & Linux. Free space without deleting (clones, compression), safe cleanups with undo, honest speed-up, and an MCP server so your AI can help. CleanMyMac / Mint alternative.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/ege-arhan/ebb"
+    },
+    "omniget": {
+      "short": "The original OmniGet. Free downloader for YouTube, music and the courses you bought (Hotmart, Udemy, Kiwify), and a local MCP server so Claude Code, Codex and Cursor can use your logged-in accounts, built-in browser and files. Open source, for Windows, macOS and Linux.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/tonhowtf/omniget"
+    },
+    "open-video-downloader": {
+      "short": "Open-Source Video Downloader for multitude of Sources - Youtube, Dailymotion, Vimeo",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/Ascalonic/Open-Video-Downloader"
+    },
+    "fluxdown": {
+      "short": "Rust 驱动的多协议下载管理器，支持 HTTP/FTP/BitTorrent 磁力链接及 HLS/DASH 流媒体，智能多线程加速与浏览器无缝集成。精美界面，极致性能，永久免费，零广告。",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/zerx-lab/FluxDown"
+    },
+    "giga-grabber": {
+      "short": "A very fast and relatively stable Mega downloader",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/chanderlud/giga-grabber"
+    },
+    "risuko": {
+      "short": "A full-featured download manager.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/YueMiyuki/Risuko"
+    },
+    "mossdl": {
+      "short": "Download anything, from anywhere, at full speed. #1 benchmarked open-source Rust download manager (87+ file hosts, 3,000+ yt-dlp/gallery-dl sites, pure-Rust RAR/7z, WireGuard) for Win/Mac/Linux.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/alecvs3/MossDL"
+    },
+    "multron-download-manager": {
+      "short": "Free, open-source download manager and IDM alternative for Windows, macOS and Linux. Multi-connection downloads, YouTube and video downloads (yt-dlp), torrents and magnet links, browser extension for Chrome, Firefox and Edge. Built with Rust and Tauri.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Multron-Community/Multron-Download-Manager"
+    },
+    "delta": {
+      "short": "An interface for git, diff, blame, grep/ripgrep, and local code review",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/dandavison/delta"
+    },
+    "git-cliff": {
+      "short": "A highly customizable Changelog Generator that follows Conventional Commit specifications ⛰️ ",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/orhun/git-cliff"
+    },
+    "onefetch": {
+      "short": "Command-line Git information tool",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/o2sh/onefetch"
+    },
+    "prek": {
+      "short": "⚡ A fast Git hook manager written in Rust, designed as a drop-in alternative to pre-commit, reimagined.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/j178/prek"
+    },
+    "gitlogue": {
+      "short": "A cinematic Git commit replay tool for the terminal, turning your Git history into a living, animated story.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/unhappychoice/gitlogue"
+    },
+    "tuicr": {
+      "short": "a code review TUI with vim keybindings",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/agavra/tuicr"
+    },
+    "gitql": {
+      "short": "💊 A git query language",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/filhodanuvem/gitql"
+    },
+    "oxker": {
+      "short": "A simple tui to view & control docker containers ",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/mrjackwills/oxker"
+    },
+    "scooter": {
+      "short": "Interactive find-and-replace in the terminal",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/thomasschafer/scooter"
+    },
+    "jet-pilot": {
+      "short": "A beautiful, native Kubernetes desktop client. Every cluster and cloud account in one place. Free and open source, no account, no telemetry.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/unxsist/jet-pilot"
+    },
+    "gfold": {
+      "short": "CLI tool to help keep track of your Git repositories, written in Rust",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/nickgerace/gfold"
+    },
+    "glab-tui": {
+      "short": "A terminal user interface (TUI) for GitLab/GitHub, built on top of glab/gh. Browse issues, merge requests, pipelines, runners, and releases without leaving your terminal.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/rcieri/glab-tui"
+    },
+    "gitdesktop": {
+      "short": "AI-native, keyboard-first Git desktop client combining GitHub Desktop's ease with advanced Git, PR, issue, discussion, Actions, and notification management; integrates GitLab, Bitbucket, Jira, agentic workflows, multi-provider AI, CLI-first privacy, and self-updating via Tauri + React",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/theBGuy/GitDesktop"
+    },
+    "deadbranch": {
+      "short": "Clean up stale git branches safely.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/armgabrielyan/deadbranch"
+    },
+    "gitwig": {
+      "short": "Fast, keyboard-driven multi-repo Terminal Git UI (TUI) built in Rust — a SourceTree and lazygit alternative",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/tareqmy/gitwig"
+    },
+    "dofigen": {
+      "short": "Dofigen is a Dockerfile generator using a simplified description in YAML or JSON format",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/lenra-io/dofigen"
+    },
+    "reflex": {
+      "short": "Reflex - The instant, code-aware local search engine.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/reflex-search/reflex"
+    },
+    "easyalias": {
+      "short": "Automate repetitive terminal workflows with a GUI, global hotkeys and scheduling and manage aliases",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/hannesgnann-hub/easyalias"
+    },
+    "stonesvn": {
+      "short": "Our goal is to build the most intuitive SVN client for macOS. Review diffs, stash individual changes, and choose exactly what to commit. Open source and also available on Windows and Linux.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/firzen/StoneSVN"
+    },
+    "gitscry": {
+      "short": "Local Git history intelligence for developers and coding agents — find precedents, explain code, trace regressions, and discover related tests.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/WodenJay/GitScry"
+    },
+    "openidea": {
+      "short": "Open-source IDE with a workspace for running coding agents in parallel. Code intelligence, debugger, Git, database and HTTP clients for 60+ languages. Built in Rust for macOS, Windows and Linux.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/l0ng-ai/openidea"
+    },
+    "edit": {
+      "short": "We all edit.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/microsoft/edit"
+    },
+    "sidex": {
+      "short": "VS Code rebuilt on Tauri. Same architecture, 96% smaller. Made by Kendall Booker",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Sidenai/sidex"
+    },
+    "kibi": {
+      "short": "A text editor in ≤1024 lines of code, written in Rust",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/ilai-deutel/kibi"
+    },
+    "athas": {
+      "short": "A lightweight, cross-platform code editor, written in Rust and drawn by the GPU with GPUI, with Git support, AI agents, vim keybindings.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/athasdev/athas"
+    },
+    "servo": {
+      "short": "Servo aims to empower developers with a lightweight, high-performance alternative for embedding web technologies in applications.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/servo/servo"
+    },
+    "servo-fetch": {
+      "short": "A self-contained browser engine that fetches, renders, and extracts web content as Markdown, JSON, or screenshots — no Chromium, no API key, no setup.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/konippi/servo-fetch"
+    },
+    "tarn": {
+      "short": "A web browser with its own engine in Rust, built to use little memory. Per-tab memory limits, sandboxed sites, WebAssembly, WebGL and video. A Wikipedia page takes about 60 MB, where Chrome needs over 400.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/x7/tarn"
+    },
+    "mdowser": {
+      "short": "🌐 MDowser: The Markdown Browser. 🔐 The Markdown web, rendered natively. 🚀 A fast, lightweight, cross-platform browser for https and local Markdown files, with no webview or JavaScript execution.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/MDowser/MDowser"
+    },
+    "rustcast": {
+      "short": "An open source alternative to raycast, in rust!! (retired)",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/MystikoLab/rustcast"
+    },
+    "smabar": {
+      "short": "Your app dock. Extendable with your own plugins. Linux, Windows, macOS (beta).",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/PleasePrompto/smabar"
+    },
+    "obdium": {
+      "short": "OBDium. The free, open-source on-board diagnostics software. Where silence falls, truth rises.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/provrb/obdium"
+    },
+    "kbt": {
+      "short": "Keyboard tester in terminal",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/bloznelis/kbt"
+    },
+    "glass": {
+      "short": "Low-latency remote desktop for macOS, Windows and Linux. Control your computer from an iPad or any browser with ~20 ms delay. Free, open source, no app to install. curl -fsSL glassdesk.dev | sh",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Ntarasiuk/glass"
+    },
+    "comchan": {
+      "short": "A Blazingly Fast Minimal Serial Monitor with serial plottter TUI and more",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Vaishnav-Sabari-Girish/ComChan"
+    },
+    "yakc": {
+      "short": "Yet Another Key Caster — a fast, native, cross-platform key & mouse click visualizer for streamers, presenters and developers. Built with Rust + Tauri.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/iammodev/YAKC"
+    },
+    "magicinput": {
+      "short": "Share a keyboard, mouse and clipboard between two Macs or a Mac and a Windows PC over your local network. No account or internet connection required. Free for personal use.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/betoxf/Magicinput"
+    },
+    "clickless": {
+      "short": "Keyboard-driven pointer navigation tool in Rust using on-screen target grids and system hooks for mouseless cursor control",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/smresponsibilities/clickless"
+    },
+    "hoptodesk": {
+      "short": "HopToDesk is a multiplatform app that enables remote desktop sharing of screens and remote access to your machine.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/chunhualiu/hoptodesk"
+    },
+    "uutils-coreutils": {
+      "short": "Cross-platform Rust rewrite of the GNU coreutils",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/uutils/coreutils"
+    },
+    "lsd": {
+      "short": "The next gen ls command",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/lsd-rs/lsd"
+    },
+    "hexyl": {
+      "short": "A command-line hex viewer",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/sharkdp/hexyl"
+    },
+    "tailspin": {
+      "short": "🌀 A log file highlighter",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/bensadeh/tailspin"
+    },
+    "lap": {
+      "short": "An offline-first photo manager for large local libraries",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/julyx10/lap"
+    },
+    "mcat": {
+      "short": "Terminal image, video, PDF, and Markdown viewer",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Skardyy/mcat"
+    },
+    "chipmunk": {
+      "short": "log analysis tool",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/esrlabs/chipmunk"
+    },
+    "fuc": {
+      "short": "Modern, performance focused unix commands",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/SUPERCILEX/fuc"
+    },
+    "crabz": {
+      "short": "Like pigz, but rust",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/sstadick/crabz"
+    },
+    "qrtool": {
+      "short": "A command-line utility for encoding and decoding QR code",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/sorairolake/qrtool"
+    },
+    "flipfile": {
+      "short": "flipfile lives on your desktop as a single glass circle. Drag files onto it, a ring of formats opens around it, and you drop on the one you want. The converted file appears next to the original. Nothing is uploaded: every conversion runs locally on your machine.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/wcksnrdn/flipfile"
+    },
+    "panoply": {
+      "short": "Every file tool in one open-source app. PDF, image, video, audio, OCR and ID photos, on your device, offline, with nothing uploaded.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/anzal1/panoply"
+    },
+    "grex": {
+      "short": "A command-line tool and Rust library with Python bindings for generating regular expressions from user-provided test cases",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/pemistahl/grex"
+    },
+    "skim": {
+      "short": "Fuzzy Finder in rust!",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/skim-rs/skim"
+    },
+    "pastel": {
+      "short": "A command-line tool to generate, analyze, convert and manipulate colors",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/sharkdp/pastel"
+    },
+    "television": {
+      "short": "A very fast, portable and hackable fuzzy finder.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/alexpasmantier/television"
+    },
+    "jnv": {
+      "short": "Interactive JSON filter using jq",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/ynqa/jnv"
+    },
+    "mq": {
+      "short": "A jq-like Markdown query language for command-line processing",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/harehare/mq"
+    },
+    "sig": {
+      "short": "Interactive grep (for streaming)",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/ynqa/sig"
+    },
+    "hck": {
+      "short": "A sharp cut(1) clone.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/sstadick/hck"
+    },
+    "jsongrep": {
+      "short": "A path query language for JSON, YAML, TOML, and other serialization formats.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/micahkepe/jsongrep"
+    },
+    "rust-parallel": {
+      "short": "Fast command line app in rust/tokio to run commands in parallel.  Similar interface to GNU parallel or xargs plus useful features.  Listed in Awesome Rust utilities.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/aaronriekenberg/rust-parallel"
+    },
+    "rgx": {
+      "short": "regex101 for the terminal — real-time matching, 3 engines, capture groups, replace mode, syntax highlighting, plain-English explanations, undo/redo, mouse support. Written in Rust.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/brevity1swos/rgx"
+    },
+    "logu": {
+      "short": "Extract patterns from unstructured log messages",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/ynqa/logu"
+    },
+    "flectar-mail": {
+      "short": "Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/flectar/mail"
+    },
+    "dayapp": {
+      "short": "A hyper-minimal tasks, notes and goals superapp for macOS, Windows and Linux",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/faraz-35/dayapp"
+    },
+    "ferrite": {
+      "short": "A fast, lightweight text editor for Markdown, JSON, YAML, and TOML files. Built with Rust and egui for a native, responsive experience.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/OlaProeis/Ferrite"
+    },
+    "solomd": {
+      "short": "Free open-source Typora & Obsidian alternative (~15 MB, Tauri/Rust). Pure WYSIWYG, whole-note mindmap, tldraw/Excalidraw whiteboards, 5-platform E2EE sync, 9-format export, local AI & 16-tool MCP server.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/zhitongblog/solomd"
+    },
+    "oleafly": {
+      "short": "LaTeX, Typst, Quarto, Calpin and Markdown editor with live collaboration and AI agents. Open-source Scientific Research Writing IDE and Overleaf alternative for Mac, Windows, Linux and Web.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/Oleafly/Oleafly"
+    },
+    "textus": {
+      "short": "The next-generation Integrated Writing Environment: documents, AI and plugins side by side. AI keeps your ink flowing; you hold the pen. Free and open source for macOS, Windows, Linux, Android and iOS.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/CatVinci-Studio/Textus"
+    },
+    "velotype": {
+      "short": "Write at the speed of thought – Velotype is a high-performance native Markdown editor built with Rust and GPUI.⚡",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/manyougz/velotype"
+    },
+    "rucola": {
+      "short": "Terminal-based markdown note manager.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Linus-Mussmaecher/rucola"
+    },
+    "knovum": {
+      "short": "A local-first AI knowledge workspace that turns scattered notes, PDFs and recordings into connected knowledge, cited answers and finished work.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/madebyzan/knovum"
+    },
+    "tingo": {
+      "short": "Tingo 听过 · 开源 AI 会议纪要（Mac / Windows）。本地录音转文字，区分说话人，录音不上传。用 Ollama 离线生成会议纪要和待办，点时间戳回听会议记录。附语音转文字实测、说话人识别教程、免费会议纪要软件选型和飞书妙记开源替代指南。Open-source AI meeting notes for Windows & macOS. Local transcription, speaker diarization, timestamps.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/tancheng33/tingo"
+    },
+    "tisty": {
+      "short": "🦫 Shared working memory for you and your AI agent: Markdown notes, documents and tasks on your disk, for Windows and macOS. It works without an agent too, the traditional way. Local MCP server for GitHub Copilot, Claude Code, Codex and Cursor. Open source, no account.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/rgment-dev/Tisty"
+    },
+    "backtickle": {
+      "short": "Free, open-source Markdown editor and viewer for macOS, Windows and Linux. GitHub, Obsidian, Pandoc and Quarto flavors, math, Mermaid, PDF and Word export. Private: no telemetry, nothing runs.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/masud90/backtickle"
+    },
+    "rewrite": {
+      "short": "Rewrite any text. Edit any document. Make AI drafts read as human, fix grammar, and edit Word, LaTeX and PDF files. Free, with no account and no word limit.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/SamratDuttaOfficial/Rewrite"
+    },
+    "openecraft": {
+      "short": "Open source electrical CAE editor in Rust: schematics, reports and panel layout in 3D, for desktop and web",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/nilres/OpenECraft"
+    },
+    "tuxedo": {
+      "short": "A fast, keyboard-driven terminal UI for todo.txt.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/webstonehq/tuxedo"
+    },
+    "cookcli": {
+      "short": "Recipe Management CLI + embedded web-server in one binary",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/cooklang/cookcli"
+    },
+    "woxi": {
+      "short": "Wolfram Language / Mathematica reimplementation in Rust (Wolfram oxidized)",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/ad-si/Woxi"
+    },
+    "myagents": {
+      "short": "Local-first personal AI assistant workbench & autonomous task system (Apache-2.0, Tauri 2). Zero-token conditional tasks, Claude/Codex/Antigravity/DeepSeek handoff, IM sync & AgentNet. 本地优先开源个人 AI 助理工作台。",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/hAcKlyc/MyAgents"
+    },
+    "mirador": {
+      "short": "An opinionated personal dashboard for your terminal — world clocks, calendar and agenda, weather, tasks, notes, markets and live system metrics in a tab you leave open all day. Rust + ratatui.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/jchultarsky/mirador"
+    },
+    "rust-kanban": {
+      "short": "A kanban board for the terminal built with ❤️ in Rust",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/yashs662/rust_kanban"
+    },
+    "lokalbot": {
+      "short": "Local-first AI meeting notes, screen recall, dictation, autocomplete, and read-only MCP for macOS, Windows, Linux, iOS, and Android. Free and open source (GPLv3).",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/stevyhacker/LokalBot"
+    },
+    "clickpulse": {
+      "short": "Track your keyboard and mouse activity, visualize your daily productivity.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/endNone/ClickPulse"
+    },
+    "restguard": {
+      "short": "Open-source break reminder for Windows, macOS & Linux that actually makes you rest. Enforced breaks, skip during meeting, 4 MB. A Stretchly / Workrave alternative built with Rust + Tauri.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/HansTanzi/RestGuard"
+    },
+    "photocraft": {
+      "short": "PhotoCraft: An open-source photo editor written from scratch in pure Rust",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/storytold/photocraft"
+    },
+    "artcraft": {
+      "short": "ArtCraft is an intentional crafting engine for artists, designers, and filmmakers",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/storytold/artcraft"
+    },
+    "lightcraft": {
+      "short": "LightCraft: An open-source non-destructive photo editor written from scratch in pure Rust",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/storytold/lightcraft"
+    },
+    "vectorcraft": {
+      "short": "VectorCraft: An open-source vector art tool written from scratch in pure Rust",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/storytold/vectorcraft"
+    },
+    "effectcraft": {
+      "short": "EffectCraft: An open-source motion graphics and compositing tool written from scratch in pure Rust",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/storytold/effectcraft"
+    },
+    "cadcraft": {
+      "short": "CADCraft: computer-aided design and drafting — an open-source, clean-room CAD application in pure Rust",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/storytold/cadcraft"
+    },
+    "rawmakase": {
+      "short": "📸 Free and fast RAW photo editor for Linux, macOS, and Windows.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/pch/rawmakase"
+    },
+    "autoshade": {
+      "short": "AI-assisted RAW photo developer.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/skymanbp/autoshade"
+    },
+    "darkly": {
+      "short": "Forbidden Editor for Artists 😈",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/darkly-art/darkly"
+    },
+    "papercraft": {
+      "short": "A native notebook and handwriting studio built in pure Rust — pressure-aware ink, PDF annotation, WebAssembly support, and optional self-hosted sync.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Alyx-Labs/papercraft"
+    },
+    "lumerist": {
+      "short": "Edit much faster in Adobe Lightroom Classic: hold a key, then turn the mouse wheel or swipe on the trackpad. macOS and Windows, free and open source.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/ziago/Lumerist"
+    },
+    "fotollection": {
+      "short": "Free, offline app to cull a trip's photos and print them: best shots, retro date stamp, Lightroom presets and LUTs, print-size crops. Rust core. macOS, Windows, Linux.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/hoangphi01/fotollection"
+    },
+    "nuclear": {
+      "short": "Streaming music player that finds free music for you",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/nukeop/nuclear"
+    },
+    "spotifast": {
+      "short": "Spotify, native and fast. One lightweight Rust app for your whole library, local playback, and Spotify Connect on Linux, macOS, and Windows.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/crmne/spotifast"
+    },
+    "boxplayer": {
+      "short": "BoxPlayer - 聚合网盘管理+影视聚合 支持 Windows Linux iOS macOS tvOS Android",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/gaozhangmin/boxplayer"
+    },
+    "spotify-player": {
+      "short": "A Spotify player in the terminal with full feature parity",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/aome510/spotify-player"
+    },
+    "ncspot": {
+      "short": "Cross-platform ncurses Spotify client written in Rust, inspired by ncmpc and the likes.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/hrkfdn/ncspot"
+    },
+    "ytm-rs": {
+      "short": "Native YouTube Music & SoundCloud desktop client in Rust",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/TamBTDev/ytm-rs"
+    },
+    "polaris": {
+      "short": "Polaris is a music streaming application, designed to let you enjoy your music collection from any computer or mobile device.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/agersant/polaris"
+    },
+    "limusic": {
+      "short": "Feature rich, native desktop, YouTube Music client.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/SimoHypers/limusic"
+    },
+    "termusic": {
+      "short": "Music Player TUI written in Rust",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/tramhao/termusic"
+    },
+    "spotatui": {
+      "short": "Open-source music player for the desktop and the terminal. Spotify with one sign-in and no developer app, plus YouTube, local files, Subsonic/Navidrome, radio and Qobuz in one queue. Written in Rust.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/LargeModGames/spotatui"
+    },
+    "pinepods": {
+      "short": "Pinepods is a complete podcast management system that allows you to play, download, and keep track of podcasts you enjoy. All self hosted and enjoyed on your own server!",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/madeofpendletonwool/PinePods"
+    },
+    "audioscript": {
+      "short": "[讯飞同传]免费平替——离线实时翻译转写与双语悬浮字幕：监听麦克风、应用、系统音频，国际会议、外语播客、游戏语音、生肉影视实时字幕；转写支持离线人声分离、声纹与术语字典。Offline real-time transcription, floating subtitles, and a local meeting transcript library with offline speaker separation.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/niyongsheng/AudioScript"
+    },
+    "speakoflow": {
+      "short": "Free, open-source offline voice dictation for Windows, macOS, and Linux. A Wispr Flow alternative with an AI assistant that can read your screen on request and answer questions.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/AbhishekBarali/SpeakoFlow"
+    },
+    "azzurro": {
+      "short": "An open-source controller for BluOS players — Bluesound, NAD and PSB — for Linux, macOS and Windows",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/jzbz/azzurro"
+    },
+    "voltip": {
+      "short": "Push-to-talk voice typing for Windows, macOS, Linux and Android. On-device or cloud speech recognition, AI polish with presets, a dictionary, rules and scenes, long recordings with subtitles; the phone works on its own or pairs end-to-end encrypted as the computer's microphone and keyboard.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/sunerpy/voltip"
+    },
+    "vidmerger": {
+      "short": "📼 Merge video & audio files via CLI",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/tgotwig/vidmerger"
+    },
+    "frame-player": {
+      "short": "A video player for Windows and macOS built on Tauri 2 and libmpv: local files, links, torrent streaming with a built-in catalog, casting to Chromecast and DLNA televisions, and watching together in sync — with an unusual amount of attention to detail.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/frameplayer/frame-player"
+    },
+    "streamtop": {
+      "short": "Terminal monitor for live HLS, DASH, and IPTV streams. Wire probes, TR 101 290, SCTE-35, Prometheus and OpenTelemetry metrics. Rust CLI and TUI.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Jorji49/streamtop"
+    },
+    "tubetui": {
+      "short": "YouTube, your local videos & music and P2P (eD2k) downloads in the terminal (Rust + ratatui + mpv): tabs, video embedded in kitty, subscriptions, playlists, history with resume, downloads, SponsorBlock, comments, managed aMule daemon.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/polblancoo/tubetui"
+    },
+    "miniter": {
+      "short": "An easy-to-use non-linear video editor for clip concatination and trimming (web will be slower, but does export)",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/mlm-games/Miniter"
+    },
+    "zenith": {
+      "short": "Zenith - sort of like top or htop but with zoom-able charts, CPU, GPU, network, and disk usage",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/bvaisvil/zenith"
+    },
+    "vocalcode-community": {
+      "short": "Free, local-first dictation and meeting notes for CPU desktops. Windows and Apple-silicon Mac. AGPL-3.0-only.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/wudaming00/vocalcode-community"
+    },
+    "turso": {
+      "short": "A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/tursodatabase/turso"
+    },
+    "locus": {
+      "short": "A fast, smooth database client for Windows. Built with Rust and GPUI.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/sao-coding/locus"
+    },
+    "scythe": {
+      "short": "SQL as a first-class language: formatting, linting, security auditing and pre-commit hooks for your .sql files, plus type-safe code generation for 10 languages across 10 databases.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Goldziher/scythe"
+    },
+    "dbine": {
+      "short": "DBine database manager: a free desktop app for 140+ SQL, NoSQL and vector databases and cloud services, with notebooks, schema & data compare, cross-engine migration, a local AI assistant, an MCP server and encrypted cloud sync. Rust + Tauri.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/addlayer-io/dbine"
+    },
+    "tickrs": {
+      "short": "Realtime ticker data in your terminal 📈",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/tarkah/tickrs"
+    },
+    "longbridge-terminal": {
+      "short": "AI-native CLI for the Longbridge trading platform with real-time market data, portfolio, and trading...",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/longbridge/longbridge-terminal"
+    },
+    "alphai": {
+      "short": "Open-source, Bloomberg-style stock dashboard for the terminal: live quotes and candlestick charts next to AI-scored news, SEC Form 4 insider filings and earnings reads from AlphAI. One Rust binary on ratatui.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/makeev/alphai-tui"
+    },
+    "mythmanday": {
+      "short": "🧙‍♂️ 独立开发者与顾问的商业对账神器：终结月末手搓 Excel 噩梦，开会扯皮/Git成果自动变凭据，内置削峰填谷等4大合同引擎。Local-first timesheet & smart contract billing platform for devs. Turn parallel work & meetings into auditable man-days. (Rust + Tauri 2.0)",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/ljl8086/mythmanday"
+    },
+    "arnis": {
+      "short": "Generate any location from the real world in Minecraft with a high level of detail.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/louis-e/arnis"
+    },
+    "gittype": {
+      "short": "A CLI code-typing game that turns your source code into typing challenges",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/unhappychoice/gittype"
+    },
+    "zemeroth": {
+      "short": "😠⚔️😈 A minimalistic 2D turn-based tactical game in Rust",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/ozkriff/zemeroth"
+    },
+    "ferium": {
+      "short": "Fast and multi-source CLI program for managing Minecraft mods and modpacks from Modrinth, CurseForge, and GitHub Releases",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/gorilla-devs/ferium"
+    },
+    "doukutsu-rs": {
+      "short": "A faithful and open-source remake of Cave Story's engine written in Rust",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/doukutsu-rs/doukutsu-rs"
+    },
+    "chess-tui": {
+      "short": "Play chess in any terminal. Rust TUI, Stockfish, Lichess.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/thomas-mauran/chess-tui"
+    },
+    "tetro-tui": {
+      "short": "Terminal-based but modern tetromino-stacking game that is customizable and cross-platform",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Strophox/tetro-tui"
+    },
+    "heronite": {
+      "short": "Fast, Beautiful game launcher for Windows and Linux, built in Rust. Steam, Epic, GOG and emulators in one library",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/RafaelGoulartB/Heronite"
+    },
+    "rusted-ruins": {
+      "short": "Extensible open world rogue like game with pixel art. Players can explore the wilderness and ruins.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/garkimasera/rusted-ruins"
+    },
+    "opengmk": {
+      "short": "A rewrite of the GameMaker Classic engine runners with additional tooling",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/OpenGMK/OpenGMK"
+    },
+    "rustzx": {
+      "short": "ZX Spectrum emulator written in Rust",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/rustzx/rustzx"
+    },
+    "hyperspeedcube": {
+      "short": "Modern, beginner-friendly 3D and 4D Rubik's cube simulator",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/HactarCE/Hyperspeedcube"
+    },
+    "opencombat": {
+      "short": "Real-time tactics games themed around World War II.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/buxx/OpenCombat"
+    },
+    "gaia-maker": {
+      "short": "Planet and terraforming simulation game written in Rust",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/garkimasera/gaia-maker"
+    },
+    "herdr": {
+      "short": "the runtime your coding agents live on",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/herdrdev/herdr"
+    },
+    "meetily": {
+      "short": "Privacy-first AI meeting note taker for Windows, macOS and Linux. Free, open source (MIT). On-device Whisper/Parakeet transcription and speaker diarization, no meeting bot. Open-source alternative to Granola, Otter and Fireflies. https://meetily.ai",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Zackriya-Solutions/meetily"
+    },
+    "vibe": {
+      "short": "Transcribe on your own!",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/thewh1teagle/vibe"
+    },
+    "koharu": {
+      "short": "ML-powered manga translator, written in Rust.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/koharu-rs/koharu"
+    },
+    "wake": {
+      "short": "All your AI agent sessions in one place — browse, search, resume. Rust + GPUI.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/iAmCorey/Wake"
+    },
+    "thclaws": {
+      "short": "Open-source AI agent harness in native Rust — GUI, CLI, headless, and webapp from one binary. Multi-provider, MCP, skills, plugins, agent teams.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/thClaws/thClaws"
+    },
+    "thinkwatch-lite": {
+      "short": "Local gateway for Claude Code, Codex and other AI clients on macOS, Windows and Linux: switch upstreams without touching clients, keep API keys from relays, cut off malicious tool calls, trace every request.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/ThinkWatchProject/ThinkWatch-Lite"
+    },
+    "ai-usagebar": {
+      "short": "Rust-based waybar widget to monitor status of Claude, GPT, GLM, OpenRouter plans/credits - inspired by claudebar/codexbar",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/akitaonrails/ai-usagebar"
+    },
+    "paperpilot": {
+      "short": "Zero-cloud PDF & document toolkit with a pure-Rust backend — 100+ local tools for Desktop, Web/WASM, CLI, MCP, and Python.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/KrushnaVardhanReddy/PaperPilot"
+    },
+    "hcom": {
+      "short": "CLI for coding agents in different terminals to message, inspect and control each other. Claude Code, Codex, OpenCode, Pi, Antigravity, Grok, Copilot, Hermes and more.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/aannoo/hcom"
+    },
+    "octomind": {
+      "short": "Open-source AI coding agent and agent runtime: one binary, any model, MCP-native. Runs in terminal, CI, or as a daemon.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Muvon/octomind"
+    },
+    "runner": {
+      "short": "Where terminal agents work together. Claude Code, Codex, Copilot CLI and pi on the same task, in one mission, each keeping its own TUI in a real terminal.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/yicheng47/runner"
+    },
+    "pixtuoid": {
+      "short": "A cozy pixel office where your AI coding agents come to life.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/pixtuoid/pixtuoid"
+    },
+    "models": {
+      "short": "TUI and CLI for browsing models.dev, benchmarks, coding agents, and statuses for AI providers.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/reyamira/models"
+    },
+    "ai-canvas": {
+      "short": "Codex-integrated infinite canvas for AI image generation, annotation, and iterative editing.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/binghe1980/AI-Canvas"
+    },
+    "metis": {
+      "short": "Metis is a coding agent that boosts AI/LLM coding performance by 50% QQ群: 801193315",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/Wholiver/metis"
+    },
+    "mixdog": {
+      "short": "Open-source desktop coding agent where a lead model plans and cheaper models handle search, edits and review.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/tribgames/mixdog"
+    },
+    "devo": {
+      "short": "A self-improving agent. Tested on DeepSeek, Qwen, Kimi, GLM models. Supports MCP,  Skills.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/7df-lab/devo"
+    },
+    "antigravity-switch": {
+      "short": "Lightweight cross-platform menubar app for Google Antigravity — multi-account switcher, quota dashboard, live context & tok/s monitor, token usage stats, and No-TUN proxy launcher.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/AnnaSuSu/antigravity-switch"
+    },
+    "rovai": {
+      "short": "Desktop and web workspace for lasting teams of coding agents, with shared conversations, task delegation, and collaborative memory.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/murray17/rovai-ai"
+    },
+    "terrain": {
+      "short": "AI-native engineering environment management that makes your codebase agent-ready.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/sopaco/terrain"
+    },
+    "pi-gpui": {
+      "short": "A native GUI for the pi coding agent, built with Rust and GPUI. For macOS, Linux and Windows (beta).",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/bytesbay/pi-gpui"
+    },
+    "llmtrim": {
+      "short": "Local proxy that compresses your LLM API requests so you pay less, with no change to the answers. Trims wasted tokens from prompts, history, tool output, and code before they're sent: -31% input / -74% output, measured live. Any provider, no extra model calls. Also an MCP server and embeddable library (Rust, Python, Ruby, Kotlin, Swift, JS/TS).",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/fkiene/llmtrim"
+    },
+    "socai": {
+      "short": "Agent that actually understands social platforms. Fast. Precise. Deep.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/socai-io/socai"
+    },
+    "toolport": {
+      "short": "One setup for every coding agent. Check agent configs, plaintext secrets, drift, skills, and token usage with npx @toolport/cli, plus a local MCP gateway and desktop app.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/btsouth/toolport"
+    },
+    "antiburn": {
+      "short": "Fast, free local checks to reduce your token burn. Helps you avoid limits by checking for: sessions too deep, models too powerful, caching broken, unused tools/MCPs/skills, and many more.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/antiburn/antiburn"
+    },
+    "garden-desk": {
+      "short": "Private AI on premise",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/Private-Garden-Labs/garden-desk"
+    },
+    "toktrack": {
+      "short": "Ultra-fast token & cost tracker for LLM Token Usage (e.g. Claude Code)",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/mag123c/toktrack"
+    },
+    "supercov": {
+      "short": "Code verification for coding agents. A free, open-source CLI to measure coverage, find missing tests, and check whether your tests catch changes.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/supercorp-ai/supercov"
+    },
+    "aisw": {
+      "short": "AI Switcher (aisw) - Switch between multiple Claude Code, Codex CLI and Antigravity CLI accounts in one command. Named profile manager for AI coding agents.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/burakdede/aisw"
+    },
+    "swarmy": {
+      "short": "Real-time analytics dashboard for coding agents in your terminal: Claude Code, OpenAI Codex and Google Antigravity together. Every agent and subagent live, history, API-equivalent spend, weekly limits per project, worktrees, a login vault. Local only, read-only, one static binary.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/koorchik/swarmy"
+    },
+    "dsh-studio": {
+      "short": "DeepSeek Harness 原生桌面端 · Linux / macOS / Windows · Rust + Tauri",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Moresyl/dsh-studio"
+    },
+    "future-os": {
+      "short": "One AI agent, everywhere you work — terminal, desktop, mobile, and your chat apps. Rust core.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/futuregene/future-os"
+    },
+    "cowork-forge": {
+      "short": "AI-powered software development system that automates the entire lifecycle from requirements analysis to code delivery through specialized agent collaboration.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/sopaco/cowork-forge"
+    },
+    "runx": {
+      "short": "the governed runtime for agent skill workflows, off the leash but on the record",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/runxhq/runx"
+    },
+    "martty": {
+      "short": "Unified Harness TUI (ACP client). Self-Improvement TUI plugin of DeepSeek Harness. Everything Here Is Also A Plugin. ",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/openma-ai/Martty"
+    },
+    "codealong": {
+      "short": "Every coding agent you run, in one window: a free, open-source app for macOS and Linux for Claude Code, Codex, OpenCode, Antigravity and Cursor, across your accounts and machines.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/codealong/codealong"
+    },
+    "synapscli": {
+      "short": "A terminal-native AI agent runtime built in Rust. Interactive chat, parallel agent orchestration, and autonomous supervision.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/HaseebKhalid1507/SynapsCLI"
+    },
+    "hippoxos": {
+      "short": "A native LLM operating system, make LLM the operating system interpretation layer.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/HippoxHQ/hippoxOS"
+    },
+    "platypus": {
+      "short": "Self-hosted AI Agents for your whole team — on your infrastructure, your models, around the clock.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (вероятный кандидат)",
+      "source_url": "https://github.com/willdady/platypus"
+    },
+    "unterm": {
+      "short": "Pure-Rust GPU terminal & local-first agent runtime for Claude Code, Codex & Agy CLI. Zero-jump scrollback (+38% faster), 165 MCP tools, Git worktree fleets, secret-isolated connectors & LAN/Tailscale mobile approvals. MIT, $0.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/zhitongblog/unterm"
+    },
+    "evir": {
+      "short": "A clean, local-first AI agent powered by your own models.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/z-Zihan/Evir"
+    },
+    "diypets": {
+      "short": "Lightweight (~7.8 MB RAM) cross-platform desktop mascot engine in Rust with Multi-Pet Herd Mode, 2D/SVG Studio, and native Claude/Cursor MCP server.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/smresponsibilities/diypets"
+    },
+    "hyperconsciousness": {
+      "short": "iCloud for agents. An encrypted, permissioned knowledge layer for humans and agents.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/louis030195/hyperconsciousness"
+    },
+    "seshbuddy": {
+      "short": "Your desktop companion and session explorer for AI coding agents (Claude Code, Codex, Gemini, Antigravity, WorkBuddy, DSH, and more).",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/huangy7/seshbuddy"
+    },
+    "pinkcode": {
+      "short": "Desktop GUI for Grok Build: multi-session task board, live timeline, workspace browser, permission management, and usage dashboard.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/3xian/PinkCode"
+    },
+    "codex-quota-dot": {
+      "short": "Codex CLI & Desktop quota at a glance. Floating widget for Windows/macOS with remaining quota, weekly limits & reset times. 轻量配额悬浮球。",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Silvren/codex-quota-dot"
+    },
+    "margin": {
+      "short": "Margin tracks Claude Code and OpenAI Codex usage limits across accounts. A quiet menu bar and system tray app for macOS and Windows.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/Abulkosim/margin"
+    },
+    "vagus": {
+      "short": "A local-first desktop workspace for Claude Code, Codex, OpenCode, Pi, Qoder CLI, and ZCode. Follow agent work live and review code changes turn by turn.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/versot/Vagus"
+    },
+    "claudebar": {
+      "short": "Claude usage monitor for your Windows tray — session & weekly limits, cost, glassmorphism UI. Rust + Tauri.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/daybigo/ClaudeBar"
+    },
+    "ai-agent-launcher": {
+      "short": "Modern cross-platform desktop process manager for AI Agents & local services (macOS · Windows · Linux). Built with Tauri v2, Vue 3 & Rust.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/XRSec/AI-Agent-Launcher"
+    },
+    "biome": {
+      "short": "A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.",
+      "source_kind": "candidate_github",
+      "source_label": "GitHub: описание найденного репозитория (кандидат)",
+      "source_url": "https://github.com/biomejs/biome"
+    }
+  }
+}

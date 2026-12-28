@@ -51,6 +51,8 @@ import type {
 
 export const SUPPORTED_SCHEMA_VERSION = '0.1.0-draft';
 const PACKAGES_SCHEMA_VERSION = '0.1.0-draft';
+/** Типы пакетов, которые App Hub умеет устанавливать (остальные не делают приложение установимым). */
+const INSTALLABLE_KINDS = ['portable_zip', 'portable_exe', 'exe', 'msi'];
 const SETTINGS_KEY = 'apphub.settings';
 const PREVIEW_DOWNLOAD_KEY = 'apphub.previewDownload';
 const DEFAULT_SETTINGS: UiSettings = { theme: 'system' };
@@ -235,14 +237,25 @@ export async function browserReloadCatalog(): Promise<CatalogSyncResult> {
   };
 }
 
+/** В каталоге и поиске видны только записи, для которых есть устанавливаемый пакет. */
+async function visibleCatalogApps(data: LoadedCatalog) {
+  const { packages } = await loadPackagesBase();
+  const ids = new Set(
+    packages.filter((item) => INSTALLABLE_KINDS.includes(item.kind)).map((item) => item.app_id),
+  );
+  return data.manifest.apps.filter((app) => ids.has(app.id));
+}
+
 export async function browserGetOverview(): Promise<CatalogOverview> {
   const data = await ensureLoaded();
-  return getOverviewLocal(data.manifest.apps, compatTargetFromSystem(browserSystemInfo()));
+  const apps = await visibleCatalogApps(data);
+  return getOverviewLocal(apps, compatTargetFromSystem(browserSystemInfo()));
 }
 
 export async function browserSearchCatalog(query: CatalogQuery): Promise<CatalogSearchResult> {
   const data = await ensureLoaded();
-  return searchCatalogLocal(data.manifest.apps, query, compatTargetFromSystem(browserSystemInfo()));
+  const apps = await visibleCatalogApps(data);
+  return searchCatalogLocal(apps, query, compatTargetFromSystem(browserSystemInfo()));
 }
 
 export async function browserGetApp(id: string): Promise<CatalogItem | null> {
@@ -755,8 +768,6 @@ async function appInfoFor(appId: string, fallback: string): Promise<{ name: stri
     return { name: fallback, flags: [] };
   }
 }
-
-const INSTALLABLE_KINDS = ['portable_zip', 'portable_exe', 'exe', 'msi'];
 
 function isPortableKind(kind: string): boolean {
   return kind === 'portable_zip' || kind === 'portable_exe';

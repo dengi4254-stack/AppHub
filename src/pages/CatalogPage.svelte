@@ -280,8 +280,9 @@
     <div>
       <h1>Каталог</h1>
       <p>
-        Черновик каталога Edition 2{app.meta ? ` · ${app.meta.catalog_version}` : ''} · всего записей:
-        {app.meta?.stats.records ?? '—'} · поиск и фильтры выполняет ядро каталога
+        Черновик каталога Edition 2{app.meta ? ` · ${app.meta.catalog_version}` : ''} · доступно для
+        установки: {facets?.total ?? '—'} из {app.meta?.stats.records ?? '—'} записей каталога · записи
+        без пакетов скрыты из каталога и поиска · поиск и фильтры выполняет ядро каталога
         {app.meta?.storage === 'sqlite' ? ' (SQLite)' : ' (браузерный предпросмотр)'}
       </p>
     </div>
@@ -328,7 +329,7 @@
         onclick={() => toggleStatus('')}
         aria-pressed={filters.status === ''}
       >
-        Все <span class="c">{facets?.total ?? app.meta?.stats.records ?? 0}</span>
+        Все <span class="c">{facets?.total ?? 0}</span>
       </button>
       {#each statusOptions as option (option.key)}
         <button
@@ -467,7 +468,7 @@
   </div>
 
   <p class="list-note" aria-live="polite">
-    Найдено: <b>{total}</b> из {app.meta?.stats.records ?? facets?.total ?? 0}
+    Найдено: <b>{total}</b> из {facets?.total ?? 0} доступных для установки
     {#if hasActiveFilters}
       <span class="active-note">· фильтры активны</span>
     {/if}

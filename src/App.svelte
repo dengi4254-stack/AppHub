@@ -74,7 +74,7 @@
 <div class="shell">
   <Sidebar
     routeName={route.name}
-    catalogCount={app.meta?.stats.records ?? 0}
+    catalogCount={app.overview?.facets.total ?? app.meta?.stats.records ?? 0}
     queueCount={queueCount}
   />
 

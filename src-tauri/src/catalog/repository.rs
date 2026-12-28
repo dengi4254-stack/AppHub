@@ -19,7 +19,7 @@ use rusqlite::types::Value;
 use rusqlite::{params, params_from_iter, Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 pub const DEFAULT_PAGE_SIZE: u32 = 48;
@@ -517,12 +517,43 @@ fn order_by_sql(sort: &Option<String>) -> &'static str {
     }
 }
 
+fn sql_string_literal(value: &str) -> String {
+    format!("'{}'", value.replace('\'', "''"))
+}
+
+/// SQL-условие «значение входит в разрешённый набор идентификаторов».
+/// `None` — без ограничения; пустой набор — ни одной записи.
+fn allowed_condition(expr: &str, allowed: Option<&BTreeSet<String>>) -> Option<String> {
+    match allowed {
+        None => None,
+        Some(ids) if ids.is_empty() => Some("1 = 0".to_string()),
+        Some(ids) => Some(format!(
+            "{expr} IN ({})",
+            ids.iter()
+                .map(|id| sql_string_literal(id))
+                .collect::<Vec<_>>()
+                .join(", ")
+        )),
+    }
+}
+
 /// Поиск и фильтрация каталога. Фильтр совместимости считается по текущей
 /// ОС; фасеты — по всему каталогу (сколько записей в каждом значении).
 pub fn search(
     conn: &Connection,
     query: &CatalogQuery,
     target: &CompatTarget,
+) -> Result<CatalogSearchResult, String> {
+    search_visible(conn, query, target, None)
+}
+
+/// То же, что [`search`], но с ограничением набора видимых записей каталога
+/// (например, только приложения с пакетами в индексе).
+pub fn search_visible(
+    conn: &Connection,
+    query: &CatalogQuery,
+    target: &CompatTarget,
+    allowed: Option<&BTreeSet<String>>,
 ) -> Result<CatalogSearchResult, String> {
     let mut clauses: Vec<String> = Vec::new();
     let mut values: Vec<Value> = Vec::new();
@@ -622,6 +653,9 @@ pub fn search(
         );
     }
 
+    if let Some(condition) = allowed_condition("apps.id", allowed) {
+        clauses.push(condition);
+    }
     let where_sql = if clauses.is_empty() {
         String::new()
     } else {
@@ -675,7 +709,7 @@ pub fn search(
         .skip(offset as usize)
         .take(limit as usize)
         .collect();
-    let facets = compute_facets(conn, target)?;
+    let facets = compute_facets_visible(conn, target, allowed)?;
     Ok(CatalogSearchResult {
         items,
         total,
@@ -738,60 +772,88 @@ fn fetch_records(conn: &Connection, sql: &str) -> Result<Vec<AppRecord>, String>
 
 /// Фасеты по всему каталогу: сколько записей в каждом значении фильтров.
 pub fn compute_facets(conn: &Connection, target: &CompatTarget) -> Result<CatalogFacets, String> {
+    compute_facets_visible(conn, target, None)
+}
+
+fn facet_count_sql(conn: &Connection, sql: &str) -> Result<Vec<FacetCount>, String> {
+    let mut stmt = conn.prepare(sql).map_err(db_err)?;
+    let rows = stmt
+        .query_map([], |row| Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?)))
+        .map_err(db_err)?;
+    let mut out = Vec::new();
+    for row in rows {
+        let (value, count) = row.map_err(db_err)?;
+        out.push(FacetCount {
+            value,
+            count: count.max(0) as u32,
+        });
+    }
+    Ok(out)
+}
+
+/// Фасеты с ограничением набора видимых записей каталога.
+pub fn compute_facets_visible(
+    conn: &Connection,
+    target: &CompatTarget,
+    allowed: Option<&BTreeSet<String>>,
+) -> Result<CatalogFacets, String> {
+    let apps_where = allowed_condition("id", allowed)
+        .map(|condition| format!(" WHERE {condition}"))
+        .unwrap_or_default();
     let total: i64 = conn
-        .query_row("SELECT COUNT(*) FROM apps", [], |row| row.get(0))
+        .query_row(&format!("SELECT COUNT(*) FROM apps{apps_where}"), [], |row| row.get(0))
         .map_err(db_err)?;
 
-    let record_types_map = group_counts(conn, "SELECT record_type, COUNT(*) FROM apps GROUP BY record_type")?;
-    let verification_map =
-        group_counts(conn, "SELECT verification_status, COUNT(*) FROM apps GROUP BY verification_status")?;
-    let link_map = group_counts(conn, "SELECT link_status, COUNT(*) FROM apps GROUP BY link_status")?;
-    let risk_map = group_counts(conn, "SELECT risk, COUNT(*) FROM apps GROUP BY risk")?;
-    let free_map = group_counts(conn, "SELECT free_status, COUNT(*) FROM apps GROUP BY free_status")?;
+    let record_types_map = group_counts(
+        conn,
+        &format!("SELECT record_type, COUNT(*) FROM apps{apps_where} GROUP BY record_type"),
+    )?;
+    let verification_map = group_counts(
+        conn,
+        &format!("SELECT verification_status, COUNT(*) FROM apps{apps_where} GROUP BY verification_status"),
+    )?;
+    let link_map = group_counts(
+        conn,
+        &format!("SELECT link_status, COUNT(*) FROM apps{apps_where} GROUP BY link_status"),
+    )?;
+    let risk_map = group_counts(
+        conn,
+        &format!("SELECT risk, COUNT(*) FROM apps{apps_where} GROUP BY risk"),
+    )?;
+    let free_map = group_counts(
+        conn,
+        &format!("SELECT free_status, COUNT(*) FROM apps{apps_where} GROUP BY free_status"),
+    )?;
     let maturity_map = group_counts(
         conn,
-        &format!("SELECT {MATURITY_BUCKET_SQL}, COUNT(*) FROM apps GROUP BY 1"),
+        &format!("SELECT {MATURITY_BUCKET_SQL}, COUNT(*) FROM apps{apps_where} GROUP BY 1"),
     )?;
     let license_map = group_counts(
         conn,
-        "SELECT CASE WHEN license = '' THEN 'unknown' ELSE license END, COUNT(*) FROM apps GROUP BY 1",
+        &format!(
+            "SELECT CASE WHEN license = '' THEN 'unknown' ELSE license END, COUNT(*) FROM apps{apps_where} GROUP BY 1"
+        ),
     )?;
 
-    let categories: Vec<FacetCount> = {
-        let mut stmt = conn
-            .prepare("SELECT category, COUNT(*) FROM app_categories GROUP BY category ORDER BY COUNT(*) DESC, category ASC")
-            .map_err(db_err)?;
-        let rows = stmt
-            .query_map([], |row| Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?)))
-            .map_err(db_err)?;
-        let mut out = Vec::new();
-        for row in rows {
-            let (value, count) = row.map_err(db_err)?;
-            out.push(FacetCount {
-                value,
-                count: count.max(0) as u32,
-            });
-        }
-        out
-    };
+    let categories = facet_count_sql(
+        conn,
+        &match allowed_condition("c.app_id", allowed) {
+            Some(condition) => format!(
+                "SELECT c.category, COUNT(*) FROM app_categories c WHERE {condition} GROUP BY c.category ORDER BY COUNT(*) DESC, c.category ASC"
+            ),
+            None => "SELECT category, COUNT(*) FROM app_categories GROUP BY category ORDER BY COUNT(*) DESC, category ASC".to_string(),
+        },
+    )?;
 
-    let flags: Vec<FacetCount> = {
-        let mut stmt = conn
-            .prepare("SELECT flag, COUNT(*) FROM app_review_flags GROUP BY flag ORDER BY COUNT(*) DESC, flag ASC")
-            .map_err(db_err)?;
-        let rows = stmt
-            .query_map([], |row| Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?)))
-            .map_err(db_err)?;
-        let mut out = Vec::new();
-        for row in rows {
-            let (value, count) = row.map_err(db_err)?;
-            out.push(FacetCount {
-                value,
-                count: count.max(0) as u32,
-            });
-        }
-        out
-    };
+    let flags = facet_count_sql(
+        conn,
+        &match allowed_condition("f.app_id", allowed) {
+            Some(condition) => format!(
+                "SELECT f.flag, COUNT(*) FROM app_review_flags f WHERE {condition} GROUP BY f.flag ORDER BY COUNT(*) DESC, f.flag ASC"
+            ),
+            None => "SELECT flag, COUNT(*) FROM app_review_flags GROUP BY flag ORDER BY COUNT(*) DESC, flag ASC".to_string(),
+        },
+    )?;
 
     // Лицензии: известные — по убыванию количества, «unknown» — в конце.
     let mut licenses: Vec<FacetCount> = license_map
@@ -810,9 +872,9 @@ pub fn compute_facets(conn: &Connection, target: &CompatTarget) -> Result<Catalo
         });
     }
 
-    // Совместимость считается по каждой записи для текущей системы.
+    // Совместимость считается по каждой видимой записи для текущей системы.
     let mut compat_map: BTreeMap<String, u32> = BTreeMap::new();
-    for app in fetch_records(conn, "SELECT record_json FROM apps")? {
+    for app in fetch_records(conn, &format!("SELECT record_json FROM apps{apps_where}"))? {
         let status = compat::evaluate(&app, target).status;
         *compat_map.entry(status.code().to_string()).or_insert(0) += 1;
     }
@@ -835,13 +897,23 @@ pub fn compute_facets(conn: &Connection, target: &CompatTarget) -> Result<Catalo
 
 /// Категории каталога с количеством записей и примерами (по 3 названия).
 pub fn list_categories(conn: &Connection) -> Result<Vec<CategoryInfo>, String> {
-    let mut stmt = conn
-        .prepare(
-            "SELECT c.category, a.name FROM app_categories c \
-             JOIN apps a ON a.id = c.app_id \
-             ORDER BY c.category ASC, a.catalog_order ASC",
-        )
-        .map_err(db_err)?;
+    list_categories_visible(conn, None)
+}
+
+/// Категории каталога с учётом ограничения видимых записей.
+pub fn list_categories_visible(
+    conn: &Connection,
+    allowed: Option<&BTreeSet<String>>,
+) -> Result<Vec<CategoryInfo>, String> {
+    let where_sql = allowed_condition("c.app_id", allowed)
+        .map(|condition| format!(" WHERE {condition}"))
+        .unwrap_or_default();
+    let sql = format!(
+        "SELECT c.category, a.name FROM app_categories c \
+         JOIN apps a ON a.id = c.app_id{where_sql} \
+         ORDER BY c.category ASC, a.catalog_order ASC"
+    );
+    let mut stmt = conn.prepare(&sql).map_err(db_err)?;
     let rows = stmt
         .query_map([], |row| Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?)))
         .map_err(db_err)?;
@@ -869,34 +941,46 @@ pub fn list_categories(conn: &Connection) -> Result<Vec<CategoryInfo>, String> {
 /// Подборки для обзора: «Рекомендуем начать», «Требуют внимания», категории,
 /// фасеты. Порядок записей — как в каталоге.
 pub fn get_overview(conn: &Connection, target: &CompatTarget) -> Result<CatalogOverview, String> {
-    let recommendation_candidates = fetch_records(
-        conn,
+    get_overview_visible(conn, target, None)
+}
+
+/// Обзор с ограничением набора видимых записей каталога.
+pub fn get_overview_visible(
+    conn: &Connection,
+    target: &CompatTarget,
+    allowed: Option<&BTreeSet<String>>,
+) -> Result<CatalogOverview, String> {
+    let allowed_and = allowed_condition("apps.id", allowed)
+        .map(|condition| format!(" AND {condition}"))
+        .unwrap_or_default();
+    let recommendation_sql = format!(
         "SELECT record_json FROM apps \
          WHERE verification_status = 'catalog_checked_edition_2' \
            AND record_type = 'application' \
            AND NOT EXISTS (SELECT 1 FROM app_review_flags f \
                            WHERE f.app_id = apps.id \
-                             AND f.flag = 'review_possible_shell_or_desktop_change') \
-         ORDER BY catalog_order ASC",
-    )?;
+                             AND f.flag = 'review_possible_shell_or_desktop_change'){allowed_and} \
+         ORDER BY catalog_order ASC"
+    );
+    let recommendation_candidates = fetch_records(conn, &recommendation_sql)?;
     let recommendations: Vec<AppRecord> = recommendation_candidates
         .into_iter()
         .filter(|app| !app.summary.trim().is_empty())
         .take(6)
         .collect();
-    let attention = fetch_records(
-        conn,
+    let attention_sql = format!(
         "SELECT record_json FROM apps \
          WHERE EXISTS (SELECT 1 FROM app_review_flags f \
                        WHERE f.app_id = apps.id \
-                         AND f.flag = 'review_possible_shell_or_desktop_change') \
-         ORDER BY catalog_order ASC LIMIT 4",
-    )?;
+                         AND f.flag = 'review_possible_shell_or_desktop_change'){allowed_and} \
+         ORDER BY catalog_order ASC LIMIT 4"
+    );
+    let attention = fetch_records(conn, &attention_sql)?;
     Ok(CatalogOverview {
         recommendations,
         attention,
-        categories: list_categories(conn)?,
-        facets: compute_facets(conn, target)?,
+        categories: list_categories_visible(conn, allowed)?,
+        facets: compute_facets_visible(conn, target, allowed)?,
     })
 }
 
@@ -1252,6 +1336,60 @@ mod tests {
             .find(|f| f.value == "unknown")
             .map(|f| f.count);
         assert_eq!(unknown_count, Some(513));
+    }
+
+    #[test]
+    fn visibility_filter_hides_apps_without_packages() {
+        let db = seeded_db();
+        let allowed: BTreeSet<String> = ["rustwtm", "zoxide", "filesmate", "pueue", "tabiew", "seelen-ui", "opencode"]
+            .into_iter()
+            .map(str::to_string)
+            .collect();
+        let query = CatalogQuery { limit: Some(200), ..Default::default() };
+        let result = search_visible(db.conn(), &query, &win10_x64(), Some(&allowed)).unwrap();
+        assert_eq!(result.total, allowed.len() as u32);
+        assert_eq!(result.items.len(), allowed.len());
+        assert!(result.items.iter().all(|item| allowed.contains(&item.app.id)));
+        assert_eq!(result.facets.total, allowed.len() as u32);
+        assert_eq!(result.facets.categories.iter().map(|c| c.count).sum::<u32>() > 0, true);
+        let types: BTreeMap<String, u32> = result
+            .facets
+            .record_types
+            .iter()
+            .map(|f| (f.value.clone(), f.count))
+            .collect();
+        assert_eq!(types.get("candidate_name"), Some(&0));
+        assert_eq!(types.get("application"), Some(&6));
+        assert_eq!(types.get("ecosystem_tool"), Some(&1));
+        let compat_total: u32 = result.facets.compatibility.iter().map(|f| f.count).sum();
+        assert_eq!(compat_total, allowed.len() as u32);
+
+        let overview = get_overview_visible(db.conn(), &win10_x64(), Some(&allowed)).unwrap();
+        assert!(overview.recommendations.iter().all(|app| allowed.contains(&app.id)));
+        assert!(overview.attention.iter().all(|app| allowed.contains(&app.id)));
+        assert_eq!(overview.facets.total, allowed.len() as u32);
+        assert!(overview.categories.iter().all(|category| category.count > 0));
+        let cat_total: u32 = overview.categories.iter().map(|category| category.count).sum();
+        let facets_cat_total: u32 = overview.facets.categories.iter().map(|c| c.count).sum();
+        assert_eq!(cat_total, facets_cat_total);
+
+        // Пустой набор: каталог и поиск пусты, обзор не падает.
+        let empty = BTreeSet::new();
+        let none = search_visible(db.conn(), &query, &win10_x64(), Some(&empty)).unwrap();
+        assert_eq!(none.total, 0);
+        assert!(none.items.is_empty());
+        assert_eq!(none.facets.total, 0);
+        assert!(none.facets.categories.is_empty());
+        let empty_overview = get_overview_visible(db.conn(), &win10_x64(), Some(&empty)).unwrap();
+        assert!(empty_overview.recommendations.is_empty());
+        assert!(empty_overview.attention.is_empty());
+        assert!(empty_overview.categories.is_empty());
+        assert_eq!(empty_overview.facets.total, 0);
+
+        // Без ограничения поведение прежнее — весь каталог (513 записей).
+        let all = search_visible(db.conn(), &query, &win10_x64(), None).unwrap();
+        assert_eq!(all.total, 513);
+        assert_eq!(all.facets.total, 513);
     }
 
     #[test]

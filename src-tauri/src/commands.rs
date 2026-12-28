@@ -128,27 +128,42 @@ pub fn reload_catalog(app: AppHandle, state: State<'_, AppState>) -> Result<Sync
     Ok(outcome)
 }
 
-/// Подборки обзора, категории и фасеты по всему каталогу.
+/// Приложения, для которых в индексе пакетов есть хотя бы один пакет
+/// поддерживаемого типа установки. Остальные записи скрываются из каталога и
+/// поиска (прямая карточка по `id` остаётся доступной).
+fn installable_app_ids(state: &AppState) -> Result<std::collections::BTreeSet<String>, String> {
+    state
+        .packages
+        .read()
+        .map(|index| index.installable_app_ids())
+        .map_err(|_| "Индекс пакетов недоступен.".to_string())
+}
+
+/// Подборки обзора, категории и фасеты по всему каталогу (только приложения
+/// с пакетами в индексе).
 #[tauri::command]
 pub fn get_overview(
     app: AppHandle,
     state: State<'_, AppState>,
 ) -> Result<CatalogOverview, String> {
+    let visible = installable_app_ids(&state)?;
     let mut db = lock_db(&state)?;
     ensure_imported(&app, &mut db)?;
-    repository::get_overview(db.conn(), &compat_target(&state))
+    repository::get_overview_visible(db.conn(), &compat_target(&state), Some(&visible))
 }
 
-/// Поиск по каталогу с фильтрами, сортировкой и постраничной выдачей.
+/// Поиск по каталогу с фильтрами, сортировкой и постраничной выдачей (только
+/// приложения с пакетами в индексе).
 #[tauri::command]
 pub fn search_catalog(
     app: AppHandle,
     state: State<'_, AppState>,
     query: CatalogQuery,
 ) -> Result<CatalogSearchResult, String> {
+    let visible = installable_app_ids(&state)?;
     let mut db = lock_db(&state)?;
     ensure_imported(&app, &mut db)?;
-    repository::search(db.conn(), &query, &compat_target(&state))
+    repository::search_visible(db.conn(), &query, &compat_target(&state), Some(&visible))
 }
 
 /// Карточка записи по `id` вместе с оценкой совместимости.

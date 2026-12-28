@@ -55,7 +55,7 @@
   {#if counts.length > 0}
     <p class="tiny categories-foot">
       Всего категорий: {counts.length} · распределений по категориям: {totalLinks} (у записей может
-      быть несколько категорий) · записей: {app.meta?.stats.records ?? 0}.
+      быть несколько категорий) · доступно для установки записей: {app.overview?.facets.total ?? 0}.
     </p>
   {/if}
 </div>

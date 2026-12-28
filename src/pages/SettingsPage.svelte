@@ -258,7 +258,13 @@
             <dt>Сгенерирован</dt>
             <dd>{meta.generated_at}</dd>
             <dt>Записей</dt>
-            <dd>{meta.stats.records}</dd>
+            <dd>
+              {meta.stats.records}
+              <span class="kv-sub">
+                в исходном каталоге; доступно для установки: {app.overview?.facets.total ?? 0}, остальные
+                скрыты из каталога и поиска
+              </span>
+            </dd>
             <dt>SHA-256 манифеста</dt>
             <dd class="mono sha" title={meta.manifest_sha256 || 'хеш недоступен'}>
               {meta.manifest_sha256 ? `${meta.manifest_sha256.slice(0, 16)}…` : '— (недоступен в предпросмотре)'}

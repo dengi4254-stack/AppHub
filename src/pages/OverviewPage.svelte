@@ -6,7 +6,6 @@
   import {
     CATEGORY_QUICK_PICKS,
     categoryLabel,
-    formatDate,
     formatDateTime,
     hasValue,
     licenseOrUnknown,
@@ -24,6 +23,9 @@
   const stats = $derived(meta?.stats);
   const overview = $derived(app.overview);
   const facets = $derived(overview?.facets ?? null);
+  const hiddenCount = $derived(
+    Math.max(0, (meta?.stats.records ?? 0) - (facets?.total ?? 0)),
+  );
   const recommended = $derived(overview?.recommendations ?? []);
   const attention = $derived(overview?.attention ?? []);
 
@@ -113,24 +115,26 @@
   {#if stats}
     <div class="stats" aria-label="Сводка каталога">
       <div class="stat">
-        <b>{stats.records}</b>
-        <span>записей в каталоге</span>
-        <small>Edition 2 · черновик от {meta ? formatDate(meta.source_date) : '—'}</small>
-      </div>
-      <div class="stat">
-        <b>{stats.record_types.application ?? 0}</b>
-        <span>приложений</span>
+        <b>{facets?.total ?? 0}</b>
+        <span>доступно для установки</span>
         <small>
-          ещё {stats.record_types.ecosystem_tool ?? 0} инструментов экосистемы
-          и {stats.record_types.candidate_name ?? 0} имён
+          из {stats.records} записей каталога Edition 2 · {hiddenCount} без пакетов скрыты
         </small>
       </div>
       <div class="stat">
-        <b>{stats.verification_status.catalog_checked_edition_2 ?? 0}</b>
+        <b>{countOf(facets?.record_types, 'application')}</b>
+        <span>приложений</span>
+        <small>
+          ещё {countOf(facets?.record_types, 'ecosystem_tool')} инструментов экосистемы · только
+          записи с пакетами в индексе
+        </small>
+      </div>
+      <div class="stat">
+        <b>{countOf(facets?.verification_status, 'catalog_checked_edition_2')}</b>
         <span>проверено редакцией 2</span>
         <small>
-          остальные: {stats.verification_status.catalog_only ?? 0} только каталог,
-          {stats.verification_status.name_only ?? 0} только имя
+          остальные: {countOf(facets?.verification_status, 'catalog_only')} только каталог,
+          {countOf(facets?.verification_status, 'ecosystem_reference')} инструменты экосистемы
         </small>
       </div>
       <div class="stat">
@@ -213,7 +217,7 @@
       <div class="data-rows">
         <div class="data-row">
           <span class="k">Проверено ред. 2</span>
-          <span class="v">{stats?.verification_status.catalog_checked_edition_2 ?? 0} из {stats?.records ?? 0}</span>
+          <span class="v">{countOf(facets?.verification_status, 'catalog_checked_edition_2')} из {facets?.total ?? 0} доступных для установки</span>
         </div>
         <div class="data-row">
           <span class="k">Прямая ссылка</span>

@@ -316,6 +316,25 @@ impl PackageIndex {
             .cloned()
             .collect()
     }
+
+    /// Идентификаторы приложений, для которых в индексе есть хотя бы один
+    /// пакет поддерживаемого типа установки (Portable ZIP/EXE, EXE, MSI).
+    /// Записи каталога без таких пакетов скрываются из каталога и поиска.
+    pub fn installable_app_ids(&self) -> BTreeSet<String> {
+        self.packages()
+            .iter()
+            .filter(|spec| {
+                matches!(
+                    spec.kind,
+                    PackageKind::PortableZip
+                        | PackageKind::PortableExe
+                        | PackageKind::Exe
+                        | PackageKind::Msi
+                )
+            })
+            .map(|spec| spec.app_id.clone())
+            .collect()
+    }
 }
 
 pub fn is_slug(value: &str) -> bool {
@@ -716,6 +735,26 @@ mod tests {
         assert!(manifest.packages.iter().any(|p| p.kind == PackageKind::PortableExe && p.app_id == "tabiew"));
         assert!(manifest.packages.iter().all(|p| p.kind != PackageKind::PortableZip || p.executable.is_some()));
         assert!(manifest.packages.iter().all(|p| p.kind != PackageKind::PortableExe || p.executable.is_none()));
+    }
+
+    #[test]
+    fn real_manifest_installable_app_ids_cover_only_packaged_apps() {
+        let manifest = parse_manifest(include_str!("../../catalog/packages.json")).unwrap();
+        let index = PackageIndex::from_specs_for_test(manifest.packages);
+        let ids = index.installable_app_ids();
+        assert_eq!(ids.len(), 116, "{:?}", ids);
+        for expected in ["zoxide", "filesmate", "core", "tabiew", "pueue", "opencode", "ollama"] {
+            assert!(ids.contains(expected), "нет {expected}");
+        }
+        for excluded in ["warp", "keel", "pake", "mullvad-vpn", "wezterm"] {
+            assert!(!ids.contains(excluded), "лишний {excluded}");
+        }
+        // Неподдерживаемый тип пакета не делает приложение установимым.
+        let mut only_msix = github_spec();
+        only_msix.id = "sample-msix".into();
+        only_msix.kind = PackageKind::Msix;
+        let index = PackageIndex::from_specs_for_test(vec![only_msix]);
+        assert!(index.installable_app_ids().is_empty());
     }
 
     #[test]

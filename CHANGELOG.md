@@ -2,6 +2,15 @@
 
 Все заметные изменения проекта App Hub. Формат — по мотивам Keep a Changelog; версии соответствуют этапам/черновикам схемы.
 
+## [0.9.5-draft] — 2026-12-28 — Скрытие неустанавливаемых записей из каталога и поиска
+
+- `packages.rs`: `PackageIndex::installable_app_ids()` — `app_id` пакетов типов `portable_zip`/`portable_exe`/`exe`/`msi` (116 приложений, 117 пакетов).
+- `catalog/repository.rs`: `search_visible`, `compute_facets_visible`, `list_categories_visible`, `get_overview_visible` с фильтром по разрешённому набору `id` (SQL `IN (...)` / `1 = 0`); старые функции без фильтра сохранены для тестов. `commands.rs`: `search_catalog` и `get_overview` передают набор из индекса пакетов; `get_app` (прямая карточка) не изменён.
+- Скрыты из каталога, поиска, категорий, обзора и фасетов 397 записей без пакетов (105 `application`, 6 `ecosystem_tool`, 286 `candidate_name`); остаются видимыми 116 устанавливаемых приложений.
+- Frontend: `browserBackend.ts` (обзор и поиск в браузерном предпросмотре фильтруются по пакетам), счётчики в `CatalogPage.svelte`, `OverviewPage.svelte`, `CategoriesPage.svelte`, `App.svelte`, пояснение в `SettingsPage.svelte` («116 из 513 записей»).
+- Тесты: Rust **144 passed** (новые `real_manifest_installable_app_ids_cover_only_packaged_apps`, `visibility_filter_hides_apps_without_packages`); Vitest 51; `svelte-check` 0/0; `npm run build` успешно.
+- Версия поднята до `0.1.5`; обновлены `README.md`, `release-notes.md`, `docs/ARCHITECTURE.md`, `docs/TEST_PLAN.md`, добавлен `docs/STAGE10_REPORT.md`. `catalog/apps.json` не изменялся.
+
 ## [0.9.4-draft] — 2026-12-28 — Описания из официальных источников и исправленное превью в карточке
 
 - `catalog/descriptions.json` (390 записей): для 143 приложений с GitHub-репозиторием — `description` репозитория из GitHub API и очищенный фрагмент README (без перевода и смысловой правки), с `source_kind`/`source_label`/`source_url`; для 247 кандидатов — описание найденного официального репозитория GitHub (по итогам `docs/CANDIDATE_VERIFICATION.md`). Записи без источника остаются без блока описания (используется краткое описание каталога или честная пометка).

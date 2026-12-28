@@ -48,7 +48,12 @@
 
 ## 4. CI и релиз `v0.1.4`
 
-- Заполняется после пуша тега `v0.1.4`, публикации релиза и скачивания установщика.
+- CI по тегу `v0.1.4` (run `52216225451`): **успех** (windows-x64 9m6s, publish-draft-release); MSVC-тесты (включая 142 Rust-теста и фронтенд-проверки) прошли.
+- Релиз `v0.1.4` опубликован `Latest` (2026-12-28T03:30:58Z), 6 ассетов:
+  - `AppHub-Setup-x64.exe` — 3 801 266 байт, SHA-256 `48932088d7a02cc5b3fc8051a502057dbe3aa78d3e1ec3cb712d9d4e58576fb4`; скачан в `C:\Users\Жека\Downloads\AppHub-Setup-x64.exe`, SHA-256 совпал с `checksums.txt`;
+  - `AppHub-Portable-x64.zip` — 5 247 682 байт, SHA-256 `94db9dbc12fe4972e11d0594ccb49351e4bb120c29c97fa71861bbddc5290653`;
+  - `checksums.txt`, `latest.json` (2298 байт, LF, `version: 0.1.4`), `latest.json.sig` (416 байт, `trusted comment: … version:0.1.4`), `release-notes.md`.
+- Живая визуальная проверка карточки в установленном Tauri-приложении и установка новых пакетов не выполнялись — см. раздел 3.
 
 ## 5. Следующие шаги
 

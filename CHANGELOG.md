@@ -8,6 +8,7 @@
 - `src/lib/descriptions.ts` + `src/lib/descriptions.test.ts`: загрузка описаний из JSON без сетевых запросов; тесты (Vitest 8 файлов, 51 тест).
 - `src/pages/CardPage.svelte`: новый блок «Описание из источника» (краткое описание GitHub, фрагмент README, ссылка на источник) вверху карточки; превью репозитория GitHub теперь отображается целиком и по центру (`object-fit: contain`, `max-height: 240px`, `width: auto`) вместо растягивания на всю ширину с обрезкой.
 - Версия поднята до `0.1.4`; обновлены `README.md`, `release-notes.md`, `docs/ARCHITECTURE.md`, `docs/TEST_PLAN.md`, добавлен `docs/STAGE9_REPORT.md`. `catalog/apps.json` не изменялся.
+- Релиз `v0.1.4` (`Latest`, 2026-12-28): CI run `52216225451` — успех; `AppHub-Setup-x64.exe` 3 801 266 байт SHA-256 `48932088d7a02cc5b3fc8051a502057dbe3aa78d3e1ec3cb712d9d4e58576fb4`; `AppHub-Portable-x64.zip` 5 247 682 байт SHA-256 `94db9dbc12fe4972e11d0594ccb49351e4bb120c29c97fa71861bbddc5290653`; `latest.json` (2298 байт, LF, `version: 0.1.4`); установщик скачан в `Downloads`, SHA-256 совпал.
 
 ## [0.9.3-draft] — 2026-12-28 — Индекс 117 пакетов, Portable EXE и подтверждение 286 кандидатов
 
